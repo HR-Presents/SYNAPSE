@@ -1,3 +1,6 @@
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
@@ -9,10 +12,29 @@ from app.core.errors import (
     http_error_handler,
     validation_error_handler,
 )
+from app.database.connection import Database
 
 
-def create_app() -> FastAPI:
+def create_app(
+    database_url: str | None = None,
+) -> FastAPI:
     settings = get_settings()
+
+    @asynccontextmanager
+    async def lifespan(
+        application: FastAPI,
+    ) -> AsyncIterator[None]:
+        database = Database(
+            database_url or settings.database_url,
+        )
+
+        application.state.database = database
+
+        try:
+            await database.initialize()
+            yield
+        finally:
+            await database.close()
 
     application = FastAPI(
         title=settings.app_name,
@@ -20,6 +42,7 @@ def create_app() -> FastAPI:
         description=(
             "Adaptive Knowledge Intelligence System developed by HR-Presents."
         ),
+        lifespan=lifespan,
     )
 
     application.add_middleware(
