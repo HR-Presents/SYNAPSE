@@ -1,0 +1,46 @@
+linux.os.q2|0|kernel_shell_confusion|Kernel and shell confusion|The shell interprets commands; the kernel manages system resources.
+linux.os.q2|2|kernel_shell_confusion|Kernel and shell confusion|A terminal provides an interface to a shell, not the kernel itself.
+linux.shell.q1|1|shell_filesystem_confusion|Shell and filesystem confusion|The filesystem organizes data; the shell interprets commands.
+linux.filesystem.q1|0|path_symbol_confusion|Filesystem path symbol confusion|The tilde represents the home directory, while slash represents root.
+linux.filesystem.q1|1|path_symbol_confusion|Filesystem path symbol confusion|A single dot represents the current directory, not root.
+linux.filesystem.q1|3|path_symbol_confusion|Filesystem path symbol confusion|Two dots represent the parent directory, not root.
+linux.filesystem.q2|0|absolute_relative_confusion|Absolute and relative path confusion|A path without a leading slash is relative.
+linux.filesystem.q2|1|absolute_relative_confusion|Absolute and relative path confusion|A path beginning with dot slash is relative.
+linux.filesystem.q2|2|absolute_relative_confusion|Absolute and relative path confusion|A path beginning with two dots is relative to the parent directory.
+linux.filesystem.q3|1|path_symbol_confusion|Filesystem path symbol confusion|A single dot means current directory; two dots mean parent.
+linux.filesystem.q3|2|path_symbol_confusion|Filesystem path symbol confusion|The slash represents root; two dots represent the parent directory.
+linux.filesystem.q3|3|path_symbol_confusion|Filesystem path symbol confusion|The tilde represents home; two dots represent the parent directory.
+linux.commands.q1|0|command_purpose_confusion|Linux command purpose confusion|ls lists directory contents; pwd prints the working directory.
+linux.commands.q2|1|command_purpose_confusion|Linux command purpose confusion|cd changes directories; mkdir creates directories.
+linux.commands.q3|0|command_purpose_confusion|Linux command purpose confusion|pwd prints the working directory; ls lists directory contents.
+linux.users.q1|1|identity_process_confusion|User and process identity confusion|UID identifies a user; PID identifies a process.
+linux.processes.q1|0|identity_process_confusion|User and process identity confusion|UID identifies a user; PID identifies a process.
+linux.processes.q1|1|identity_process_confusion|User and process identity confusion|GID identifies a group; PID identifies a process.
+linux.permissions.q2|1|permission_bit_confusion|Permission bit confusion|Write has value two; execute has value one.
+linux.permissions.q2|2|permission_bit_confusion|Permission bit confusion|Read has value four; execute has value one.
+linux.permissions.q2|3|permission_bit_confusion|Permission bit confusion|Seven combines read, write and execute; execute alone is one.
+linux.permissions.q3|0|permission_bit_confusion|Permission bit confusion|Read plus write equals six; the group value five grants read and execute.
+linux.permissions.q3|2|permission_bit_confusion|Permission bit confusion|Write plus execute equals three; five grants read and execute.
+linux.permissions.q3|3|permission_bit_confusion|Permission bit confusion|Seven grants all permissions; five grants read and execute.
+linux.administration.q2|0|system_monitoring_confusion|System monitoring command confusion|ps reports processes; df reports filesystem space usage.
+net.ip.q1|2|ip_version_confusion|IPv4 and IPv6 confusion|IPv4 uses 32 bits; IPv6 uses 128 bits.
+net.ip.q2|1|ip_version_confusion|IPv4 and IPv6 confusion|IPv6 uses 128 bits; IPv4 uses 32 bits.
+net.ip.q3|2|loopback_private_confusion|Loopback and private address confusion|192.168.1.1 is a private address; 127.0.0.1 is loopback.
+net.subnet.q1|0|prefix_host_confusion|Network prefix and host confusion|A slash 24 prefix specifies 24 network bits, not 24 hosts.
+net.subnet.q2|0|prefix_host_confusion|Network prefix and host confusion|A slash 24 prefix leaves eight host bits and 256 total addresses.
+net.subnet.q2|2|usable_total_confusion|Usable and total address confusion|A conventional slash 24 has 256 total addresses and 254 usable host addresses.
+net.subnet.q3|1|subnet_mask_confusion|Subnet mask confusion|255.0.0.0 represents slash 8, not slash 24.
+net.subnet.q3|2|subnet_mask_confusion|Subnet mask confusion|255.255.0.0 represents slash 16, not slash 24.
+net.subnet.q3|3|subnet_mask_confusion|Subnet mask confusion|A conventional slash 24 mask is 255.255.255.0.
+net.transport.q1|0|transport_protocol_confusion|TCP and UDP confusion|TCP provides reliable ordered delivery; UDP does not guarantee it.
+net.transport.q2|0|transport_protocol_confusion|TCP and UDP confusion|UDP sends connectionless datagrams; TCP is connection-oriented.
+net.transport.q3|0|connection_setup_confusion|Connection establishment confusion|DNS resolves names; TCP establishes connections using a handshake.
+net.ports.q1|1|service_port_confusion|Service port confusion|HTTP conventionally uses port 80; HTTPS uses 443.
+net.ports.q1|2|service_port_confusion|Service port confusion|SSH conventionally uses port 22; HTTPS uses 443.
+net.ports.q1|3|service_port_confusion|Service port confusion|Traditional DNS uses port 53; HTTPS uses 443.
+net.ports.q2|2|service_port_confusion|Service port confusion|HTTPS uses port 443; SSH conventionally uses 22.
+net.ports.q3|1|service_port_confusion|Service port confusion|HTTP uses port 80; traditional DNS uses 53.
+net.dns.q2|1|dns_record_confusion|DNS record type confusion|AAAA records contain IPv6 addresses; A records contain IPv4 addresses.
+net.dns.q2|2|dns_record_confusion|DNS record type confusion|MX records identify mail exchangers; A records contain IPv4 addresses.
+net.dns.q3|2|dns_record_confusion|DNS record type confusion|A records contain IPv4 addresses; AAAA records contain IPv6 addresses.
+net.dns.q3|0|dns_record_confusion|DNS record type confusion|MX records identify mail exchangers; AAAA records contain IPv6 addresses.
