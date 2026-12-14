@@ -6,6 +6,7 @@ from app.api.v1.health import router as health_router
 from app.api.v1.knowledge import router as knowledge_router
 from app.api.v1.learning import router as learning_router
 from app.api.v1.misconceptions import router as misconceptions_router
+from app.api.v1.tutor import router as tutor_router
 
 api_router = APIRouter()
 
@@ -15,3 +16,4 @@ api_router.include_router(knowledge_router)
 api_router.include_router(diagnostics_router)
 api_router.include_router(misconceptions_router)
 api_router.include_router(adaptive_router)
+api_router.include_router(tutor_router)

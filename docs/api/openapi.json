@@ -1,1 +1,1714 @@
-{"openapi":"3.1.0","info":{"title":"SYNAPSE","description":"Adaptive Knowledge Intelligence System developed by HR-Presents.","version":"0.1.0"},"paths":{"/api/v1/health":{"get":{"tags":["System"],"summary":"Health","operationId":"health_api_v1_health_get","responses":{"200":{"description":"Successful Response","content":{"application/json":{"schema":{"$ref":"#/components/schemas/HealthResponse"}}}}}}},"/api/v1/health/intelligence":{"get":{"tags":["System"],"summary":"Intelligence Health","operationId":"intelligence_health_api_v1_health_intelligence_get","responses":{"200":{"description":"Successful Response","content":{"application/json":{"schema":{"$ref":"#/components/schemas/IntelligenceHealthResponse"}}}}}}},"/api/v1/topics":{"get":{"tags":["Learning"],"summary":"Topics","operationId":"topics_api_v1_topics_get","responses":{"200":{"description":"Successful Response","content":{"application/json":{"schema":{"items":{"$ref":"#/components/schemas/Topic"},"type":"array","title":"Response Topics Api V1 Topics Get"}}}}}}},"/api/v1/sessions":{"post":{"tags":["Learning"],"summary":"Create Session","operationId":"create_session_api_v1_sessions_post","requestBody":{"content":{"application/json":{"schema":{"$ref":"#/components/schemas/SessionCreate"}}},"required":true},"responses":{"201":{"description":"Successful Response","content":{"application/json":{"schema":{"$ref":"#/components/schemas/Session"}}}},"422":{"description":"Validation Error","content":{"application/json":{"schema":{"$ref":"#/components/schemas/HTTPValidationError"}}}}}}},"/api/v1/sessions/{session_id}":{"get":{"tags":["Learning"],"summary":"Read Session","operationId":"read_session_api_v1_sessions__session_id__get","parameters":[{"name":"session_id","in":"path","required":true,"schema":{"type":"string","title":"Session Id"}}],"responses":{"200":{"description":"Successful Response","content":{"application/json":{"schema":{"$ref":"#/components/schemas/Session"}}}},"422":{"description":"Validation Error","content":{"application/json":{"schema":{"$ref":"#/components/schemas/HTTPValidationError"}}}}}}},"/api/v1/knowledge-graph/{session_id}":{"get":{"tags":["Knowledge"],"summary":"Knowledge Graph","operationId":"knowledge_graph_api_v1_knowledge_graph__session_id__get","parameters":[{"name":"session_id","in":"path","required":true,"schema":{"type":"string","title":"Session Id"}}],"responses":{"200":{"description":"Successful Response","content":{"application/json":{"schema":{"$ref":"#/components/schemas/KnowledgeGraph"}}}},"422":{"description":"Validation Error","content":{"application/json":{"schema":{"$ref":"#/components/schemas/HTTPValidationError"}}}}}}},"/api/v1/diagnostics/start":{"post":{"tags":["Diagnostics"],"summary":"Start Diagnostics","operationId":"start_diagnostics_api_v1_diagnostics_start_post","requestBody":{"content":{"application/json":{"schema":{"$ref":"#/components/schemas/DiagnosticStart"}}},"required":true},"responses":{"200":{"description":"Successful Response","content":{"application/json":{"schema":{"$ref":"#/components/schemas/DiagnosticAssessment"}}}},"422":{"description":"Validation Error","content":{"application/json":{"schema":{"$ref":"#/components/schemas/HTTPValidationError"}}}}}}},"/api/v1/diagnostics/answer":{"post":{"tags":["Diagnostics"],"summary":"Submit Diagnostic Answer","operationId":"submit_diagnostic_answer_api_v1_diagnostics_answer_post","requestBody":{"content":{"application/json":{"schema":{"$ref":"#/components/schemas/DiagnosticAnswer"}}},"required":true},"responses":{"200":{"description":"Successful Response","content":{"application/json":{"schema":{"$ref":"#/components/schemas/DiagnosticReceipt"}}}},"422":{"description":"Validation Error","content":{"application/json":{"schema":{"$ref":"#/components/schemas/HTTPValidationError"}}}}}}},"/api/v1/diagnostics/{session_id}/results":{"get":{"tags":["Diagnostics"],"summary":"Get Diagnostic Results","operationId":"get_diagnostic_results_api_v1_diagnostics__session_id__results_get","parameters":[{"name":"session_id","in":"path","required":true,"schema":{"type":"string","title":"Session Id"}}],"responses":{"200":{"description":"Successful Response","content":{"application/json":{"schema":{"$ref":"#/components/schemas/DiagnosticResult"}}}},"422":{"description":"Validation Error","content":{"application/json":{"schema":{"$ref":"#/components/schemas/HTTPValidationError"}}}}}}},"/api/v1/misconceptions/{session_id}":{"get":{"tags":["Misconceptions"],"summary":"Get Misconceptions","operationId":"get_misconceptions_api_v1_misconceptions__session_id__get","parameters":[{"name":"session_id","in":"path","required":true,"schema":{"type":"string","title":"Session Id"}}],"responses":{"200":{"description":"Successful Response","content":{"application/json":{"schema":{"$ref":"#/components/schemas/MisconceptionReport"}}}},"404":{"description":"Learning session not found"},"409":{"description":"Diagnostic assessment incomplete"},"422":{"description":"Validation Error","content":{"application/json":{"schema":{"$ref":"#/components/schemas/HTTPValidationError"}}}}}}},"/api/v1/learning-path/{session_id}":{"get":{"tags":["Adaptive Learning"],"summary":"Get Learning Path","operationId":"get_learning_path_api_v1_learning_path__session_id__get","parameters":[{"name":"session_id","in":"path","required":true,"schema":{"type":"string","title":"Session Id"}}],"responses":{"200":{"description":"Successful Response","content":{"application/json":{"schema":{"$ref":"#/components/schemas/LearningPath"}}}},"404":{"description":"Learning session not found"},"409":{"description":"Diagnostic assessment incomplete"},"422":{"description":"Validation Error","content":{"application/json":{"schema":{"$ref":"#/components/schemas/HTTPValidationError"}}}}}}}},"components":{"schemas":{"AnswerEvidence":{"properties":{"question_id":{"type":"string","title":"Question Id"},"concept_id":{"type":"string","title":"Concept Id"},"selected_answer":{"type":"string","title":"Selected Answer"},"correct_answer":{"type":"string","title":"Correct Answer"},"correct":{"type":"boolean","title":"Correct"},"confidence":{"type":"number","maximum":1.0,"minimum":0.0,"title":"Confidence"},"classification":{"type":"string","enum":["knowledge_gap","possible_misconception","suspected_misconception","fragile_understanding","correct_understanding","strong_diagnostic_evidence","uncertain_error"],"title":"Classification"},"misconception_code":{"anyOf":[{"type":"string"},{"type":"null"}],"title":"Misconception Code"},"correction":{"type":"string","title":"Correction"}},"additionalProperties":false,"type":"object","required":["question_id","concept_id","selected_answer","correct_answer","correct","confidence","classification","correction"],"title":"AnswerEvidence"},"ConceptAssessment":{"properties":{"concept_id":{"type":"string","title":"Concept Id"},"answered":{"type":"integer","title":"Answered"},"correct":{"type":"integer","title":"Correct"},"total":{"type":"integer","title":"Total"},"score":{"type":"number","maximum":1.0,"minimum":0.0,"title":"Score"},"average_confidence":{"type":"number","maximum":1.0,"minimum":0.0,"title":"Average Confidence"}},"additionalProperties":false,"type":"object","required":["concept_id","answered","correct","total","score","average_confidence"],"title":"ConceptAssessment"},"ConceptInsight":{"properties":{"concept_id":{"type":"string","title":"Concept Id"},"answered":{"type":"integer","title":"Answered"},"correct":{"type":"integer","title":"Correct"},"score":{"type":"number","maximum":1.0,"minimum":0.0,"title":"Score"},"knowledge_gaps":{"type":"integer","title":"Knowledge Gaps"},"suspected_misconceptions":{"type":"integer","title":"Suspected Misconceptions"},"fragile_understanding":{"type":"integer","title":"Fragile Understanding"},"weak_prerequisites":{"items":{"type":"string"},"type":"array","title":"Weak Prerequisites"}},"additionalProperties":false,"type":"object","required":["concept_id","answered","correct","score","knowledge_gaps","suspected_misconceptions","fragile_understanding","weak_prerequisites"],"title":"ConceptInsight"},"DiagnosticAnswer":{"properties":{"session_id":{"type":"string","maxLength":100,"minLength":1,"title":"Session Id"},"question_id":{"type":"string","maxLength":100,"minLength":1,"title":"Question Id"},"selected_index":{"type":"integer","maximum":3.0,"minimum":0.0,"title":"Selected Index"},"confidence":{"type":"number","maximum":1.0,"minimum":0.0,"title":"Confidence"}},"additionalProperties":false,"type":"object","required":["session_id","question_id","selected_index","confidence"],"title":"DiagnosticAnswer"},"DiagnosticAssessment":{"properties":{"session_id":{"type":"string","title":"Session Id"},"questions":{"items":{"$ref":"#/components/schemas/Question"},"type":"array","title":"Questions"},"total_questions":{"type":"integer","title":"Total Questions"}},"additionalProperties":false,"type":"object","required":["session_id","questions","total_questions"],"title":"DiagnosticAssessment"},"DiagnosticReceipt":{"properties":{"session_id":{"type":"string","title":"Session Id"},"question_id":{"type":"string","title":"Question Id"},"accepted":{"type":"boolean","title":"Accepted"},"answered":{"type":"integer","title":"Answered"},"total_questions":{"type":"integer","title":"Total Questions"},"completed":{"type":"boolean","title":"Completed"}},"additionalProperties":false,"type":"object","required":["session_id","question_id","accepted","answered","total_questions","completed"],"title":"DiagnosticReceipt"},"DiagnosticResult":{"properties":{"session_id":{"type":"string","title":"Session Id"},"answered":{"type":"integer","title":"Answered"},"correct":{"type":"integer","title":"Correct"},"total_questions":{"type":"integer","title":"Total Questions"},"completed":{"type":"boolean","title":"Completed"},"score":{"type":"number","maximum":1.0,"minimum":0.0,"title":"Score"},"concepts":{"items":{"$ref":"#/components/schemas/ConceptAssessment"},"type":"array","title":"Concepts"}},"additionalProperties":false,"type":"object","required":["session_id","answered","correct","total_questions","completed","score","concepts"],"title":"DiagnosticResult"},"DiagnosticStart":{"properties":{"session_id":{"type":"string","maxLength":100,"minLength":1,"title":"Session Id"}},"additionalProperties":false,"type":"object","required":["session_id"],"title":"DiagnosticStart"},"HTTPValidationError":{"properties":{"detail":{"items":{"$ref":"#/components/schemas/ValidationError"},"type":"array","title":"Detail"}},"type":"object","title":"HTTPValidationError"},"HealthResponse":{"properties":{"status":{"type":"string","const":"healthy","title":"Status"},"service":{"type":"string","title":"Service"},"version":{"type":"string","title":"Version"},"developer":{"type":"string","title":"Developer"},"environment":{"type":"string","title":"Environment"}},"type":"object","required":["status","service","version","developer","environment"],"title":"HealthResponse"},"IntelligenceHealthResponse":{"properties":{"status":{"type":"string","enum":["available","degraded","unavailable"],"title":"Status"},"provider":{"type":"string","title":"Provider"},"model":{"type":"string","title":"Model"},"model_available":{"type":"boolean","title":"Model Available"},"available_models":{"items":{"type":"string"},"type":"array","title":"Available Models"}},"type":"object","required":["status","provider","model","model_available","available_models"],"title":"IntelligenceHealthResponse"},"KnowledgeEdge":{"properties":{"source":{"type":"string","title":"Source"},"target":{"type":"string","title":"Target"},"relation":{"type":"string","const":"prerequisite","title":"Relation","default":"prerequisite"}},"additionalProperties":false,"type":"object","required":["source","target"],"title":"KnowledgeEdge"},"KnowledgeGraph":{"properties":{"nodes":{"items":{"$ref":"#/components/schemas/KnowledgeNode"},"type":"array","title":"Nodes"},"edges":{"items":{"$ref":"#/components/schemas/KnowledgeEdge"},"type":"array","title":"Edges"}},"additionalProperties":false,"type":"object","required":["nodes","edges"],"title":"KnowledgeGraph"},"KnowledgeNode":{"properties":{"id":{"type":"string","title":"Id"},"label":{"type":"string","title":"Label"},"mastery":{"type":"number","maximum":1.0,"minimum":0.0,"title":"Mastery"},"status":{"type":"string","enum":["unknown","gap","learning","mastered"],"title":"Status"}},"additionalProperties":false,"type":"object","required":["id","label","mastery","status"],"title":"KnowledgeNode"},"LearningPath":{"properties":{"session_id":{"type":"string","title":"Session Id"},"topic_id":{"type":"string","title":"Topic Id"},"strategy":{"type":"string","const":"evidence_driven_prerequisite_aware","title":"Strategy","default":"evidence_driven_prerequisite_aware"},"diagnostic_score":{"type":"number","maximum":1.0,"minimum":0.0,"title":"Diagnostic Score"},"total_concepts":{"type":"integer","minimum":0.0,"title":"Total Concepts"},"remediation_concepts":{"type":"integer","minimum":0.0,"title":"Remediation Concepts"},"verification_concepts":{"type":"integer","minimum":0.0,"title":"Verification Concepts"},"estimated_minutes":{"type":"integer","minimum":0.0,"title":"Estimated Minutes"},"next_concept_id":{"anyOf":[{"type":"string"},{"type":"null"}],"title":"Next Concept Id"},"steps":{"items":{"$ref":"#/components/schemas/LearningStep"},"type":"array","title":"Steps"}},"additionalProperties":false,"type":"object","required":["session_id","topic_id","diagnostic_score","total_concepts","remediation_concepts","verification_concepts","estimated_minutes","steps"],"title":"LearningPath"},"LearningStep":{"properties":{"position":{"type":"integer","minimum":1.0,"title":"Position"},"concept_id":{"type":"string","title":"Concept Id"},"title":{"type":"string","title":"Title"},"description":{"type":"string","title":"Description"},"action":{"type":"string","enum":["relearn","correct_misconception","reinforce","verify"],"title":"Action"},"priority":{"type":"string","enum":["critical","high","medium","low"],"title":"Priority"},"priority_score":{"type":"number","maximum":100.0,"minimum":0.0,"title":"Priority Score"},"diagnostic_score":{"type":"number","maximum":1.0,"minimum":0.0,"title":"Diagnostic Score"},"average_confidence":{"type":"number","maximum":1.0,"minimum":0.0,"title":"Average Confidence"},"prerequisites":{"items":{"type":"string"},"type":"array","title":"Prerequisites"},"depends_on":{"items":{"type":"string"},"type":"array","title":"Depends On"},"reasons":{"items":{"type":"string"},"type":"array","title":"Reasons"},"objectives":{"items":{"type":"string"},"type":"array","title":"Objectives"},"misconception_codes":{"items":{"type":"string"},"type":"array","title":"Misconception Codes"},"estimated_minutes":{"type":"integer","minimum":1.0,"title":"Estimated Minutes"},"verification_required":{"type":"boolean","title":"Verification Required","default":true}},"additionalProperties":false,"type":"object","required":["position","concept_id","title","description","action","priority","priority_score","diagnostic_score","average_confidence","prerequisites","depends_on","reasons","objectives","misconception_codes","estimated_minutes"],"title":"LearningStep"},"MisconceptionFinding":{"properties":{"code":{"type":"string","title":"Code"},"label":{"type":"string","title":"Label"},"concept_ids":{"items":{"type":"string"},"type":"array","title":"Concept Ids"},"evidence_count":{"type":"integer","title":"Evidence Count"},"high_confidence_count":{"type":"integer","title":"High Confidence Count"},"average_confidence":{"type":"number","maximum":1.0,"minimum":0.0,"title":"Average Confidence"},"strength":{"type":"string","enum":["limited","moderate","strong"],"title":"Strength"},"question_ids":{"items":{"type":"string"},"type":"array","title":"Question Ids"},"corrections":{"items":{"type":"string"},"type":"array","title":"Corrections"}},"additionalProperties":false,"type":"object","required":["code","label","concept_ids","evidence_count","high_confidence_count","average_confidence","strength","question_ids","corrections"],"title":"MisconceptionFinding"},"MisconceptionReport":{"properties":{"session_id":{"type":"string","title":"Session Id"},"topic_id":{"type":"string","title":"Topic Id"},"total_answers":{"type":"integer","title":"Total Answers"},"findings":{"items":{"$ref":"#/components/schemas/MisconceptionFinding"},"type":"array","title":"Findings"},"concepts":{"items":{"$ref":"#/components/schemas/ConceptInsight"},"type":"array","title":"Concepts"},"evidence":{"items":{"$ref":"#/components/schemas/AnswerEvidence"},"type":"array","title":"Evidence"}},"additionalProperties":false,"type":"object","required":["session_id","topic_id","total_answers","findings","concepts","evidence"],"title":"MisconceptionReport"},"Question":{"properties":{"id":{"type":"string","title":"Id"},"concept_id":{"type":"string","title":"Concept Id"},"prompt":{"type":"string","title":"Prompt"},"options":{"items":{"type":"string"},"type":"array","minItems":2,"title":"Options"}},"additionalProperties":false,"type":"object","required":["id","concept_id","prompt","options"],"title":"Question"},"Session":{"properties":{"id":{"type":"string","title":"Id"},"topic_id":{"type":"string","title":"Topic Id"},"status":{"type":"string","enum":["created","diagnosing","learning","completed"],"title":"Status"},"created_at":{"type":"string","format":"date-time","title":"Created At"}},"additionalProperties":false,"type":"object","required":["id","topic_id","status","created_at"],"title":"Session"},"SessionCreate":{"properties":{"topic_id":{"type":"string","maxLength":100,"minLength":1,"title":"Topic Id"}},"additionalProperties":false,"type":"object","required":["topic_id"],"title":"SessionCreate"},"Topic":{"properties":{"id":{"type":"string","title":"Id"},"title":{"type":"string","title":"Title"},"description":{"type":"string","title":"Description"}},"additionalProperties":false,"type":"object","required":["id","title","description"],"title":"Topic"},"ValidationError":{"properties":{"loc":{"items":{"anyOf":[{"type":"string"},{"type":"integer"}]},"type":"array","title":"Location"},"msg":{"type":"string","title":"Message"},"type":{"type":"string","title":"Error Type"},"input":{"title":"Input"},"ctx":{"type":"object","title":"Context"}},"type":"object","required":["loc","msg","type"],"title":"ValidationError"}}}}
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "SYNAPSE",
+    "description": "Adaptive Knowledge Intelligence System developed by HR-Presents.",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/v1/health": {
+      "get": {
+        "tags": [
+          "System"
+        ],
+        "summary": "Health",
+        "operationId": "health_api_v1_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/health/intelligence": {
+      "get": {
+        "tags": [
+          "System"
+        ],
+        "summary": "Intelligence Health",
+        "operationId": "intelligence_health_api_v1_health_intelligence_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IntelligenceHealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/topics": {
+      "get": {
+        "tags": [
+          "Learning"
+        ],
+        "summary": "Topics",
+        "operationId": "topics_api_v1_topics_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Topic"
+                  },
+                  "type": "array",
+                  "title": "Response Topics Api V1 Topics Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sessions": {
+      "post": {
+        "tags": [
+          "Learning"
+        ],
+        "summary": "Create Session",
+        "operationId": "create_session_api_v1_sessions_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SessionCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Session"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sessions/{session_id}": {
+      "get": {
+        "tags": [
+          "Learning"
+        ],
+        "summary": "Read Session",
+        "operationId": "read_session_api_v1_sessions__session_id__get",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Session"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/knowledge-graph/{session_id}": {
+      "get": {
+        "tags": [
+          "Knowledge"
+        ],
+        "summary": "Knowledge Graph",
+        "operationId": "knowledge_graph_api_v1_knowledge_graph__session_id__get",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KnowledgeGraph"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/diagnostics/start": {
+      "post": {
+        "tags": [
+          "Diagnostics"
+        ],
+        "summary": "Start Diagnostics",
+        "operationId": "start_diagnostics_api_v1_diagnostics_start_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DiagnosticStart"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DiagnosticAssessment"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/diagnostics/answer": {
+      "post": {
+        "tags": [
+          "Diagnostics"
+        ],
+        "summary": "Submit Diagnostic Answer",
+        "operationId": "submit_diagnostic_answer_api_v1_diagnostics_answer_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DiagnosticAnswer"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DiagnosticReceipt"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/diagnostics/{session_id}/results": {
+      "get": {
+        "tags": [
+          "Diagnostics"
+        ],
+        "summary": "Get Diagnostic Results",
+        "operationId": "get_diagnostic_results_api_v1_diagnostics__session_id__results_get",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DiagnosticResult"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/misconceptions/{session_id}": {
+      "get": {
+        "tags": [
+          "Misconceptions"
+        ],
+        "summary": "Get Misconceptions",
+        "operationId": "get_misconceptions_api_v1_misconceptions__session_id__get",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MisconceptionReport"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Learning session not found"
+          },
+          "409": {
+            "description": "Diagnostic assessment incomplete"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/learning-path/{session_id}": {
+      "get": {
+        "tags": [
+          "Adaptive Learning"
+        ],
+        "summary": "Get Learning Path",
+        "operationId": "get_learning_path_api_v1_learning_path__session_id__get",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LearningPath"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Learning session not found"
+          },
+          "409": {
+            "description": "Diagnostic assessment incomplete"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tutor/explain": {
+      "post": {
+        "tags": [
+          "AI Tutor"
+        ],
+        "summary": "Explain",
+        "operationId": "explain_api_v1_tutor_explain_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TutorRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TutorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Session or curriculum concept not found"
+          },
+          "409": {
+            "description": "Diagnostic assessment incomplete"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AnswerEvidence": {
+        "properties": {
+          "question_id": {
+            "type": "string",
+            "title": "Question Id"
+          },
+          "concept_id": {
+            "type": "string",
+            "title": "Concept Id"
+          },
+          "selected_answer": {
+            "type": "string",
+            "title": "Selected Answer"
+          },
+          "correct_answer": {
+            "type": "string",
+            "title": "Correct Answer"
+          },
+          "correct": {
+            "type": "boolean",
+            "title": "Correct"
+          },
+          "confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence"
+          },
+          "classification": {
+            "type": "string",
+            "enum": [
+              "knowledge_gap",
+              "possible_misconception",
+              "suspected_misconception",
+              "fragile_understanding",
+              "correct_understanding",
+              "strong_diagnostic_evidence",
+              "uncertain_error"
+            ],
+            "title": "Classification"
+          },
+          "misconception_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Misconception Code"
+          },
+          "correction": {
+            "type": "string",
+            "title": "Correction"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "question_id",
+          "concept_id",
+          "selected_answer",
+          "correct_answer",
+          "correct",
+          "confidence",
+          "classification",
+          "correction"
+        ],
+        "title": "AnswerEvidence"
+      },
+      "ConceptAssessment": {
+        "properties": {
+          "concept_id": {
+            "type": "string",
+            "title": "Concept Id"
+          },
+          "answered": {
+            "type": "integer",
+            "title": "Answered"
+          },
+          "correct": {
+            "type": "integer",
+            "title": "Correct"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "score": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Score"
+          },
+          "average_confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Average Confidence"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "concept_id",
+          "answered",
+          "correct",
+          "total",
+          "score",
+          "average_confidence"
+        ],
+        "title": "ConceptAssessment"
+      },
+      "ConceptInsight": {
+        "properties": {
+          "concept_id": {
+            "type": "string",
+            "title": "Concept Id"
+          },
+          "answered": {
+            "type": "integer",
+            "title": "Answered"
+          },
+          "correct": {
+            "type": "integer",
+            "title": "Correct"
+          },
+          "score": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Score"
+          },
+          "knowledge_gaps": {
+            "type": "integer",
+            "title": "Knowledge Gaps"
+          },
+          "suspected_misconceptions": {
+            "type": "integer",
+            "title": "Suspected Misconceptions"
+          },
+          "fragile_understanding": {
+            "type": "integer",
+            "title": "Fragile Understanding"
+          },
+          "weak_prerequisites": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Weak Prerequisites"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "concept_id",
+          "answered",
+          "correct",
+          "score",
+          "knowledge_gaps",
+          "suspected_misconceptions",
+          "fragile_understanding",
+          "weak_prerequisites"
+        ],
+        "title": "ConceptInsight"
+      },
+      "DiagnosticAnswer": {
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Session Id"
+          },
+          "question_id": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Question Id"
+          },
+          "selected_index": {
+            "type": "integer",
+            "maximum": 3.0,
+            "minimum": 0.0,
+            "title": "Selected Index"
+          },
+          "confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "session_id",
+          "question_id",
+          "selected_index",
+          "confidence"
+        ],
+        "title": "DiagnosticAnswer"
+      },
+      "DiagnosticAssessment": {
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "title": "Session Id"
+          },
+          "questions": {
+            "items": {
+              "$ref": "#/components/schemas/Question"
+            },
+            "type": "array",
+            "title": "Questions"
+          },
+          "total_questions": {
+            "type": "integer",
+            "title": "Total Questions"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "session_id",
+          "questions",
+          "total_questions"
+        ],
+        "title": "DiagnosticAssessment"
+      },
+      "DiagnosticReceipt": {
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "title": "Session Id"
+          },
+          "question_id": {
+            "type": "string",
+            "title": "Question Id"
+          },
+          "accepted": {
+            "type": "boolean",
+            "title": "Accepted"
+          },
+          "answered": {
+            "type": "integer",
+            "title": "Answered"
+          },
+          "total_questions": {
+            "type": "integer",
+            "title": "Total Questions"
+          },
+          "completed": {
+            "type": "boolean",
+            "title": "Completed"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "session_id",
+          "question_id",
+          "accepted",
+          "answered",
+          "total_questions",
+          "completed"
+        ],
+        "title": "DiagnosticReceipt"
+      },
+      "DiagnosticResult": {
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "title": "Session Id"
+          },
+          "answered": {
+            "type": "integer",
+            "title": "Answered"
+          },
+          "correct": {
+            "type": "integer",
+            "title": "Correct"
+          },
+          "total_questions": {
+            "type": "integer",
+            "title": "Total Questions"
+          },
+          "completed": {
+            "type": "boolean",
+            "title": "Completed"
+          },
+          "score": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Score"
+          },
+          "concepts": {
+            "items": {
+              "$ref": "#/components/schemas/ConceptAssessment"
+            },
+            "type": "array",
+            "title": "Concepts"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "session_id",
+          "answered",
+          "correct",
+          "total_questions",
+          "completed",
+          "score",
+          "concepts"
+        ],
+        "title": "DiagnosticResult"
+      },
+      "DiagnosticStart": {
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Session Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "session_id"
+        ],
+        "title": "DiagnosticStart"
+      },
+      "GenerationMetadata": {
+        "properties": {
+          "provider": {
+            "type": "string",
+            "const": "ollama",
+            "title": "Provider",
+            "default": "ollama"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "latency_ms": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Latency Ms"
+          },
+          "prompt_tokens": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Prompt Tokens",
+            "default": 0
+          },
+          "generated_tokens": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Generated Tokens",
+            "default": 0
+          },
+          "done_reason": {
+            "type": "string",
+            "title": "Done Reason"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "model",
+          "latency_ms",
+          "done_reason"
+        ],
+        "title": "GenerationMetadata"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "healthy",
+            "title": "Status"
+          },
+          "service": {
+            "type": "string",
+            "title": "Service"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "developer": {
+            "type": "string",
+            "title": "Developer"
+          },
+          "environment": {
+            "type": "string",
+            "title": "Environment"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "service",
+          "version",
+          "developer",
+          "environment"
+        ],
+        "title": "HealthResponse"
+      },
+      "IntelligenceHealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "available",
+              "degraded",
+              "unavailable"
+            ],
+            "title": "Status"
+          },
+          "provider": {
+            "type": "string",
+            "title": "Provider"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "model_available": {
+            "type": "boolean",
+            "title": "Model Available"
+          },
+          "available_models": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Available Models"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "provider",
+          "model",
+          "model_available",
+          "available_models"
+        ],
+        "title": "IntelligenceHealthResponse"
+      },
+      "KnowledgeEdge": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "target": {
+            "type": "string",
+            "title": "Target"
+          },
+          "relation": {
+            "type": "string",
+            "const": "prerequisite",
+            "title": "Relation",
+            "default": "prerequisite"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source",
+          "target"
+        ],
+        "title": "KnowledgeEdge"
+      },
+      "KnowledgeGraph": {
+        "properties": {
+          "nodes": {
+            "items": {
+              "$ref": "#/components/schemas/KnowledgeNode"
+            },
+            "type": "array",
+            "title": "Nodes"
+          },
+          "edges": {
+            "items": {
+              "$ref": "#/components/schemas/KnowledgeEdge"
+            },
+            "type": "array",
+            "title": "Edges"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "nodes",
+          "edges"
+        ],
+        "title": "KnowledgeGraph"
+      },
+      "KnowledgeNode": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "mastery": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Mastery"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "unknown",
+              "gap",
+              "learning",
+              "mastered"
+            ],
+            "title": "Status"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "mastery",
+          "status"
+        ],
+        "title": "KnowledgeNode"
+      },
+      "LearningPath": {
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "title": "Session Id"
+          },
+          "topic_id": {
+            "type": "string",
+            "title": "Topic Id"
+          },
+          "strategy": {
+            "type": "string",
+            "const": "evidence_driven_prerequisite_aware",
+            "title": "Strategy",
+            "default": "evidence_driven_prerequisite_aware"
+          },
+          "diagnostic_score": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Diagnostic Score"
+          },
+          "total_concepts": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Total Concepts"
+          },
+          "remediation_concepts": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Remediation Concepts"
+          },
+          "verification_concepts": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Verification Concepts"
+          },
+          "estimated_minutes": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Estimated Minutes"
+          },
+          "next_concept_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Concept Id"
+          },
+          "steps": {
+            "items": {
+              "$ref": "#/components/schemas/LearningStep"
+            },
+            "type": "array",
+            "title": "Steps"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "session_id",
+          "topic_id",
+          "diagnostic_score",
+          "total_concepts",
+          "remediation_concepts",
+          "verification_concepts",
+          "estimated_minutes",
+          "steps"
+        ],
+        "title": "LearningPath"
+      },
+      "LearningStep": {
+        "properties": {
+          "position": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Position"
+          },
+          "concept_id": {
+            "type": "string",
+            "title": "Concept Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "relearn",
+              "correct_misconception",
+              "reinforce",
+              "verify"
+            ],
+            "title": "Action"
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "critical",
+              "high",
+              "medium",
+              "low"
+            ],
+            "title": "Priority"
+          },
+          "priority_score": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Priority Score"
+          },
+          "diagnostic_score": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Diagnostic Score"
+          },
+          "average_confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Average Confidence"
+          },
+          "prerequisites": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Prerequisites"
+          },
+          "depends_on": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Depends On"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reasons"
+          },
+          "objectives": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Objectives"
+          },
+          "misconception_codes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Misconception Codes"
+          },
+          "estimated_minutes": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Estimated Minutes"
+          },
+          "verification_required": {
+            "type": "boolean",
+            "title": "Verification Required",
+            "default": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "position",
+          "concept_id",
+          "title",
+          "description",
+          "action",
+          "priority",
+          "priority_score",
+          "diagnostic_score",
+          "average_confidence",
+          "prerequisites",
+          "depends_on",
+          "reasons",
+          "objectives",
+          "misconception_codes",
+          "estimated_minutes"
+        ],
+        "title": "LearningStep"
+      },
+      "MisconceptionFinding": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "concept_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Concept Ids"
+          },
+          "evidence_count": {
+            "type": "integer",
+            "title": "Evidence Count"
+          },
+          "high_confidence_count": {
+            "type": "integer",
+            "title": "High Confidence Count"
+          },
+          "average_confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Average Confidence"
+          },
+          "strength": {
+            "type": "string",
+            "enum": [
+              "limited",
+              "moderate",
+              "strong"
+            ],
+            "title": "Strength"
+          },
+          "question_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Question Ids"
+          },
+          "corrections": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Corrections"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "code",
+          "label",
+          "concept_ids",
+          "evidence_count",
+          "high_confidence_count",
+          "average_confidence",
+          "strength",
+          "question_ids",
+          "corrections"
+        ],
+        "title": "MisconceptionFinding"
+      },
+      "MisconceptionReport": {
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "title": "Session Id"
+          },
+          "topic_id": {
+            "type": "string",
+            "title": "Topic Id"
+          },
+          "total_answers": {
+            "type": "integer",
+            "title": "Total Answers"
+          },
+          "findings": {
+            "items": {
+              "$ref": "#/components/schemas/MisconceptionFinding"
+            },
+            "type": "array",
+            "title": "Findings"
+          },
+          "concepts": {
+            "items": {
+              "$ref": "#/components/schemas/ConceptInsight"
+            },
+            "type": "array",
+            "title": "Concepts"
+          },
+          "evidence": {
+            "items": {
+              "$ref": "#/components/schemas/AnswerEvidence"
+            },
+            "type": "array",
+            "title": "Evidence"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "session_id",
+          "topic_id",
+          "total_answers",
+          "findings",
+          "concepts",
+          "evidence"
+        ],
+        "title": "MisconceptionReport"
+      },
+      "Question": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "concept_id": {
+            "type": "string",
+            "title": "Concept Id"
+          },
+          "prompt": {
+            "type": "string",
+            "title": "Prompt"
+          },
+          "options": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 2,
+            "title": "Options"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "concept_id",
+          "prompt",
+          "options"
+        ],
+        "title": "Question"
+      },
+      "Session": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "topic_id": {
+            "type": "string",
+            "title": "Topic Id"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "created",
+              "diagnosing",
+              "learning",
+              "completed"
+            ],
+            "title": "Status"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "topic_id",
+          "status",
+          "created_at"
+        ],
+        "title": "Session"
+      },
+      "SessionCreate": {
+        "properties": {
+          "topic_id": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Topic Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "topic_id"
+        ],
+        "title": "SessionCreate"
+      },
+      "Topic": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "description"
+        ],
+        "title": "Topic"
+      },
+      "TutorContent": {
+        "properties": {
+          "explanation": {
+            "type": "string",
+            "maxLength": 2500,
+            "minLength": 20,
+            "title": "Explanation"
+          },
+          "key_points": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 5,
+            "minItems": 2,
+            "title": "Key Points"
+          },
+          "example": {
+            "type": "string",
+            "maxLength": 1500,
+            "minLength": 10,
+            "title": "Example"
+          },
+          "practice_question": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 10,
+            "title": "Practice Question"
+          },
+          "hint": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 5,
+            "title": "Hint"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "explanation",
+          "key_points",
+          "example",
+          "practice_question",
+          "hint"
+        ],
+        "title": "TutorContent"
+      },
+      "TutorRequest": {
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Session Id"
+          },
+          "concept_id": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Concept Id"
+          },
+          "use_ai": {
+            "type": "boolean",
+            "title": "Use Ai",
+            "default": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "session_id",
+          "concept_id"
+        ],
+        "title": "TutorRequest"
+      },
+      "TutorResponse": {
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "title": "Session Id"
+          },
+          "topic_id": {
+            "type": "string",
+            "title": "Topic Id"
+          },
+          "concept_id": {
+            "type": "string",
+            "title": "Concept Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "local_ai",
+              "curated"
+            ],
+            "title": "Source"
+          },
+          "approach": {
+            "type": "string",
+            "enum": [
+              "foundation_first",
+              "misconception_first",
+              "guided_reinforcement",
+              "independent_practice"
+            ],
+            "title": "Approach"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "relearn",
+              "correct_misconception",
+              "reinforce",
+              "verify"
+            ],
+            "title": "Action"
+          },
+          "diagnostic_score": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Diagnostic Score"
+          },
+          "average_confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Average Confidence"
+          },
+          "introduction": {
+            "type": "string",
+            "title": "Introduction"
+          },
+          "content": {
+            "$ref": "#/components/schemas/TutorContent"
+          },
+          "corrections": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Corrections"
+          },
+          "objectives": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Objectives"
+          },
+          "prerequisite_reviews": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Prerequisite Reviews"
+          },
+          "fallback_reason": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "ai_disabled",
+                  "inference_unavailable",
+                  "invalid_generation",
+                  "invalid_plan"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fallback Reason"
+          },
+          "generation": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GenerationMetadata"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "mastery_verified": {
+            "type": "boolean",
+            "const": false,
+            "title": "Mastery Verified",
+            "default": false
+          },
+          "verification_required": {
+            "type": "boolean",
+            "const": true,
+            "title": "Verification Required",
+            "default": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "session_id",
+          "topic_id",
+          "concept_id",
+          "title",
+          "source",
+          "approach",
+          "action",
+          "diagnostic_score",
+          "average_confidence",
+          "introduction",
+          "content",
+          "corrections",
+          "objectives",
+          "prerequisite_reviews"
+        ],
+        "title": "TutorResponse"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}
