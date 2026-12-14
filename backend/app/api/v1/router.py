@@ -1,5 +1,6 @@
 from fastapi import APIRouter
 
+from app.api.v1.adaptive import router as adaptive_router
 from app.api.v1.diagnostics import router as diagnostics_router
 from app.api.v1.health import router as health_router
 from app.api.v1.knowledge import router as knowledge_router
@@ -13,3 +14,4 @@ api_router.include_router(learning_router)
 api_router.include_router(knowledge_router)
 api_router.include_router(diagnostics_router)
 api_router.include_router(misconceptions_router)
+api_router.include_router(adaptive_router)
