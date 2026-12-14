@@ -4,6 +4,7 @@ from app.api.v1.learning import DatabaseSession
 from app.engines.knowledge.graph import KnowledgeEngine
 from app.repositories.sessions import SessionRepository
 from app.schemas.learning import KnowledgeGraph
+from app.services.diagnostics import DiagnosticService
 
 router = APIRouter(tags=["Knowledge"])
 
@@ -30,4 +31,15 @@ async def knowledge_graph(
         session.topic_id,
     )
 
-    return engine.snapshot()
+    if session.status not in {"learning", "completed"}:
+        return engine.snapshot()
+
+    result = await DiagnosticService(database).results(session_id)
+
+    evidence = {
+        concept.concept_id: concept.score
+        for concept in result.concepts
+        if concept.answered > 0
+    }
+
+    return engine.snapshot(evidence)

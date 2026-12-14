@@ -1,0 +1,48 @@
+linux.os|What manages hardware and system resources?|Operating system|Text editor|Web browser|Compiler|0|An operating system manages hardware and software resources.
+linux.os|Which component is the core of Linux?|Shell|Kernel|Terminal|Desktop|1|The kernel manages core system resources.
+linux.os|Which resource is managed by the operating system?|HTML tags|Website names|Memory|Email subjects|2|The operating system manages memory allocation.
+linux.shell|What interprets shell commands?|Monitor|Filesystem|Router|Shell|3|A shell interprets commands and launches programs.
+linux.shell|Which is a Linux shell?|Bash|SQLite|DNS|HTTP|0|Bash is a command-line shell.
+linux.shell|What does a shell pipeline connect?|User accounts|Program output and input|Disk partitions|Network addresses|1|A pipeline connects one command's output to another's input.
+linux.filesystem|What represents the root directory?|~|.|/|..|2|The slash represents the filesystem root.
+linux.filesystem|Which path is absolute?|docs/file|./file|../file|/home/user/file|3|An absolute Linux path starts at the root directory.
+linux.filesystem|What does .. represent in a path?|Parent directory|Current directory|Root directory|Home directory|0|Two dots refer to the parent directory.
+linux.commands|Which command prints the current directory?|ls|pwd|mkdir|whoami|1|pwd prints the working directory.
+linux.commands|Which command creates a directory?|cat|cd|mkdir|pwd|2|mkdir creates directories.
+linux.commands|Which command lists directory contents?|pwd|touch|whoami|ls|3|ls lists directory entries.
+linux.users|What identifies a Linux user numerically?|UID|PID|Port|IP address|0|A UID is a numeric user identifier.
+linux.users|What is the usual UID of root?|1|0|1000|65535|1|The root account has UID zero.
+linux.users|Which command displays user and group identities?|pwd|mkdir|id|cat|2|id reports user and group identifiers.
+linux.permissions|What does r represent in permissions?|Rename|Remove|Restart|Read|3|The r permission grants read access.
+linux.permissions|What numeric value represents execute permission?|1|2|4|7|0|Execute permission has numeric value one.
+linux.permissions|What does chmod 750 grant the group?|Read and write|Read and execute|Write and execute|All permissions|1|Five combines read and execute permissions.
+linux.processes|What identifies a running process?|UID|GID|PID|DNS|2|A PID identifies a process.
+linux.processes|Which command displays running processes?|mkdir|chmod|pwd|ps|3|ps reports process information.
+linux.processes|What does SIGTERM normally request?|Graceful termination|File creation|User creation|Network restart|0|SIGTERM requests process termination.
+linux.administration|Which command runs permitted commands with elevated privileges?|pwd|sudo|ls|cat|1|sudo executes commands according to privilege policy.
+linux.administration|Which command reports filesystem disk usage?|ps|id|df|whoami|2|df reports filesystem space usage.
+linux.administration|What should be checked before changing a critical configuration?|Wallpaper|Browser history|Screen resolution|Backup and rollback plan|3|Backups and rollback plans reduce operational risk.
+net.basics|What is a computer network?|Connected communicating devices|Single text file|CPU instruction|Local folder|0|A network connects devices for communication.
+net.basics|What is a LAN?|Long Address Number|Local Area Network|Logical Access Node|Linux Application Name|1|A LAN connects devices within a local area.
+net.basics|What defines communication rules?|File extension|Password|Protocol|Screen resolution|2|Protocols define communication rules.
+net.ip|How many bits are in an IPv4 address?|16|64|128|32|3|IPv4 addresses contain 32 bits.
+net.ip|How many bits are in an IPv6 address?|128|32|48|64|0|IPv6 addresses contain 128 bits.
+net.ip|Which is an IPv4 loopback address?|8.8.8.8|127.0.0.1|192.168.1.1|1.1.1.1|1|127.0.0.1 is the conventional IPv4 loopback address.
+net.subnet|What does a /24 IPv4 prefix indicate?|24 hosts|24 routers|24 network bits|24 ports|2|The prefix identifies 24 network bits.
+net.subnet|How many total addresses are in an IPv4 /24 block?|24|128|254|256|3|Eight host bits provide 256 total addresses.
+net.subnet|What is the subnet mask for /24?|255.255.255.0|255.0.0.0|255.255.0.0|0.0.0.255|0|A /24 prefix corresponds to 255.255.255.0.
+net.transport|Which protocol provides reliable ordered byte delivery?|UDP|TCP|ARP|ICMP|1|TCP provides reliable ordered byte-stream delivery.
+net.transport|Which protocol sends connectionless datagrams?|TCP|HTTP|UDP|SSH|2|UDP provides connectionless datagram transport.
+net.transport|What establishes a standard TCP connection?|DNS lookup|ARP broadcast|File transfer|Three-way handshake|3|TCP normally establishes connections using a three-way handshake.
+net.ports|What is the default HTTPS port?|443|80|22|53|0|HTTPS conventionally uses port 443.
+net.ports|What is the default SSH port?|25|22|443|110|1|SSH conventionally uses port 22.
+net.ports|What is the conventional DNS service port?|21|80|53|3389|2|Traditional DNS uses port 53 over UDP or TCP.
+net.dns|What does DNS primarily resolve?|File permissions|CPU usage|User IDs|Domain names|3|DNS resolves names and provides associated records.
+net.dns|Which record maps a name to an IPv4 address?|A|AAAA|MX|TXT|0|An A record contains an IPv4 address.
+net.dns|Which record maps a name to an IPv6 address?|MX|AAAA|A|PTR|1|An AAAA record contains an IPv6 address.
+net.routing|What forwards packets between networks?|Text editor|Compiler|Router|Shell|2|Routers forward packets between networks.
+net.routing|What is a default gateway used for?|Changing passwords|Creating files|Resolving usernames|Reaching other networks|3|A default gateway forwards traffic when no more specific route matches.
+net.routing|Which matching route is normally preferred?|Longest prefix match|Shortest hostname|Largest port|Newest username|0|IP routing normally selects the most specific matching prefix.
+net.troubleshooting|Which command commonly tests ICMP reachability?|chmod|ping|mkdir|whoami|1|ping sends ICMP echo requests.
+net.troubleshooting|Which tool queries DNS records?|ps|df|nslookup|chmod|2|nslookup queries DNS information.
+net.troubleshooting|Which Linux command displays network interfaces and addresses?|pwd|cat|mkdir|ip addr|3|ip addr displays interface address information.
