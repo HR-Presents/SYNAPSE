@@ -2,6 +2,7 @@ from fastapi import APIRouter, HTTPException
 
 from app.api.v1.learning import DatabaseSession
 from app.engines.knowledge.graph import KnowledgeEngine
+from app.repositories.mastery import MasteryRepository
 from app.repositories.sessions import SessionRepository
 from app.schemas.learning import KnowledgeGraph
 from app.services.diagnostics import DiagnosticService
@@ -17,9 +18,7 @@ async def knowledge_graph(
     session_id: str,
     database: DatabaseSession,
 ) -> KnowledgeGraph:
-    session = await SessionRepository(database).get(
-        session_id,
-    )
+    session = await SessionRepository(database).get(session_id)
 
     if session is None:
         raise HTTPException(
@@ -27,9 +26,7 @@ async def knowledge_graph(
             detail="Learning session not found.",
         )
 
-    engine = KnowledgeEngine.for_topic(
-        session.topic_id,
-    )
+    engine = KnowledgeEngine.for_topic(session.topic_id)
 
     if session.status not in {"learning", "completed"}:
         return engine.snapshot()
@@ -42,4 +39,9 @@ async def knowledge_graph(
         if concept.answered > 0
     }
 
-    return engine.snapshot(evidence)
+    mastered = await MasteryRepository(database).mastered(session_id)
+
+    return engine.snapshot(
+        evidence=evidence,
+        mastered=mastered,
+    )

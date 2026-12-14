@@ -413,3 +413,38 @@ async def test_restart_preserves_attempt(tmp_path):
         assert stored == result
     finally:
         await third.close()
+
+
+async def test_restart_preserves_mastered_knowledge_graph(tmp_path):
+    url = f"sqlite+aiosqlite:///{tmp_path / 'knowledge_restart.db'}"
+
+    first = Database(url)
+    await first.initialize()
+
+    try:
+        session = await create_session(first)
+        assessment = await start(first, session)
+        result = await submit(first, assessment)
+
+        assert result.mastery_verified
+    finally:
+        await first.close()
+
+    second = Database(url)
+    await second.initialize()
+
+    try:
+        mastered_concepts = await mastered(second, session)
+
+        engine = MasteryEngine(TOPIC).knowledge
+        graph = engine.snapshot(mastered=mastered_concepts)
+
+        nodes = {node.id: node for node in graph.nodes}
+
+        assert nodes["linux.os"].status == "mastered"
+        assert nodes["linux.os"].mastery == 1.0
+
+        assert nodes["linux.shell"].status != "mastered"
+
+    finally:
+        await second.close()

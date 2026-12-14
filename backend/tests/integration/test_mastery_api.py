@@ -476,3 +476,46 @@ def test_openapi_contract(client):
         assert name in components
 
     assert len(schema["paths"]) == 15
+
+
+def test_verified_mastery_appears_in_knowledge_graph(client):
+    session = create_session(client)
+
+    attempt = assessment(client, session)
+    result = submit(client, attempt)
+
+    assert result.status_code == 200
+    assert result.json()["mastery_verified"] is True
+
+    response = client.get(f"{BASE}/knowledge-graph/{session}")
+
+    assert response.status_code == 200, response.text
+
+    graph = response.json()
+    node = next(item for item in graph["nodes"] if item["id"] == "linux.os")
+
+    assert node["status"] == "mastered"
+    assert node["mastery"] == 1.0
+
+
+def test_failed_mastery_does_not_mark_graph_node_mastered(client):
+    session = create_session(client)
+
+    attempt = assessment(client, session)
+    result = submit(
+        client,
+        attempt,
+        correct_count=3,
+    )
+
+    assert result.status_code == 200
+    assert result.json()["mastery_verified"] is False
+
+    response = client.get(f"{BASE}/knowledge-graph/{session}")
+
+    assert response.status_code == 200, response.text
+
+    graph = response.json()
+    node = next(item for item in graph["nodes"] if item["id"] == "linux.os")
+
+    assert node["status"] != "mastered"

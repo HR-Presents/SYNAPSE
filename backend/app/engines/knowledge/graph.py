@@ -75,23 +75,30 @@ class KnowledgeEngine:
     def snapshot(
         self,
         evidence: Mapping[str, float] | None = None,
+        mastered: set[str] | None = None,
     ) -> KnowledgeGraph:
         evidence = evidence or {}
+        mastered = mastered or set()
 
         if not set(evidence).issubset(self.concepts):
             raise ValueError("Unknown evidence concept.")
+
+        if not mastered.issubset(self.concepts):
+            raise ValueError("Unknown mastered concept.")
 
         nodes = []
 
         for concept_id in self.learning_order():
             concept = self.concepts[concept_id]
-
             score = evidence.get(concept_id, 0.0)
 
             if not 0.0 <= score <= 1.0:
                 raise ValueError("Invalid mastery score.")
 
-            if concept_id not in evidence:
+            if concept_id in mastered:
+                score = 1.0
+                status = "mastered"
+            elif concept_id not in evidence:
                 status = "unknown"
             elif score < 0.5:
                 status = "gap"
