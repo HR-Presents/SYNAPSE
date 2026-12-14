@@ -1,5 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { KnowledgeCore } from './components/ui/KnowledgeCore'
+import { DiagnosticWorkflow } from './features/diagnostics/DiagnosticWorkflow'
 import type { Topic } from './types/api'
 import './App.css'
 
@@ -25,7 +26,23 @@ const stages = [
 
 function App() {
   const [selectedTopic, setSelectedTopic] = useState<Topic | null>(null)
+
+  const [activeTopic, setActiveTopic] = useState<Topic | null>(null)
+
   const [motionEnabled, setMotionEnabled] = useState(true)
+
+  const mainRef = useRef<HTMLElement>(null)
+  const startButtonRef = useRef<HTMLButtonElement>(null)
+  const hasOpenedAssessment = useRef(false)
+
+  useEffect(() => {
+    if (activeTopic) {
+      hasOpenedAssessment.current = true
+      mainRef.current?.focus()
+    } else if (hasOpenedAssessment.current) {
+      startButtonRef.current?.focus()
+    }
+  }, [activeTopic])
 
   return (
     <div className={`app-shell ${motionEnabled ? '' : 'motion-paused'}`}>
@@ -34,17 +51,30 @@ function App() {
       </a>
 
       <header className="app-header">
-        <a className="brand" href="#main" aria-label="SYNAPSE home">
-          <span className="brand-mark" aria-hidden="true">
-            S
+        {activeTopic ? (
+          <span className="brand">
+            <span className="brand-mark" aria-hidden="true">
+              S
+            </span>
+            <span>SYNAPSE</span>
           </span>
-          <span>SYNAPSE</span>
-        </a>
+        ) : (
+          <a className="brand" href="#main" aria-label="SYNAPSE home">
+            <span className="brand-mark" aria-hidden="true">
+              S
+            </span>
+            <span>SYNAPSE</span>
+          </a>
+        )}
 
-        <nav aria-label="Main navigation">
-          <a href="#domains">Learning domains</a>
-          <a href="#workflow">How it works</a>
-        </nav>
+        {activeTopic ? (
+          <span className="workspace-mode">Diagnostic workspace</span>
+        ) : (
+          <nav aria-label="Main navigation">
+            <a href="#domains">Learning domains</a>
+            <a href="#workflow">How it works</a>
+          </nav>
+        )}
 
         <button
           className="motion-control"
@@ -56,101 +86,132 @@ function App() {
         </button>
       </header>
 
-      <main id="main" className="main-content">
-        <section className="hero" aria-labelledby="hero-title">
-          <div className="hero-copy">
-            <p className="eyebrow">ADAPTIVE KNOWLEDGE INTELLIGENCE</p>
+      <main id="main" className="main-content" ref={mainRef} tabIndex={-1}>
+        {activeTopic ? (
+          <DiagnosticWorkflow
+            key={activeTopic.id}
+            initialTopicId={activeTopic.id}
+            onExit={() => setActiveTopic(null)}
+          />
+        ) : (
+          <>
+            <section className="hero" aria-labelledby="hero-title">
+              <div className="hero-copy">
+                <p className="eyebrow">ADAPTIVE KNOWLEDGE INTELLIGENCE</p>
 
-            <h1 id="hero-title">
-              Beyond answers.
-              <span>Build understanding.</span>
-            </h1>
+                <h1 id="hero-title">
+                  Beyond answers.
+                  <span>Build understanding.</span>
+                </h1>
 
-            <p className="hero-description">
-              Discover what you know, understand what you are missing, and develop genuine mastery
-              through adaptive learning.
-            </p>
+                <p className="hero-description">
+                  Discover what you know, understand what you are missing, and develop genuine
+                  mastery through adaptive learning.
+                </p>
 
-            <a className="primary-button" href="#domains">
-              Explore learning domains
-              <span aria-hidden="true"> &rarr;</span>
-            </a>
+                <a className="primary-button" href="#domains">
+                  Explore learning domains
+                  <span aria-hidden="true"> &rarr;</span>
+                </a>
 
-            <p className="development-note">Development preview — backend integration pending.</p>
-          </div>
-
-          <KnowledgeCore />
-        </section>
-
-        <section id="domains" className="section">
-          <p className="eyebrow">LEARNING WORKSPACE</p>
-          <h2>Choose your learning domain.</h2>
-
-          <p className="section-description">
-            Begin with a topic. SYNAPSE will adapt your learning experience to your understanding.
-          </p>
-
-          <p className="development-note">Preview curriculum — local development fixtures.</p>
-
-          <div className="topic-grid">
-            {topics.map((topic, index) => (
-              <button
-                key={topic.id}
-                type="button"
-                className="topic-card"
-                aria-pressed={selectedTopic?.id === topic.id}
-                onClick={() => setSelectedTopic(topic)}
-              >
-                <span className="topic-number">DOMAIN 0{index + 1}</span>
-                <h3>{topic.title}</h3>
-                <p>{topic.description}</p>
-                <span className="topic-action">
-                  {selectedTopic?.id === topic.id ? 'Selected' : 'Select domain'}
-                </span>
-              </button>
-            ))}
-          </div>
-
-          {selectedTopic && (
-            <section
-              className="selection-panel"
-              aria-label="Selected learning domain"
-              aria-live="polite"
-            >
-              <div>
-                <p className="eyebrow">SELECTED DOMAIN</p>
-                <h3>{selectedTopic.title}</h3>
-                <p>
-                  Diagnostic assessments will become available when the assessment module is
-                  implemented.
+                <p className="development-note">
+                  Development preview &mdash; backend integration pending.
                 </p>
               </div>
 
-              <button
-                className="secondary-button"
-                type="button"
-                onClick={() => setSelectedTopic(null)}
-              >
-                Clear selection
-              </button>
+              <KnowledgeCore />
             </section>
-          )}
-        </section>
 
-        <section id="workflow" className="section">
-          <p className="eyebrow">THE LEARNING LOOP</p>
-          <h2>Understanding, not memorization.</h2>
+            <section id="domains" className="section">
+              <p className="eyebrow">LEARNING WORKSPACE</p>
 
-          <div className="workflow-grid">
-            {stages.map(([number, title, description]) => (
-              <article className="workflow-card" key={number}>
-                <span>{number}</span>
-                <h3>{title}</h3>
-                <p>{description}</p>
-              </article>
-            ))}
-          </div>
-        </section>
+              <h2>Choose your learning domain.</h2>
+
+              <p className="section-description">
+                Begin with a topic. SYNAPSE will adapt your learning experience to your
+                understanding.
+              </p>
+
+              <p className="development-note">
+                Preview curriculum &mdash; local development fixtures.
+              </p>
+
+              <div className="topic-grid">
+                {topics.map((topic, index) => (
+                  <button
+                    key={topic.id}
+                    type="button"
+                    className="topic-card"
+                    aria-pressed={selectedTopic?.id === topic.id}
+                    onClick={() => setSelectedTopic(topic)}
+                  >
+                    <span className="topic-number">DOMAIN 0{index + 1}</span>
+
+                    <h3>{topic.title}</h3>
+
+                    <p>{topic.description}</p>
+
+                    <span className="topic-action">
+                      {selectedTopic?.id === topic.id ? 'Selected' : 'Select domain'}
+                    </span>
+                  </button>
+                ))}
+              </div>
+
+              {selectedTopic && (
+                <section
+                  className="selection-panel"
+                  aria-label="Selected learning domain"
+                  aria-live="polite"
+                >
+                  <div>
+                    <p className="eyebrow">SELECTED DOMAIN</p>
+
+                    <h3>{selectedTopic.title}</h3>
+
+                    <p>Begin a diagnostic assessment to collect evidence of your understanding.</p>
+                  </div>
+
+                  <div className="selection-actions">
+                    <button
+                      className="secondary-button"
+                      type="button"
+                      onClick={() => setSelectedTopic(null)}
+                    >
+                      Clear selection
+                    </button>
+
+                    <button
+                      className="primary-button"
+                      type="button"
+                      ref={startButtonRef}
+                      onClick={() => setActiveTopic(selectedTopic)}
+                    >
+                      Start assessment
+                      <span aria-hidden="true">&rarr;</span>
+                    </button>
+                  </div>
+                </section>
+              )}
+            </section>
+
+            <section id="workflow" className="section">
+              <p className="eyebrow">THE LEARNING LOOP</p>
+
+              <h2>Understanding, not memorization.</h2>
+
+              <div className="workflow-grid">
+                {stages.map(([number, title, description]) => (
+                  <article className="workflow-card" key={number}>
+                    <span>{number}</span>
+                    <h3>{title}</h3>
+                    <p>{description}</p>
+                  </article>
+                ))}
+              </div>
+            </section>
+          </>
+        )}
       </main>
 
       <footer className="app-footer">

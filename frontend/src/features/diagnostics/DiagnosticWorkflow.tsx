@@ -30,12 +30,15 @@ type WorkflowState =
 
 interface DiagnosticWorkflowProps {
   onExit: () => void
+  initialTopicId?: string
 }
 
-export function DiagnosticWorkflow({ onExit }: DiagnosticWorkflowProps) {
-  const [state, setState] = useState<WorkflowState>({
-    stage: 'selection',
-  })
+export function DiagnosticWorkflow({ onExit, initialTopicId }: DiagnosticWorkflowProps) {
+  const [state, setState] = useState<WorkflowState>(() =>
+    initialTopicId && topics.some((topic) => topic.id === initialTopicId)
+      ? { stage: 'assessment', topicId: initialTopicId }
+      : { stage: 'selection' },
+  )
 
   if (state.stage === 'selection') {
     return (
