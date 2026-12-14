@@ -13,6 +13,7 @@ from sqlalchemy.ext.asyncio import (
 from app.core.config import get_settings
 from app.database.base import Base
 from app.models import diagnostic as diagnostic_models  # noqa: F401
+from app.models import mastery as mastery_models  # noqa: F401
 from app.models import session as session_models  # noqa: F401
 
 

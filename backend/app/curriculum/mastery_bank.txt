@@ -1,0 +1,80 @@
+linux.os|Two applications request memory simultaneously. Which component coordinates allocation?|Terminal|Operating system|Text editor|Shell|1|The operating system manages memory allocation between applications.
+linux.os|A program requests access to a storage device. Which component normally manages low-level device access?|Browser|Document|Command history|Kernel|3|The kernel manages hardware through device interfaces.
+linux.os|A background application consumes CPU time. What manages CPU scheduling?|Operating system kernel|Filesystem path|DNS resolver|Terminal emulator|0|The kernel schedules execution of processes.
+linux.os|An application needs to read a file without controlling the disk directly. What should it use?|Raw network packets|User account names|Operating system interfaces|Screen settings|2|Operating system interfaces provide controlled access to filesystem services.
+linux.os|A graphical desktop crashes but the kernel remains operational. What may still be possible?|No computation can continue|Other running processes may continue|All files must disappear|The CPU must restart|1|A desktop failure does not necessarily stop the operating system.
+linux.shell|A user enters a command in Bash. What interprets the command syntax?|Disk controller|Network switch|Bash|Filesystem root|2|Bash interprets shell command syntax.
+linux.shell|What does ls followed by a pipe and wc -l count?|Lines in the ls output|Available CPU cores|Bytes of free memory|User accounts|0|The pipeline sends ls output to wc for line counting.
+linux.shell|Which component provides the interface displaying a shell session?|Kernel scheduler|Router|Package database|Terminal emulator|3|A terminal emulator provides an interface for interacting with a shell.
+linux.shell|A user closes one shell session. What can remain running?|Nothing on the machine|The operating system and unrelated processes|Only the monitor|Only the filesystem root|1|Closing a shell does not shut down the entire operating system.
+linux.shell|A script contains a series of Bash commands. Which component interprets them when executed with Bash?|DNS server|Disk partition|Bash interpreter|Network interface|2|The Bash interpreter processes the script commands.
+linux.filesystem|The working directory is /home/ana. Where does notes.txt resolve?|/notes.txt|/home/notes.txt|/home/ana/notes.txt|/ana/notes.txt|2|Relative paths are resolved from the working directory.
+linux.filesystem|From /home/ana/docs, what does ../report.txt refer to?|/home/ana/report.txt|/report.txt|/home/report.txt|/home/ana/docs/report.txt|0|The parent directory of docs is /home/ana.
+linux.filesystem|Which path refers to the same location regardless of the working directory?|./logs|logs/app.log|../logs|/var/log/app.log|3|Absolute paths begin at the filesystem root.
+linux.filesystem|The working directory is /tmp. What does ./data refer to?|/data|/tmp/data|/home/data|/tmp/tmp/data|1|A single dot represents the current directory.
+linux.filesystem|What is the parent directory of /var/log?|/log|/home|/var|/tmp|2|Removing the final path component identifies its parent.
+linux.commands|Which sequence creates a directory named lab and enters it?|mkdir lab && cd lab|cd lab && pwd|ls lab && pwd|pwd && ls lab|0|mkdir creates the directory and cd enters it if creation succeeds.
+linux.commands|After changing directories, which command confirms your location?|mkdir|cat|pwd|id|2|pwd displays the current working directory.
+linux.commands|Which command lists entries inside /tmp without changing directory?|cd /tmp|mkdir /tmp|pwd /tmp|ls /tmp|3|ls accepts a directory path to inspect.
+linux.commands|From /home/ana/docs, which command moves to /home/ana?|cd /|cd ..|mkdir ..|ls ..|1|cd .. changes to the parent directory.
+linux.commands|Which command displays the contents of an existing text file named notes.txt?|mkdir notes.txt|cd notes.txt|cat notes.txt|pwd notes.txt|2|cat writes file contents to standard output.
+linux.users|Two accounts have different UIDs. What do those identifiers distinguish?|User identities|Network services|Disk partitions|Process priorities|0|UIDs identify user accounts.
+linux.users|A file grants group read permission. Which information helps determine whether Ana qualifies?|CPU frequency|Group membership|Screen resolution|Process name|1|Group membership helps determine applicable group permissions.
+linux.users|An account has UID 0. What does this normally indicate?|A network port|A process identifier|A regular group|Root identity|3|UID zero conventionally identifies root.
+linux.users|Which command checks the current account's UID and group memberships?|df|pwd|id|ls|2|id reports user and group identifiers.
+linux.users|A file is associated with GID 2000. What does that value identify?|A group|A CPU core|A network interface|A process|0|A GID identifies a group.
+linux.permissions|What basic permission bits does chmod 740 assign to the group?|Write only|Read only|Execute only|Read and execute|1|The group digit four represents read permission.
+linux.permissions|Which octal mode grants owner read/write, group read and others no permissions?|600|660|644|640|3|Six represents read/write and four represents read.
+linux.permissions|Which numeric permission combines write and execute?|3|4|5|6|0|Write has value two and execute has value one.
+linux.permissions|Which directory permission is needed for ordinary path traversal?|Read only|Write only|Execute|Rename|2|Execute permission allows traversal subject to other access controls.
+linux.permissions|What basic permissions does chmod 705 assign to others?|Read and write|Read and execute|Write only|All permissions|1|The final digit five combines read and execute.
+linux.processes|Two running instances of a program have different PIDs. What distinguishes them?|Their filesystem roots|Their user passwords|Their process identities|Their DNS records|2|PIDs identify individual processes within a namespace.
+linux.processes|Before requesting termination of a process, what should an administrator verify?|The target process identity|The wallpaper|The DNS record type|The keyboard layout|0|Verifying the target reduces unintended process termination.
+linux.processes|A process receives SIGTERM. What may happen?|Its files are always deleted|The computer always restarts|Its UID becomes zero|It may handle or ignore the signal|3|SIGTERM requests termination but may be handled or ignored.
+linux.processes|Which command can inspect a process before deciding whether to stop it?|mkdir|ps|chmod|pwd|1|ps reports process information.
+linux.processes|A program starts executing. What is its executing instance called?|Filesystem|Group|Process|Network port|2|A process is an executing program instance.
+linux.administration|A filesystem reports low available capacity. Which command should be used first to inspect capacity?|id|df -h|pwd|whoami|1|df -h reports filesystem space in readable units.
+linux.administration|A critical configuration change may fail. What reduces recovery risk?|Changing the wallpaper|Deleting all logs|Ignoring existing settings|A tested backup and rollback procedure|3|A tested recovery procedure helps restore service after failure.
+linux.administration|A permitted administrative command requires elevated privileges. Which tool may provide them under policy?|sudo|pwd|cat|ls|0|sudo executes commands according to configured privilege policy.
+linux.administration|After changing a service configuration, what is an appropriate next action?|Assume success|Delete the backup|Verify expected service behavior|Ignore errors|2|Post-change verification confirms whether the change worked.
+linux.administration|An administrator needs to inspect a problem before modifying the system. What is the safest initial approach?|Make several unrelated changes|Collect relevant system information|Disable every service|Remove configuration files|1|Observation before modification supports safer troubleshooting.
+net.basics|Two computers exchange files over the same office network. What enables this communication?|Shared screen resolution|Matching usernames|Compatible network protocols|Identical file names|2|Compatible protocols allow devices to exchange information.
+net.basics|Which example describes a LAN?|Devices connected within an office|All files on a disk|A single CPU instruction|One application window|0|A LAN connects devices within a limited local area.
+net.basics|Two devices use incompatible communication rules. What may happen?|Their storage automatically doubles|Their clocks always synchronize|Their passwords become identical|They may fail to communicate correctly|3|Communication requires compatible protocol behavior.
+net.basics|Which device commonly connects wireless clients to a local network?|Text editor|Wireless access point|Compiler|Terminal|1|A wireless access point connects wireless clients to a network.
+net.basics|Two devices are connected physically but cannot exchange data. What should be checked?|Wallpaper|File extensions|Network configuration and access rules|Keyboard color|2|Physical connectivity alone does not guarantee successful communication.
+net.ip|Which address uses IPv6 notation?|192.0.2.20|2001:db8::20|255.255.255.0|127.0.0.1|1|IPv6 addresses use hexadecimal groups separated by colons.
+net.ip|A program connects to 127.0.0.1. Which destination does this normally represent?|A remote DNS server|The default router|An external website|The local host|3|127.0.0.1 is a conventional IPv4 loopback address.
+net.ip|Which address uses IPv4 notation?|192.0.2.25|2001:db8::25|::1|fe80::1|0|IPv4 addresses are commonly represented using dotted decimal notation.
+net.ip|Which protocol provides the larger address space?|IPv4|TCP|IPv6|UDP|2|IPv6 uses 128-bit addresses compared with IPv4's 32 bits.
+net.ip|What does an IP address normally identify for packet delivery?|A text file|A network interface|A user password|A CPU instruction|1|IP addresses identify interfaces for network communication.
+net.subnet|How many total IPv4 addresses are in a /25 block?|64|256|128|512|2|Seven remaining address bits provide 128 addresses.
+net.subnet|How many total IPv4 addresses are in a /27 block?|32|27|64|128|0|Five remaining address bits provide 32 addresses.
+net.subnet|Which IPv4 prefix represents the smallest address block?|/16|/24|/25|/28|3|A longer prefix leaves fewer bits for addresses.
+net.subnet|What subnet mask corresponds to an IPv4 /25?|255.255.255.0|255.255.255.128|255.255.0.0|255.255.255.192|1|A /25 mask has 25 leading one bits.
+net.subnet|How many total addresses are in an IPv4 /30 block?|30|2|4|8|2|Two remaining address bits provide four total addresses.
+net.transport|An application requires an ordered reliable byte stream. Which transport fits this requirement?|TCP|ICMP|ARP|UDP|0|TCP provides reliable ordered byte-stream delivery while functional.
+net.transport|A real-time application tolerates loss and does not require transport-level retransmission. Which transport may be appropriate?|ARP|UDP|ICMP|DNS|1|UDP does not provide built-in retransmission or ordering guarantees.
+net.transport|UDP datagrams arrive in a different order from transmission. What should an application assume?|The operating system must restart|UDP always repairs ordering|The sender must be offline|The application may need to handle ordering|3|UDP does not guarantee delivery order.
+net.transport|A TCP connection fails permanently during a transfer. What can the application conclude?|All bytes must have arrived|UDP automatically finishes the transfer|The application must handle the failure|TCP guarantees delivery despite permanent failure|2|TCP reliability does not eliminate connection failures.
+net.transport|Which transport offers datagram boundaries to an application?|UDP|TCP byte stream|IP routing table|DNS cache|0|UDP exposes datagrams rather than a continuous byte stream.
+net.ports|One server hosts SSH and HTTPS. What distinguishes their usual TCP endpoints?|Different port numbers|Different CPU models|Different file extensions|Different user passwords|0|Transport ports distinguish service endpoints.
+net.ports|Which conventional TCP endpoint should a client try for SSH?|443|22|53|80|1|SSH commonly listens on TCP port 22.
+net.ports|Can TCP port 53 and UDP port 53 exist on the same IP address?|Never|Only with two operating systems|Only when IPv6 is disabled|Yes, their port spaces are separate|3|TCP and UDP have separate port number spaces.
+net.ports|A service is explicitly configured on TCP port 8443. Which port should its client target?|22|53|8443|Always 443|2|Clients must target the configured service port.
+net.ports|Which transport endpoint is commonly associated with HTTP/3?|UDP 443|TCP 22|UDP 22|TCP 25|0|HTTP/3 commonly uses QUIC over UDP port 443.
+net.dns|A hostname must resolve to 192.0.2.40. Which record should be configured?|AAAA|A|MX|TXT|1|An A record contains an IPv4 address.
+net.dns|A service has address 2001:db8::40. Which DNS record can publish it?|A|MX|PTR|AAAA|3|An AAAA record contains an IPv6 address.
+net.dns|A hostname has both A and AAAA records. What does this indicate?|It publishes IPv4 and IPv6 addresses|It has no IP addresses|It must use two passwords|It cannot use DNS|0|A and AAAA records publish IPv4 and IPv6 addresses respectively.
+net.dns|A traditional DNS response is too large for the available UDP exchange. Which transport may DNS use instead?|ICMP|ARP|TCP|No transport|2|Traditional DNS also supports TCP.
+net.dns|A hostname resolves to an outdated IP address. What should be investigated?|CPU scheduling|DNS records and cached responses|File permissions only|Process identifiers|1|Incorrect or cached DNS records can produce outdated resolution.
+net.routing|A destination matches both /8 and /24 routes. Which normally wins?|The /8 route|The newest route regardless of prefix|The /24 route|The route with the largest port|2|Longest-prefix matching prefers the more specific route.
+net.routing|No specific route matches a destination but a default route exists. Which route is considered?|The default route|A random DNS record|A filesystem path|A user account|0|The default route applies when no more specific route matches.
+net.routing|Which device commonly forwards packets between separate IP networks?|Compiler|Text editor|Terminal emulator|Router|3|Routers forward packets between IP networks.
+net.routing|A destination matches /16 and /25 routes. Which is more specific?|/16|/25|Both equally|Neither|1|The /25 prefix describes a smaller address range.
+net.routing|A host can reach its local network but cannot reach remote networks. What configuration is relevant?|Screen resolution|File owner|Default gateway|Shell history|2|The default gateway may be required to reach remote networks.
+net.troubleshooting|A service works by IP address but fails by hostname. What should be investigated first?|Disk capacity|DNS resolution|File ownership|CPU temperature|1|The difference suggests a possible name-resolution problem.
+net.troubleshooting|A host does not reply to ping. What can be concluded?|It is certainly powered off|Its files were deleted|Its DNS records are invalid|ICMP replies may be blocked or unreachable|3|A failed ping does not establish that the host is offline.
+net.troubleshooting|Which Linux command inspects configured interface addresses?|ip addr|chmod|mkdir|pwd|0|ip addr displays network interface address information.
+net.troubleshooting|Which tool can inspect DNS resolution for a hostname?|df|ps|nslookup|id|2|nslookup queries DNS information.
+net.troubleshooting|A service is unreachable. What is a sensible initial troubleshooting approach?|Change every setting immediately|Check configuration, connectivity and service behavior systematically|Delete all routes|Disable all network interfaces|1|Systematic checks help isolate the cause without unnecessary changes.

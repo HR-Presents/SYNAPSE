@@ -1,0 +1,478 @@
+import pytest
+from fastapi.testclient import TestClient
+
+from app.curriculum.mastery import get_mastery_questions
+from app.engines.diagnostics.scoring import DiagnosticEngine
+from app.engines.mastery.engine import MasteryEngine
+from app.main import create_app
+
+BASE = "/api/v1"
+LINUX = "linux-fundamentals"
+NETWORKING = "networking-fundamentals"
+
+
+@pytest.fixture
+def client(tmp_path):
+    url = f"sqlite+aiosqlite:///{tmp_path / 'mastery-api.db'}"
+
+    with TestClient(create_app(database_url=url)) as test:
+        yield test
+
+
+def create_session(client, topic=LINUX, complete=True):
+    response = client.post(
+        f"{BASE}/sessions",
+        json={"topic_id": topic},
+    )
+
+    assert response.status_code == 201
+
+    session_id = response.json()["id"]
+
+    if complete:
+        response = client.post(
+            f"{BASE}/diagnostics/start",
+            json={"session_id": session_id},
+        )
+
+        assert response.status_code == 200
+
+        engine = DiagnosticEngine(topic)
+
+        for question in engine.questions.values():
+            response = client.post(
+                f"{BASE}/diagnostics/answer",
+                json={
+                    "session_id": session_id,
+                    "question_id": question.id,
+                    "selected_index": question.correct_index,
+                    "confidence": 0.95,
+                },
+            )
+
+            assert response.status_code == 200
+
+        assert response.json()["completed"]
+
+    return session_id
+
+
+def start(client, session_id, concept="linux.os"):
+    return client.post(
+        f"{BASE}/mastery/start",
+        json={
+            "session_id": session_id,
+            "concept_id": concept,
+        },
+    )
+
+
+def assessment(client, session_id, concept="linux.os"):
+    response = start(client, session_id, concept)
+
+    assert response.status_code == 200, response.text
+
+    return response.json()
+
+
+def submission(attempt, topic=LINUX, correct_count=5):
+    bank = {
+        question.id: question
+        for question in get_mastery_questions(
+            topic,
+            attempt["concept_id"],
+        )
+    }
+
+    answers = []
+
+    for index, question in enumerate(attempt["questions"]):
+        original = bank[question["id"]]
+
+        correct = question["options"].index(original.options[original.correct_index])
+
+        selected = correct if index < correct_count else (correct + 1) % 4
+
+        answers.append(
+            {
+                "question_id": question["id"],
+                "selected_index": selected,
+            }
+        )
+
+    return {
+        "session_id": attempt["session_id"],
+        "attempt_id": attempt["attempt_id"],
+        "answers": answers,
+    }
+
+
+def submit(client, attempt, topic=LINUX, correct_count=5):
+    return client.post(
+        f"{BASE}/mastery/submit",
+        json=submission(
+            attempt,
+            topic,
+            correct_count,
+        ),
+    )
+
+
+def result_url(session_id, attempt_id):
+    return f"{BASE}/mastery/{session_id}/attempts/{attempt_id}"
+
+
+def test_start_unknown_session(client):
+    response = start(client, "unknown")
+
+    assert response.status_code == 404
+    assert "error" in response.json()
+
+
+def test_start_requires_diagnostics(client):
+    session = create_session(client, complete=False)
+
+    assert start(client, session).status_code == 409
+
+
+def test_start_unknown_concept(client):
+    session = create_session(client)
+
+    assert (
+        start(
+            client,
+            session,
+            "unknown",
+        ).status_code
+        == 404
+    )
+
+
+def test_cross_curriculum_concept(client):
+    session = create_session(client)
+
+    assert (
+        start(
+            client,
+            session,
+            "net.dns",
+        ).status_code
+        == 404
+    )
+
+
+def test_prerequisite_enforcement(client):
+    session = create_session(client)
+
+    assert (
+        start(
+            client,
+            session,
+            "linux.permissions",
+        ).status_code
+        == 409
+    )
+
+
+def test_public_assessment_contract(client):
+    session = create_session(client)
+    attempt = assessment(client, session)
+
+    assert attempt["session_id"] == session
+    assert attempt["concept_id"] == "linux.os"
+    assert attempt["total_questions"] == 5
+    assert attempt["passing_score"] == 0.8
+
+    for question in attempt["questions"]:
+        assert set(question) == {
+            "id",
+            "concept_id",
+            "prompt",
+            "options",
+        }
+
+        assert len(question["options"]) == 4
+
+
+def test_resume_preserves_public_assessment(client):
+    session = create_session(client)
+
+    first = assessment(client, session)
+    second = assessment(client, session)
+
+    assert first == second
+
+
+@pytest.mark.parametrize("correct_count", range(6))
+def test_scoring_boundaries(client, correct_count):
+    session = create_session(client)
+    attempt = assessment(client, session)
+
+    response = submit(
+        client,
+        attempt,
+        correct_count=correct_count,
+    )
+
+    assert response.status_code == 200
+
+    result = response.json()
+
+    assert result["correct"] == correct_count
+    assert result["score"] == correct_count / 5
+    assert result["passed"] == (correct_count >= 4)
+    assert result["mastery_verified"] == result["passed"]
+
+
+def test_completed_result_retrieval(client):
+    session = create_session(client)
+    attempt = assessment(client, session)
+
+    response = submit(client, attempt)
+
+    assert response.status_code == 200
+
+    stored = client.get(result_url(session, attempt["attempt_id"]))
+
+    assert stored.status_code == 200
+    assert stored.json() == response.json()
+
+
+def test_incomplete_result_rejected(client):
+    session = create_session(client)
+    attempt = assessment(client, session)
+
+    response = client.get(result_url(session, attempt["attempt_id"]))
+
+    assert response.status_code == 409
+
+
+def test_unknown_attempt(client):
+    session = create_session(client)
+
+    response = client.get(result_url(session, "unknown"))
+
+    assert response.status_code == 404
+
+
+def test_replay_rejected(client):
+    session = create_session(client)
+    attempt = assessment(client, session)
+
+    assert submit(client, attempt).status_code == 200
+    assert submit(client, attempt).status_code == 409
+
+
+def test_duplicate_answer_rejected(client):
+    session = create_session(client)
+    attempt = assessment(client, session)
+
+    payload = submission(attempt)
+    payload["answers"][1] = payload["answers"][0]
+
+    response = client.post(
+        f"{BASE}/mastery/submit",
+        json=payload,
+    )
+
+    assert response.status_code == 400
+    assert assessment(client, session) == attempt
+
+
+def test_partial_submission_rejected(client):
+    session = create_session(client)
+    attempt = assessment(client, session)
+
+    payload = submission(attempt)
+    payload["answers"].pop()
+
+    response = client.post(
+        f"{BASE}/mastery/submit",
+        json=payload,
+    )
+
+    assert response.status_code == 422
+
+
+@pytest.mark.parametrize(
+    "selected_index",
+    [-1, 4, True, "1", 1.5],
+)
+def test_invalid_selected_index(client, selected_index):
+    session = create_session(client)
+    attempt = assessment(client, session)
+
+    payload = submission(attempt)
+    payload["answers"][0]["selected_index"] = selected_index
+
+    response = client.post(
+        f"{BASE}/mastery/submit",
+        json=payload,
+    )
+
+    assert response.status_code == 422
+
+
+def test_client_cannot_supply_mastery(client):
+    session = create_session(client)
+    attempt = assessment(client, session)
+
+    payload = submission(attempt)
+    payload["mastery_verified"] = True
+
+    response = client.post(
+        f"{BASE}/mastery/submit",
+        json=payload,
+    )
+
+    assert response.status_code == 422
+
+
+def test_cross_session_submission_rejected(client):
+    first = create_session(client)
+    second = create_session(client)
+
+    attempt = assessment(client, first)
+
+    payload = submission(attempt)
+    payload["session_id"] = second
+
+    response = client.post(
+        f"{BASE}/mastery/submit",
+        json=payload,
+    )
+
+    assert response.status_code == 404
+
+
+def test_cross_session_result_rejected(client):
+    first = create_session(client)
+    second = create_session(client)
+
+    attempt = assessment(client, first)
+
+    assert submit(client, attempt).status_code == 200
+
+    response = client.get(result_url(second, attempt["attempt_id"]))
+
+    assert response.status_code == 404
+
+
+def test_failure_and_retry(client):
+    session = create_session(client)
+    first = assessment(client, session)
+
+    failed = submit(
+        client,
+        first,
+        correct_count=2,
+    )
+
+    assert failed.status_code == 200
+    assert not failed.json()["mastery_verified"]
+
+    assert (
+        start(
+            client,
+            session,
+            "linux.shell",
+        ).status_code
+        == 409
+    )
+
+    second = assessment(client, session)
+
+    assert second["attempt_id"] != first["attempt_id"]
+
+    passed = submit(client, second)
+
+    assert passed.status_code == 200
+    assert passed.json()["mastery_verified"]
+
+
+def test_verified_mastery_unlocks_concept(client):
+    session = create_session(client)
+    attempt = assessment(client, session)
+
+    assert submit(client, attempt).status_code == 200
+
+    unlocked = assessment(
+        client,
+        session,
+        "linux.shell",
+    )
+
+    assert unlocked["concept_id"] == "linux.shell"
+
+
+def test_mastered_concept_cannot_restart(client):
+    session = create_session(client)
+    attempt = assessment(client, session)
+
+    assert submit(client, attempt).status_code == 200
+    assert start(client, session).status_code == 409
+
+
+@pytest.mark.parametrize("topic", [LINUX, NETWORKING])
+def test_full_curriculum_journey(client, topic):
+    session = create_session(client, topic)
+
+    diagnostics_path = f"{BASE}/diagnostics/{session}/results"
+
+    original = client.get(diagnostics_path).json()
+
+    engine = MasteryEngine(topic)
+
+    for concept in engine.knowledge.learning_order():
+        attempt = assessment(
+            client,
+            session,
+            concept,
+        )
+
+        response = submit(
+            client,
+            attempt,
+            topic,
+        )
+
+        assert response.status_code == 200
+        assert response.json()["mastery_verified"]
+
+    response = client.get(f"{BASE}/sessions/{session}")
+
+    assert response.status_code == 200
+    assert response.json()["status"] == "completed"
+
+    assert client.get(diagnostics_path).json() == original
+
+
+def test_openapi_contract(client):
+    schema = client.get("/openapi.json").json()
+
+    expected = {
+        f"{BASE}/mastery/start": "post",
+        f"{BASE}/mastery/submit": "post",
+        (f"{BASE}/mastery/{{session_id}}/attempts/{{attempt_id}}"): "get",
+    }
+
+    for path, method in expected.items():
+        assert path in schema["paths"]
+
+        operation = schema["paths"][path][method]
+
+        assert "200" in operation["responses"]
+        assert "404" in operation["responses"]
+        assert "409" in operation["responses"]
+
+    components = schema["components"]["schemas"]
+
+    for name in (
+        "MasteryStart",
+        "MasterySubmit",
+        "MasteryAssessment",
+        "MasteryResult",
+    ):
+        assert name in components
+
+    assert len(schema["paths"]) == 15
