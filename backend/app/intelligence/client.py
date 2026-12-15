@@ -9,11 +9,23 @@ class OllamaClient:
         settings = get_settings()
 
         try:
-            async with httpx.AsyncClient(timeout=5.0) as client:
-                response = await client.get(f"{settings.ollama_url}/api/tags")
+            async with httpx.AsyncClient(
+                timeout=5.0, trust_env=False, follow_redirects=False
+            ) as client:
+                response = await client.get(
+                    f"{settings.ollama_url.rstrip('/')}/api/tags"
+                )
                 response.raise_for_status()
 
-                models = [item["name"] for item in response.json().get("models", [])]
+                payload = response.json()
+                if not isinstance(payload, dict):
+                    raise ValueError("Invalid model catalog")
+                entries = payload.get("models")
+                if not isinstance(entries, list):
+                    raise ValueError("Invalid model list")
+                models = [item["name"] for item in entries]
+                if not all(isinstance(name, str) for name in models):
+                    raise ValueError("Invalid model name")
 
                 available = settings.ollama_model in models
 

@@ -40,6 +40,9 @@ class TutorService:
             answers,
         )
 
+        # Context contains detached schema data; release the read transaction.
+        await self.diagnostics.database.rollback()
+
         return await self.tutor.teach(
             context,
             use_ai=request.use_ai,

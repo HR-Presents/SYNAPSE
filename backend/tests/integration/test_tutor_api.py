@@ -465,3 +465,26 @@ def test_openapi_contract(client):
 
     assert "TutorRequest" in schema["components"]["schemas"]
     assert "TutorResponse" in schema["components"]["schemas"]
+
+
+def test_tutor_releases_transaction_before_inference(client, monkeypatch):
+    from app.intelligence.tutor import GroundedTutor
+    from app.services.tutor import TutorService
+
+    original_init = TutorService.__init__
+    original_teach = GroundedTutor.teach
+    sessions = []
+
+    def capture(self, database, tutor=None):
+        original_init(self, database, tutor)
+        sessions.append(database)
+
+    async def teach(self, *args, **kwargs):
+        assert not sessions[-1].in_transaction()
+        return await original_teach(self, *args, **kwargs)
+
+    monkeypatch.setattr(TutorService, "__init__", capture)
+    monkeypatch.setattr(GroundedTutor, "teach", teach)
+    sid = create_session(client)
+    complete_diagnostics(client, sid)
+    assert explain(client, sid).status_code == 200
