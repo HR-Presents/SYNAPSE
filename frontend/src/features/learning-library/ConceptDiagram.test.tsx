@@ -13,6 +13,9 @@ const completedSubjects = [
   'algebra',
   'geometry',
   'statistics',
+  'physics',
+  'chemistry',
+  'biology',
 ]
 
 describe('Educational concept diagrams', () => {
@@ -28,12 +31,12 @@ describe('Educational concept diagrams', () => {
     }
   })
 
-  it('contains at least 64 valid curriculum diagrams', () => {
+  it('contains at least 88 valid curriculum diagrams', () => {
     const ids = new Set(curriculum.lessons.map((lesson) => lesson.concept_id))
 
     const entries = Object.entries(conceptDiagrams)
 
-    expect(entries.length).toBeGreaterThanOrEqual(64)
+    expect(entries.length).toBeGreaterThanOrEqual(88)
     expect(entries.length).toBeLessThanOrEqual(ids.size)
 
     for (const [id, diagram] of entries) {
@@ -72,5 +75,58 @@ describe('Educational concept diagrams', () => {
     const { container } = render(<ConceptDiagram conceptId="unknown" />)
 
     expect(container).toBeEmptyDOMElement()
+  })
+})
+
+describe('Scientific concept diagrams', () => {
+  it.each(
+    curriculum.lessons.filter((lesson) =>
+      ['physics', 'chemistry', 'biology'].includes(lesson.topic_id),
+    ),
+  )('renders the scientific diagram for $concept_id', (lesson) => {
+    render(<ConceptDiagram conceptId={lesson.concept_id} />)
+
+    const diagram = conceptDiagrams[lesson.concept_id]!
+
+    expect(screen.getByRole('figure', { name: diagram.title })).toBeInTheDocument()
+
+    expect(screen.getByText(diagram.explanation)).toBeInTheDocument()
+  })
+})
+
+describe('Universal visualization coverage', () => {
+  it('provides exactly one diagram for every curriculum concept', () => {
+    const expected = curriculum.lessons.map((lesson) => lesson.concept_id).sort()
+
+    const actual = Object.keys(conceptDiagrams).sort()
+
+    expect(expected).toHaveLength(160)
+    expect(actual).toEqual(expected)
+  })
+
+  it('covers all twenty curriculum subjects', () => {
+    const subjects = new Set(curriculum.lessons.map((lesson) => lesson.topic_id))
+
+    expect(subjects.size).toBe(20)
+
+    for (const subject of subjects) {
+      const lessons = curriculum.lessons.filter((lesson) => lesson.topic_id === subject)
+
+      expect(lessons).toHaveLength(8)
+
+      for (const lesson of lessons) {
+        expect(Object.hasOwn(conceptDiagrams, lesson.concept_id)).toBe(true)
+      }
+    }
+  })
+
+  it.each(curriculum.lessons)('renders the diagram for $concept_id', (lesson) => {
+    render(<ConceptDiagram conceptId={lesson.concept_id} />)
+
+    const diagram = conceptDiagrams[lesson.concept_id]!
+
+    expect(screen.getByRole('figure', { name: diagram.title })).toBeInTheDocument()
+
+    expect(screen.getByText(diagram.explanation)).toBeInTheDocument()
   })
 })

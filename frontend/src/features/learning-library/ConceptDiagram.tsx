@@ -1,3 +1,4 @@
+import { ScientificVisual } from './ScientificVisual'
 import { ArrowDown, Network } from 'lucide-react'
 import { conceptDiagrams } from './concept-diagrams'
 import { MathematicalVisual } from './MathematicalVisual'
@@ -20,6 +21,7 @@ export function ConceptDiagram({ conceptId }: { conceptId: string }) {
       <h3>{diagram.title}</h3>
 
       <MathematicalVisual conceptId={conceptId} />
+      <ScientificVisual conceptId={conceptId} />
 
       {branching ? (
         <div className="diagram-branch">
