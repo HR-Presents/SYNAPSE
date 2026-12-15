@@ -171,6 +171,274 @@ PROGRAMMING_CONCEPTS = (
 CURRICULA["programming"] = PROGRAMMING_CONCEPTS
 
 
+CURRICULA["data-structures"] = (
+    Concept(
+        "ds.basics",
+        "Data organization",
+        "Data structures organize values for efficient access and modification.",
+        (),
+    ),
+    Concept(
+        "ds.arrays",
+        "Arrays",
+        "An array stores indexed elements in a sequence.",
+        ("ds.basics",),
+    ),
+    Concept(
+        "ds.linked",
+        "Linked lists",
+        "A linked list consists of nodes connected by references.",
+        ("ds.arrays",),
+    ),
+    Concept(
+        "ds.stacks",
+        "Stacks",
+        "A stack removes the most recently added item first.",
+        ("ds.linked",),
+    ),
+    Concept(
+        "ds.queues",
+        "Queues",
+        "A FIFO queue removes the earliest added item first.",
+        ("ds.stacks",),
+    ),
+    Concept(
+        "ds.hash",
+        "Hash tables",
+        "A hash table uses a hash function to locate entries by key.",
+        ("ds.queues",),
+    ),
+    Concept(
+        "ds.trees",
+        "Trees",
+        "A rooted tree organizes nodes into parent and child "
+        "relationships without cycles.",
+        ("ds.hash",),
+    ),
+    Concept(
+        "ds.graphs",
+        "Graphs",
+        "A graph represents vertices connected by edges.",
+        ("ds.trees",),
+    ),
+)
+
+
+CURRICULA["algorithms"] = (
+    Concept(
+        "alg.basics",
+        "Algorithm fundamentals",
+        "An algorithm is a finite procedure for solving a defined problem.",
+        (),
+    ),
+    Concept(
+        "alg.time",
+        "Time complexity",
+        "Time complexity describes how operation counts grow with input size.",
+        ("alg.basics",),
+    ),
+    Concept(
+        "alg.space",
+        "Space complexity",
+        "Space complexity describes memory growth as input size increases.",
+        ("alg.time",),
+    ),
+    Concept(
+        "alg.linear",
+        "Linear search",
+        "Linear search checks elements sequentially until a match or exhaustion.",
+        ("alg.space",),
+    ),
+    Concept(
+        "alg.binary",
+        "Binary search",
+        "Binary search repeatedly halves a sorted search interval.",
+        ("alg.linear",),
+    ),
+    Concept(
+        "alg.sorting",
+        "Sorting",
+        "Sorting arranges items according to an ordering rule.",
+        ("alg.binary",),
+    ),
+    Concept(
+        "alg.recursion",
+        "Recursion",
+        "Recursion solves a problem through calls on smaller "
+        "instances with a base case.",
+        ("alg.sorting",),
+    ),
+    Concept(
+        "alg.selection",
+        "Algorithm selection",
+        "Algorithm selection balances correctness, input properties "
+        "and resource costs.",
+        ("alg.recursion",),
+    ),
+)
+
+
+CURRICULA["algebra"] = (
+    Concept(
+        "algbr.expressions",
+        "Expressions",
+        "An algebraic expression combines numbers, variables and operations.",
+        (),
+    ),
+    Concept(
+        "algbr.equations",
+        "Equations",
+        "An equation states that two expressions have equal values.",
+        ("algbr.expressions",),
+    ),
+    Concept(
+        "algbr.linear",
+        "Linear equations",
+        "A linear equation in one variable has degree one after simplification.",
+        ("algbr.equations",),
+    ),
+    Concept(
+        "algbr.inequalities",
+        "Inequalities",
+        "An inequality compares expressions using an ordering relation.",
+        ("algbr.linear",),
+    ),
+    Concept(
+        "algbr.functions",
+        "Functions",
+        "A function assigns exactly one output to each input in its domain.",
+        ("algbr.inequalities",),
+    ),
+    Concept(
+        "algbr.systems",
+        "Systems of equations",
+        "A solution of a system satisfies every equation in the system.",
+        ("algbr.functions",),
+    ),
+    Concept(
+        "algbr.quadratics",
+        "Quadratics",
+        "A quadratic polynomial has degree two.",
+        ("algbr.systems",),
+    ),
+    Concept(
+        "algbr.polynomials",
+        "Polynomials",
+        "A polynomial is a finite sum of terms with nonnegative "
+        "integer variable exponents.",
+        ("algbr.quadratics",),
+    ),
+)
+
+
+CURRICULA["geometry"] = (
+    Concept(
+        "geo.points",
+        "Points and lines",
+        "A point specifies a location and a line extends indefinitely "
+        "in both directions.",
+        (),
+    ),
+    Concept(
+        "geo.angles",
+        "Angles",
+        "An angle measures the rotation between two rays sharing a vertex.",
+        ("geo.points",),
+    ),
+    Concept(
+        "geo.triangles",
+        "Triangles",
+        "A Euclidean triangle has three sides and interior angles "
+        "totaling 180 degrees.",
+        ("geo.angles",),
+    ),
+    Concept(
+        "geo.perimeter",
+        "Perimeter",
+        "Perimeter measures the total length around a polygon.",
+        ("geo.triangles",),
+    ),
+    Concept(
+        "geo.area",
+        "Area",
+        "Area measures the extent of a two-dimensional region.",
+        ("geo.perimeter",),
+    ),
+    Concept(
+        "geo.circles",
+        "Circles",
+        "A circle consists of points at a fixed distance from its center.",
+        ("geo.area",),
+    ),
+    Concept(
+        "geo.pythagoras",
+        "Pythagorean theorem",
+        "In a right triangle the squared hypotenuse equals the sum of "
+        "the squared legs.",
+        ("geo.circles",),
+    ),
+    Concept(
+        "geo.volume",
+        "Volume",
+        "Volume measures the space occupied by a three-dimensional object.",
+        ("geo.pythagoras",),
+    ),
+)
+
+
+CURRICULA["statistics"] = (
+    Concept(
+        "stat.data",
+        "Data types",
+        "Quantitative data measure numeric quantities while "
+        "categorical data describe groups.",
+        (),
+    ),
+    Concept(
+        "stat.mean",
+        "Mean",
+        "The arithmetic mean is the sum of values divided by their count.",
+        ("stat.data",),
+    ),
+    Concept(
+        "stat.median",
+        "Median",
+        "The median is the middle ordered value or average of the two middle values.",
+        ("stat.mean",),
+    ),
+    Concept(
+        "stat.mode",
+        "Mode",
+        "A mode is a value occurring with greatest frequency.",
+        ("stat.median",),
+    ),
+    Concept(
+        "stat.spread",
+        "Spread",
+        "Spread describes how dispersed observations are.",
+        ("stat.mode",),
+    ),
+    Concept(
+        "stat.probability",
+        "Probability",
+        "Probability quantifies event likelihood on a scale from zero to one.",
+        ("stat.spread",),
+    ),
+    Concept(
+        "stat.sampling",
+        "Sampling",
+        "Sampling selects observations from a population to study its properties.",
+        ("stat.probability",),
+    ),
+    Concept(
+        "stat.correlation",
+        "Correlation",
+        "Correlation describes statistical association between variables.",
+        ("stat.sampling",),
+    ),
+)
+
+
 def get_concepts(topic_id: str) -> tuple[Concept, ...]:
     if topic_id not in CURRICULA:
         raise KeyError(f"Unknown curriculum: {topic_id}")

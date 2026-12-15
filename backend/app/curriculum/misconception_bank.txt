@@ -68,3 +68,123 @@ prog.collections.q3|2|prog_collections_q3_confusion|Collections: List|A set cont
 prog.debugging.q1|1|prog_debugging_q1_confusion|Debugging: Any incorrect output|Syntax errors prevent code from being parsed correctly.
 prog.debugging.q2|0|prog_debugging_q2_confusion|Debugging: Always a missing colon|Logic errors can produce wrong results without exceptions.
 prog.debugging.q3|1|prog_debugging_q3_confusion|Debugging: To delete all tests|Reproduction provides a baseline for investigating and verifying a fix.
+ds.basics.q1|1|ds_basics_1|Data organization misunderstanding 1|Data structures organize values for efficient access and modification. Choose a structure based on the operations needed.
+ds.basics.q2|1|ds_basics_2|Data organization misunderstanding 2|Data structures organize values for efficient access and modification. Choose a structure based on the operations needed.
+ds.basics.q3|3|ds_basics_3|Data organization misunderstanding 3|Data structures organize values for efficient access and modification. Choose a structure based on the operations needed.
+ds.arrays.q1|3|ds_arrays_1|Arrays misunderstanding 1|An array stores indexed elements in a sequence. Use indexing to retrieve an element at a known position.
+ds.arrays.q2|0|ds_arrays_2|Arrays misunderstanding 2|An array stores indexed elements in a sequence. Use indexing to retrieve an element at a known position.
+ds.arrays.q3|2|ds_arrays_3|Arrays misunderstanding 3|An array stores indexed elements in a sequence. Use indexing to retrieve an element at a known position.
+ds.linked.q1|1|ds_linked_1|Linked lists misunderstanding 1|A linked list consists of nodes connected by references. Follow references to traverse a linked list.
+ds.linked.q2|0|ds_linked_2|Linked lists misunderstanding 2|A linked list consists of nodes connected by references. Follow references to traverse a linked list.
+ds.linked.q3|1|ds_linked_3|Linked lists misunderstanding 3|A linked list consists of nodes connected by references. Follow references to traverse a linked list.
+ds.stacks.q1|1|ds_stacks_1|Stacks misunderstanding 1|A stack removes the most recently added item first. Use push and pop for last-in first-out access.
+ds.stacks.q2|1|ds_stacks_2|Stacks misunderstanding 2|A stack removes the most recently added item first. Use push and pop for last-in first-out access.
+ds.stacks.q3|3|ds_stacks_3|Stacks misunderstanding 3|A stack removes the most recently added item first. Use push and pop for last-in first-out access.
+ds.queues.q1|2|ds_queues_1|Queues misunderstanding 1|A FIFO queue removes the earliest added item first. Use enqueue and dequeue for first-in first-out access.
+ds.queues.q2|1|ds_queues_2|Queues misunderstanding 2|A FIFO queue removes the earliest added item first. Use enqueue and dequeue for first-in first-out access.
+ds.queues.q3|3|ds_queues_3|Queues misunderstanding 3|A FIFO queue removes the earliest added item first. Use enqueue and dequeue for first-in first-out access.
+ds.hash.q1|3|ds_hash_1|Hash tables misunderstanding 1|A hash table uses a hash function to locate entries by key. Handle collisions when different keys map to the same location.
+ds.hash.q2|1|ds_hash_2|Hash tables misunderstanding 2|A hash table uses a hash function to locate entries by key. Handle collisions when different keys map to the same location.
+ds.hash.q3|2|ds_hash_3|Hash tables misunderstanding 3|A hash table uses a hash function to locate entries by key. Handle collisions when different keys map to the same location.
+ds.trees.q1|0|ds_trees_1|Trees misunderstanding 1|A rooted tree organizes nodes into parent and child relationships without cycles. Traverse descendants to explore a hierarchy.
+ds.trees.q2|2|ds_trees_2|Trees misunderstanding 2|A rooted tree organizes nodes into parent and child relationships without cycles. Traverse descendants to explore a hierarchy.
+ds.trees.q3|2|ds_trees_3|Trees misunderstanding 3|A rooted tree organizes nodes into parent and child relationships without cycles. Traverse descendants to explore a hierarchy.
+ds.graphs.q1|2|ds_graphs_1|Graphs misunderstanding 1|A graph represents vertices connected by edges. Use edges to model relationships between entities.
+ds.graphs.q2|2|ds_graphs_2|Graphs misunderstanding 2|A graph represents vertices connected by edges. Use edges to model relationships between entities.
+ds.graphs.q3|0|ds_graphs_3|Graphs misunderstanding 3|A graph represents vertices connected by edges. Use edges to model relationships between entities.
+alg.basics.q1|3|alg_basics_1|Algorithm fundamentals misunderstanding 1|An algorithm is a finite procedure for solving a defined problem. Specify inputs, steps and expected outputs.
+alg.basics.q2|1|alg_basics_2|Algorithm fundamentals misunderstanding 2|An algorithm is a finite procedure for solving a defined problem. Specify inputs, steps and expected outputs.
+alg.basics.q3|1|alg_basics_3|Algorithm fundamentals misunderstanding 3|An algorithm is a finite procedure for solving a defined problem. Specify inputs, steps and expected outputs.
+alg.time.q1|3|alg_time_1|Time complexity misunderstanding 1|Time complexity describes how operation counts grow with input size. Compare growth rates rather than hardware timings alone.
+alg.time.q2|0|alg_time_2|Time complexity misunderstanding 2|Time complexity describes how operation counts grow with input size. Compare growth rates rather than hardware timings alone.
+alg.time.q3|0|alg_time_3|Time complexity misunderstanding 3|Time complexity describes how operation counts grow with input size. Compare growth rates rather than hardware timings alone.
+alg.space.q1|3|alg_space_1|Space complexity misunderstanding 1|Space complexity describes memory growth as input size increases. Count additional storage when evaluating auxiliary space.
+alg.space.q2|0|alg_space_2|Space complexity misunderstanding 2|Space complexity describes memory growth as input size increases. Count additional storage when evaluating auxiliary space.
+alg.space.q3|3|alg_space_3|Space complexity misunderstanding 3|Space complexity describes memory growth as input size increases. Count additional storage when evaluating auxiliary space.
+alg.linear.q1|1|alg_linear_1|Linear search misunderstanding 1|Linear search checks elements sequentially until a match or exhaustion. Scan an unsorted sequence when no index is available.
+alg.linear.q2|0|alg_linear_2|Linear search misunderstanding 2|Linear search checks elements sequentially until a match or exhaustion. Scan an unsorted sequence when no index is available.
+alg.linear.q3|1|alg_linear_3|Linear search misunderstanding 3|Linear search checks elements sequentially until a match or exhaustion. Scan an unsorted sequence when no index is available.
+alg.binary.q1|2|alg_binary_1|Binary search misunderstanding 1|Binary search repeatedly halves a sorted search interval. Check ordering before applying binary search.
+alg.binary.q2|1|alg_binary_2|Binary search misunderstanding 2|Binary search repeatedly halves a sorted search interval. Check ordering before applying binary search.
+alg.binary.q3|2|alg_binary_3|Binary search misunderstanding 3|Binary search repeatedly halves a sorted search interval. Check ordering before applying binary search.
+alg.sorting.q1|1|alg_sorting_1|Sorting misunderstanding 1|Sorting arranges items according to an ordering rule. Choose an ordering key appropriate to the task.
+alg.sorting.q2|1|alg_sorting_2|Sorting misunderstanding 2|Sorting arranges items according to an ordering rule. Choose an ordering key appropriate to the task.
+alg.sorting.q3|2|alg_sorting_3|Sorting misunderstanding 3|Sorting arranges items according to an ordering rule. Choose an ordering key appropriate to the task.
+alg.recursion.q1|0|alg_recursion_1|Recursion misunderstanding 1|Recursion solves a problem through calls on smaller instances with a base case. Ensure recursive calls approach a terminating base case.
+alg.recursion.q2|2|alg_recursion_2|Recursion misunderstanding 2|Recursion solves a problem through calls on smaller instances with a base case. Ensure recursive calls approach a terminating base case.
+alg.recursion.q3|0|alg_recursion_3|Recursion misunderstanding 3|Recursion solves a problem through calls on smaller instances with a base case. Ensure recursive calls approach a terminating base case.
+alg.selection.q1|3|alg_selection_1|Algorithm selection misunderstanding 1|Algorithm selection balances correctness, input properties and resource costs. Compare alternatives using the actual constraints.
+alg.selection.q2|1|alg_selection_2|Algorithm selection misunderstanding 2|Algorithm selection balances correctness, input properties and resource costs. Compare alternatives using the actual constraints.
+alg.selection.q3|0|alg_selection_3|Algorithm selection misunderstanding 3|Algorithm selection balances correctness, input properties and resource costs. Compare alternatives using the actual constraints.
+algbr.expressions.q1|3|algbr_expressions_1|Expressions misunderstanding 1|An algebraic expression combines numbers, variables and operations. Substitute a value before evaluating an expression.
+algbr.expressions.q2|2|algbr_expressions_2|Expressions misunderstanding 2|An algebraic expression combines numbers, variables and operations. Substitute a value before evaluating an expression.
+algbr.expressions.q3|2|algbr_expressions_3|Expressions misunderstanding 3|An algebraic expression combines numbers, variables and operations. Substitute a value before evaluating an expression.
+algbr.equations.q1|0|algbr_equations_1|Equations misunderstanding 1|An equation states that two expressions have equal values. Apply equivalent operations to both sides.
+algbr.equations.q2|3|algbr_equations_2|Equations misunderstanding 2|An equation states that two expressions have equal values. Apply equivalent operations to both sides.
+algbr.equations.q3|3|algbr_equations_3|Equations misunderstanding 3|An equation states that two expressions have equal values. Apply equivalent operations to both sides.
+algbr.linear.q1|2|algbr_linear_1|Linear equations misunderstanding 1|A linear equation in one variable has degree one after simplification. Isolate the variable using inverse operations.
+algbr.linear.q2|0|algbr_linear_2|Linear equations misunderstanding 2|A linear equation in one variable has degree one after simplification. Isolate the variable using inverse operations.
+algbr.linear.q3|3|algbr_linear_3|Linear equations misunderstanding 3|A linear equation in one variable has degree one after simplification. Isolate the variable using inverse operations.
+algbr.inequalities.q1|0|algbr_inequalities_1|Inequalities misunderstanding 1|An inequality compares expressions using an ordering relation. Reverse the inequality when multiplying or dividing by a negative number.
+algbr.inequalities.q2|3|algbr_inequalities_2|Inequalities misunderstanding 2|An inequality compares expressions using an ordering relation. Reverse the inequality when multiplying or dividing by a negative number.
+algbr.inequalities.q3|3|algbr_inequalities_3|Inequalities misunderstanding 3|An inequality compares expressions using an ordering relation. Reverse the inequality when multiplying or dividing by a negative number.
+algbr.functions.q1|3|algbr_functions_1|Functions misunderstanding 1|A function assigns exactly one output to each input in its domain. Evaluate a function by substituting its input.
+algbr.functions.q2|0|algbr_functions_2|Functions misunderstanding 2|A function assigns exactly one output to each input in its domain. Evaluate a function by substituting its input.
+algbr.functions.q3|1|algbr_functions_3|Functions misunderstanding 3|A function assigns exactly one output to each input in its domain. Evaluate a function by substituting its input.
+algbr.systems.q1|3|algbr_systems_1|Systems of equations misunderstanding 1|A solution of a system satisfies every equation in the system. Check candidate solutions in all equations.
+algbr.systems.q2|1|algbr_systems_2|Systems of equations misunderstanding 2|A solution of a system satisfies every equation in the system. Check candidate solutions in all equations.
+algbr.systems.q3|2|algbr_systems_3|Systems of equations misunderstanding 3|A solution of a system satisfies every equation in the system. Check candidate solutions in all equations.
+algbr.quadratics.q1|1|algbr_quadratics_1|Quadratics misunderstanding 1|A quadratic polynomial has degree two. Check both roots when solving a squared-variable equation.
+algbr.quadratics.q2|1|algbr_quadratics_2|Quadratics misunderstanding 2|A quadratic polynomial has degree two. Check both roots when solving a squared-variable equation.
+algbr.quadratics.q3|0|algbr_quadratics_3|Quadratics misunderstanding 3|A quadratic polynomial has degree two. Check both roots when solving a squared-variable equation.
+algbr.polynomials.q1|1|algbr_polynomials_1|Polynomials misunderstanding 1|A polynomial is a finite sum of terms with nonnegative integer variable exponents. Combine like terms with matching powers.
+algbr.polynomials.q2|2|algbr_polynomials_2|Polynomials misunderstanding 2|A polynomial is a finite sum of terms with nonnegative integer variable exponents. Combine like terms with matching powers.
+algbr.polynomials.q3|0|algbr_polynomials_3|Polynomials misunderstanding 3|A polynomial is a finite sum of terms with nonnegative integer variable exponents. Combine like terms with matching powers.
+geo.points.q1|1|geo_points_1|Points and lines misunderstanding 1|A point specifies a location and a line extends indefinitely in both directions. Distinguish a segment from a full line.
+geo.points.q2|2|geo_points_2|Points and lines misunderstanding 2|A point specifies a location and a line extends indefinitely in both directions. Distinguish a segment from a full line.
+geo.points.q3|2|geo_points_3|Points and lines misunderstanding 3|A point specifies a location and a line extends indefinitely in both directions. Distinguish a segment from a full line.
+geo.angles.q1|1|geo_angles_1|Angles misunderstanding 1|An angle measures the rotation between two rays sharing a vertex. Use angle measures to classify geometric relationships.
+geo.angles.q2|2|geo_angles_2|Angles misunderstanding 2|An angle measures the rotation between two rays sharing a vertex. Use angle measures to classify geometric relationships.
+geo.angles.q3|2|geo_angles_3|Angles misunderstanding 3|An angle measures the rotation between two rays sharing a vertex. Use angle measures to classify geometric relationships.
+geo.triangles.q1|3|geo_triangles_1|Triangles misunderstanding 1|A Euclidean triangle has three sides and interior angles totaling 180 degrees. Subtract known angles from 180 degrees.
+geo.triangles.q2|0|geo_triangles_2|Triangles misunderstanding 2|A Euclidean triangle has three sides and interior angles totaling 180 degrees. Subtract known angles from 180 degrees.
+geo.triangles.q3|1|geo_triangles_3|Triangles misunderstanding 3|A Euclidean triangle has three sides and interior angles totaling 180 degrees. Subtract known angles from 180 degrees.
+geo.perimeter.q1|3|geo_perimeter_1|Perimeter misunderstanding 1|Perimeter measures the total length around a polygon. Add all boundary side lengths.
+geo.perimeter.q2|0|geo_perimeter_2|Perimeter misunderstanding 2|Perimeter measures the total length around a polygon. Add all boundary side lengths.
+geo.perimeter.q3|1|geo_perimeter_3|Perimeter misunderstanding 3|Perimeter measures the total length around a polygon. Add all boundary side lengths.
+geo.area.q1|3|geo_area_1|Area misunderstanding 1|Area measures the extent of a two-dimensional region. Use the appropriate area formula and square units.
+geo.area.q2|3|geo_area_2|Area misunderstanding 2|Area measures the extent of a two-dimensional region. Use the appropriate area formula and square units.
+geo.area.q3|3|geo_area_3|Area misunderstanding 3|Area measures the extent of a two-dimensional region. Use the appropriate area formula and square units.
+geo.circles.q1|2|geo_circles_1|Circles misunderstanding 1|A circle consists of points at a fixed distance from its center. Double the radius to obtain the diameter.
+geo.circles.q2|2|geo_circles_2|Circles misunderstanding 2|A circle consists of points at a fixed distance from its center. Double the radius to obtain the diameter.
+geo.circles.q3|1|geo_circles_3|Circles misunderstanding 3|A circle consists of points at a fixed distance from its center. Double the radius to obtain the diameter.
+geo.pythagoras.q1|1|geo_pythagoras_1|Pythagorean theorem misunderstanding 1|In a right triangle the squared hypotenuse equals the sum of the squared legs. Identify the hypotenuse opposite the right angle.
+geo.pythagoras.q2|3|geo_pythagoras_2|Pythagorean theorem misunderstanding 2|In a right triangle the squared hypotenuse equals the sum of the squared legs. Identify the hypotenuse opposite the right angle.
+geo.pythagoras.q3|2|geo_pythagoras_3|Pythagorean theorem misunderstanding 3|In a right triangle the squared hypotenuse equals the sum of the squared legs. Identify the hypotenuse opposite the right angle.
+geo.volume.q1|1|geo_volume_1|Volume misunderstanding 1|Volume measures the space occupied by a three-dimensional object. Multiply the three dimensions of a rectangular box.
+geo.volume.q2|1|geo_volume_2|Volume misunderstanding 2|Volume measures the space occupied by a three-dimensional object. Multiply the three dimensions of a rectangular box.
+geo.volume.q3|2|geo_volume_3|Volume misunderstanding 3|Volume measures the space occupied by a three-dimensional object. Multiply the three dimensions of a rectangular box.
+stat.data.q1|1|stat_data_1|Data types misunderstanding 1|Quantitative data measure numeric quantities while categorical data describe groups. Distinguish measurements from category labels.
+stat.data.q2|1|stat_data_2|Data types misunderstanding 2|Quantitative data measure numeric quantities while categorical data describe groups. Distinguish measurements from category labels.
+stat.data.q3|0|stat_data_3|Data types misunderstanding 3|Quantitative data measure numeric quantities while categorical data describe groups. Distinguish measurements from category labels.
+stat.mean.q1|1|stat_mean_1|Mean misunderstanding 1|The arithmetic mean is the sum of values divided by their count. Sum observations and divide by their number.
+stat.mean.q2|0|stat_mean_2|Mean misunderstanding 2|The arithmetic mean is the sum of values divided by their count. Sum observations and divide by their number.
+stat.mean.q3|3|stat_mean_3|Mean misunderstanding 3|The arithmetic mean is the sum of values divided by their count. Sum observations and divide by their number.
+stat.median.q1|1|stat_median_1|Median misunderstanding 1|The median is the middle ordered value or average of the two middle values. Sort observations before locating the middle.
+stat.median.q2|0|stat_median_2|Median misunderstanding 2|The median is the middle ordered value or average of the two middle values. Sort observations before locating the middle.
+stat.median.q3|0|stat_median_3|Median misunderstanding 3|The median is the middle ordered value or average of the two middle values. Sort observations before locating the middle.
+stat.mode.q1|2|stat_mode_1|Mode misunderstanding 1|A mode is a value occurring with greatest frequency. Count occurrences to identify the most frequent values.
+stat.mode.q2|1|stat_mode_2|Mode misunderstanding 2|A mode is a value occurring with greatest frequency. Count occurrences to identify the most frequent values.
+stat.mode.q3|1|stat_mode_3|Mode misunderstanding 3|A mode is a value occurring with greatest frequency. Count occurrences to identify the most frequent values.
+stat.spread.q1|1|stat_spread_1|Spread misunderstanding 1|Spread describes how dispersed observations are. Subtract the minimum from the maximum to obtain the range.
+stat.spread.q2|3|stat_spread_2|Spread misunderstanding 2|Spread describes how dispersed observations are. Subtract the minimum from the maximum to obtain the range.
+stat.spread.q3|3|stat_spread_3|Spread misunderstanding 3|Spread describes how dispersed observations are. Subtract the minimum from the maximum to obtain the range.
+stat.probability.q1|2|stat_probability_1|Probability misunderstanding 1|Probability quantifies event likelihood on a scale from zero to one. Divide favorable outcomes by equally likely total outcomes when applicable.
+stat.probability.q2|3|stat_probability_2|Probability misunderstanding 2|Probability quantifies event likelihood on a scale from zero to one. Divide favorable outcomes by equally likely total outcomes when applicable.
+stat.probability.q3|0|stat_probability_3|Probability misunderstanding 3|Probability quantifies event likelihood on a scale from zero to one. Divide favorable outcomes by equally likely total outcomes when applicable.
+stat.sampling.q1|0|stat_sampling_1|Sampling misunderstanding 1|Sampling selects observations from a population to study its properties. Consider selection bias when interpreting sample results.
+stat.sampling.q2|3|stat_sampling_2|Sampling misunderstanding 2|Sampling selects observations from a population to study its properties. Consider selection bias when interpreting sample results.
+stat.sampling.q3|3|stat_sampling_3|Sampling misunderstanding 3|Sampling selects observations from a population to study its properties. Consider selection bias when interpreting sample results.
+stat.correlation.q1|1|stat_correlation_1|Correlation misunderstanding 1|Correlation describes statistical association between variables. Consider confounding factors before making causal claims.
+stat.correlation.q2|2|stat_correlation_2|Correlation misunderstanding 2|Correlation describes statistical association between variables. Consider confounding factors before making causal claims.
+stat.correlation.q3|1|stat_correlation_3|Correlation misunderstanding 3|Correlation describes statistical association between variables. Consider confounding factors before making causal claims.

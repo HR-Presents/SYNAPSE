@@ -29,6 +29,45 @@ TOPICS += (
 )
 
 
+TOPICS += (
+    Topic(
+        id="data-structures",
+        title="Data Structures",
+        description="Beginner foundations of Data Structures",
+    ),
+)
+
+
+TOPICS += (
+    Topic(
+        id="algorithms",
+        title="Algorithms",
+        description="Beginner foundations of Algorithms",
+    ),
+)
+
+
+TOPICS += (
+    Topic(id="algebra", title="Algebra", description="Beginner foundations of Algebra"),
+)
+
+
+TOPICS += (
+    Topic(
+        id="geometry", title="Geometry", description="Beginner foundations of Geometry"
+    ),
+)
+
+
+TOPICS += (
+    Topic(
+        id="statistics",
+        title="Statistics",
+        description="Beginner foundations of Statistics",
+    ),
+)
+
+
 def list_topics() -> list[Topic]:
     return list(TOPICS)
 
