@@ -475,7 +475,7 @@ def test_openapi_contract(client):
     ):
         assert name in components
 
-    assert len(schema["paths"]) == 15
+    assert len(schema["paths"]) == 16
 
 
 def test_verified_mastery_appears_in_knowledge_graph(client):
@@ -695,3 +695,221 @@ def test_adaptive_path_restart_persistence(tmp_path):
         nodes = {node["id"]: node for node in graph.json()["nodes"]}
 
         assert nodes["linux.os"]["status"] == "mastered"
+
+
+def read_progress(client, session_id):
+    response = client.get(f"{BASE}/progress/{session_id}")
+    assert response.status_code == 200, response.text
+    return response.json()
+
+
+def test_progress_unknown_session(client):
+    response = client.get(f"{BASE}/progress/unknown")
+    assert response.status_code == 404
+
+
+def test_progress_created_session(client):
+    session = create_session(client, complete=False)
+    progress = read_progress(client, session)
+
+    assert progress["status"] == "created"
+    assert progress["next_action"] == "start_diagnostics"
+    assert progress["diagnostic_answered"] == 0
+    assert progress["diagnostic_total"] == 24
+    assert progress["diagnostic_score"] is None
+    assert progress["mastery_percentage"] == 0
+    assert progress["total_concepts"] == 8
+    assert progress["remaining_count"] == 8
+    assert progress["available_concepts"] == []
+    assert len(progress["locked_concepts"]) == 8
+
+
+def test_progress_diagnostic_resume(client):
+    session = create_session(client, complete=False)
+
+    response = client.post(
+        f"{BASE}/diagnostics/start",
+        json={"session_id": session},
+    )
+    assert response.status_code == 200
+
+    question = response.json()["questions"][0]
+
+    response = client.post(
+        f"{BASE}/diagnostics/answer",
+        json={
+            "session_id": session,
+            "question_id": question["id"],
+            "selected_index": 0,
+            "confidence": 0.5,
+        },
+    )
+    assert response.status_code == 200
+
+    progress = read_progress(client, session)
+
+    assert progress["next_action"] == "continue_diagnostics"
+    assert progress["diagnostic_answered"] == 1
+    assert progress["answered_question_ids"] == [question["id"]]
+    assert progress["diagnostic_score"] is None
+    assert progress["mastered_count"] == 0
+
+
+def test_progress_ready_to_learn(client):
+    session = create_session(client)
+    progress = read_progress(client, session)
+
+    assert progress["status"] == "learning"
+    assert progress["diagnostic_completed"]
+    assert progress["diagnostic_answered"] == 24
+    assert progress["next_action"] == "learn_concept"
+    assert progress["next_concept_id"] == "linux.os"
+    assert progress["available_concepts"] == ["linux.os"]
+    assert progress["mastery_percentage"] == 0
+
+
+def test_progress_active_assessment(client):
+    session = create_session(client)
+    attempt = assessment(client, session)
+
+    progress = read_progress(client, session)
+
+    assert progress["next_action"] == "resume_mastery"
+    assert progress["active_attempt_id"] == attempt["attempt_id"]
+    assert progress["total_attempts"] == 1
+    assert progress["attempts"][0]["score"] is None
+
+
+def test_progress_failed_assessment(client):
+    session = create_session(client)
+    attempt = assessment(client, session)
+
+    response = submit(client, attempt, correct_count=2)
+    assert response.status_code == 200
+
+    progress = read_progress(client, session)
+
+    assert progress["next_action"] == "review_concept"
+    assert progress["failed_attempts"] == 1
+    assert progress["mastered_count"] == 0
+    assert progress["mastery_percentage"] == 0
+    assert progress["attempts"][0]["score"] == 0.4
+
+
+def test_progress_successful_retry(client):
+    session = create_session(client)
+
+    first = assessment(client, session)
+    assert submit(client, first, correct_count=2).status_code == 200
+
+    second = assessment(client, session)
+    assert submit(client, second).status_code == 200
+
+    progress = read_progress(client, session)
+
+    assert progress["mastered_count"] == 1
+    assert progress["remaining_count"] == 7
+    assert progress["mastery_percentage"] == 12.5
+    assert progress["mastered_concepts"] == ["linux.os"]
+    assert progress["passed_attempts"] == 1
+    assert progress["failed_attempts"] == 1
+    assert progress["total_attempts"] == 2
+    assert progress["next_action"] == "learn_concept"
+
+    path = read_learning_path(client, session)
+
+    assert progress["next_concept_id"] == path["next_concept_id"]
+    assert progress["estimated_remaining_minutes"] == path["estimated_minutes"]
+
+
+@pytest.mark.parametrize("topic", [LINUX, NETWORKING])
+def test_progress_complete_curriculum(client, topic):
+    session = create_session(client, topic)
+    engine = MasteryEngine(topic)
+
+    for count in range(8):
+        progress = read_progress(client, session)
+
+        assert progress["mastered_count"] == count
+        assert progress["remaining_count"] == 8 - count
+        assert progress["mastery_percentage"] == count * 12.5
+
+        concept = progress["next_concept_id"]
+
+        assert concept in progress["available_concepts"]
+        assert set(engine.knowledge.prerequisites(concept)).issubset(
+            progress["mastered_concepts"]
+        )
+
+        lesson = client.post(
+            f"{BASE}/tutor/explain",
+            json={
+                "session_id": session,
+                "concept_id": concept,
+                "use_ai": False,
+            },
+        )
+
+        assert lesson.status_code == 200, lesson.text
+        assert lesson.json()["source"] == "curated"
+        assert not lesson.json()["mastery_verified"]
+
+        attempt = assessment(client, session, concept)
+        response = submit(client, attempt, topic)
+
+        assert response.status_code == 200
+        assert response.json()["mastery_verified"]
+
+    final = read_progress(client, session)
+
+    assert final["status"] == "completed"
+    assert final["next_action"] == "completed"
+    assert final["mastery_percentage"] == 100
+    assert final["mastered_count"] == 8
+    assert final["remaining_count"] == 0
+    assert final["next_concept_id"] is None
+    assert final["estimated_remaining_minutes"] == 0
+    assert final["available_concepts"] == []
+    assert final["locked_concepts"] == []
+    assert final["passed_attempts"] == 8
+
+
+def test_progress_restart_recovery(tmp_path):
+    url = f"sqlite+aiosqlite:///{tmp_path / 'progress_restart.db'}"
+
+    with TestClient(create_app(database_url=url)) as first:
+        session = create_session(first)
+
+        attempt = assessment(first, session)
+        assert submit(first, attempt).status_code == 200
+
+        progress = read_progress(first, session)
+        next_concept = progress["next_concept_id"]
+
+        active = assessment(first, session, next_concept)
+        expected = read_progress(first, session)
+
+        assert expected["next_action"] == "resume_mastery"
+
+    with TestClient(create_app(database_url=url)) as second:
+        recovered = read_progress(second, session)
+
+        assert recovered == expected
+        assert recovered["mastery_percentage"] == 12.5
+        assert recovered["active_attempt_id"] == active["attempt_id"]
+
+        resumed = assessment(second, session, next_concept)
+        assert resumed == active
+
+
+def test_progress_session_isolation(client):
+    first = create_session(client)
+    second = create_session(client)
+
+    baseline = read_progress(client, second)
+
+    attempt = assessment(client, first)
+    assert submit(client, attempt).status_code == 200
+
+    assert read_progress(client, second) == baseline
+    assert read_progress(client, first)["mastered_count"] == 1
