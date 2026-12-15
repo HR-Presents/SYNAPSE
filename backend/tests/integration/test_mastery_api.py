@@ -519,3 +519,179 @@ def test_failed_mastery_does_not_mark_graph_node_mastered(client):
     node = next(item for item in graph["nodes"] if item["id"] == "linux.os")
 
     assert node["status"] != "mastered"
+
+
+def read_learning_path(client, session_id):
+    response = client.get(f"{BASE}/learning-path/{session_id}")
+
+    assert response.status_code == 200, response.text
+    return response.json()
+
+
+def test_adaptive_path_initial_state(client):
+    session = create_session(client)
+    path = read_learning_path(client, session)
+
+    assert path["total_concepts"] == 8
+    assert len(path["steps"]) == 8
+    assert path["next_concept_id"] == "linux.os"
+
+
+def test_adaptive_path_removes_mastered_concept(client):
+    session = create_session(client)
+
+    before = read_learning_path(client, session)
+
+    attempt = assessment(client, session)
+    response = submit(client, attempt)
+
+    assert response.status_code == 200
+    assert response.json()["mastery_verified"]
+
+    after = read_learning_path(client, session)
+
+    assert after["total_concepts"] == 7
+    assert len(after["steps"]) == 7
+
+    assert "linux.os" not in {step["concept_id"] for step in after["steps"]}
+
+    assert after["estimated_minutes"] < before["estimated_minutes"]
+
+    assert after["diagnostic_score"] == before["diagnostic_score"]
+
+    assert [step["position"] for step in after["steps"]] == list(range(1, 8))
+
+
+def test_adaptive_path_failed_mastery_preserves_path(client):
+    session = create_session(client)
+
+    before = read_learning_path(client, session)
+
+    attempt = assessment(client, session)
+
+    response = submit(
+        client,
+        attempt,
+        correct_count=2,
+    )
+
+    assert response.status_code == 200
+    assert not response.json()["mastery_verified"]
+
+    after = read_learning_path(client, session)
+
+    assert before == after
+
+
+def test_adaptive_path_session_isolation(client):
+    first = create_session(client)
+    second = create_session(client)
+
+    before = read_learning_path(client, second)
+
+    attempt = assessment(client, first)
+
+    assert submit(client, attempt).status_code == 200
+
+    assert read_learning_path(client, second) == before
+
+    assert read_learning_path(client, first)["total_concepts"] == 7
+
+
+@pytest.mark.parametrize("topic", [LINUX, NETWORKING])
+def test_adaptive_path_complete_curriculum(client, topic):
+    session = create_session(client, topic)
+
+    engine = MasteryEngine(topic)
+    mastered = set()
+
+    while True:
+        path = read_learning_path(client, session)
+
+        assert path["total_concepts"] == 8 - len(mastered)
+
+        assert path["total_concepts"] == (
+            path["remediation_concepts"] + path["verification_concepts"]
+        )
+
+        assert path["estimated_minutes"] == sum(
+            step["estimated_minutes"] for step in path["steps"]
+        )
+
+        assert not mastered.intersection(step["concept_id"] for step in path["steps"])
+
+        concept = path["next_concept_id"]
+
+        if concept is None:
+            break
+
+        assert len(mastered) < 8
+        assert concept not in mastered
+
+        assert set(engine.knowledge.prerequisites(concept)).issubset(mastered)
+
+        attempt = assessment(
+            client,
+            session,
+            concept,
+        )
+
+        response = submit(
+            client,
+            attempt,
+            topic,
+        )
+
+        assert response.status_code == 200
+        assert response.json()["mastery_verified"]
+
+        mastered.add(concept)
+
+    assert len(mastered) == 8
+
+    final = read_learning_path(client, session)
+
+    assert final["steps"] == []
+    assert final["next_concept_id"] is None
+    assert final["total_concepts"] == 0
+    assert final["estimated_minutes"] == 0
+    assert final["remediation_concepts"] == 0
+    assert final["verification_concepts"] == 0
+
+    response = client.get(f"{BASE}/sessions/{session}")
+
+    assert response.status_code == 200
+    assert response.json()["status"] == "completed"
+
+
+def test_adaptive_path_restart_persistence(tmp_path):
+    url = f"sqlite+aiosqlite:///{tmp_path / 'adaptive_restart.db'}"
+
+    with TestClient(create_app(database_url=url)) as first:
+        session = create_session(first)
+
+        attempt = assessment(first, session)
+
+        assert submit(first, attempt).status_code == 200
+
+        expected = read_learning_path(first, session)
+
+        graph = first.get(f"{BASE}/knowledge-graph/{session}")
+
+        assert graph.status_code == 200
+        expected_graph = graph.json()
+
+    with TestClient(create_app(database_url=url)) as second:
+        recovered = read_learning_path(second, session)
+
+        assert recovered == expected
+        assert recovered["total_concepts"] == 7
+
+        graph = second.get(f"{BASE}/knowledge-graph/{session}")
+
+        assert graph.status_code == 200
+        assert graph.json() == expected_graph
+
+        nodes = {node["id"]: node for node in graph.json()["nodes"]}
+
+        assert nodes["linux.os"]["status"] == "mastered"
