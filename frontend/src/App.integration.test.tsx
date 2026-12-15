@@ -1,9 +1,81 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { learningApi } from './services/api/learning'
 import App from './App'
 
-async function startAssessment(domain: RegExp = /linux fundamentals/i) {
+vi.mock('./services/api/learning', () => ({
+  learningApi: {
+    createSession: vi.fn(),
+    startDiagnostic: vi.fn(),
+    submitAnswer: vi.fn(),
+    getResults: vi.fn(),
+  },
+}))
+
+const linuxQuestion = {
+  id: 'linux.os.q1',
+  concept_id: 'linux.os',
+  prompt: 'What manages hardware and system resources?',
+  options: ['Operating system', 'Text editor'],
+}
+
+const networkQuestion = {
+  id: 'net.ip.q1',
+  concept_id: 'net.ip',
+  prompt: 'What identifies a network interface at the IP layer?',
+  options: ['IP address', 'Filename'],
+}
+
+beforeEach(() => {
+  vi.mocked(learningApi.createSession).mockReset()
+  vi.mocked(learningApi.startDiagnostic).mockReset()
+  vi.mocked(learningApi.submitAnswer).mockReset()
+  vi.mocked(learningApi.getResults).mockReset()
+
+  vi.mocked(learningApi.createSession).mockImplementation(async (topicId) => ({
+    id: 'integration-session',
+    topic_id: topicId,
+    status: 'created',
+    created_at: '2026-12-15T10:00:00Z',
+  }))
+
+  vi.mocked(learningApi.startDiagnostic).mockResolvedValue({
+    session_id: 'integration-session',
+    questions: [linuxQuestion],
+    total_questions: 1,
+  })
+
+  vi.mocked(learningApi.submitAnswer).mockResolvedValue({
+    session_id: 'integration-session',
+    question_id: linuxQuestion.id,
+    accepted: true,
+    answered: 1,
+    total_questions: 1,
+    completed: true,
+  })
+
+  vi.mocked(learningApi.getResults).mockResolvedValue({
+    session_id: 'integration-session',
+    answered: 1,
+    correct: 1,
+    total_questions: 1,
+    completed: true,
+    score: 1,
+    concepts: [
+      {
+        concept_id: 'linux.os',
+        answered: 1,
+        correct: 1,
+        total: 1,
+        score: 1,
+        average_confidence: 0.9,
+      },
+    ],
+  })
+})
+
+async function openAssessment(domain: RegExp = /linux fundamentals/i) {
   const user = userEvent.setup()
 
   render(<App />)
@@ -19,9 +91,26 @@ async function startAssessment(domain: RegExp = /linux fundamentals/i) {
   return user
 }
 
+async function beginAssessment(
+  user: ReturnType<typeof userEvent.setup>,
+  prompt = linuxQuestion.prompt,
+) {
+  await user.click(
+    screen.getByRole('button', {
+      name: 'Begin live assessment',
+    }),
+  )
+
+  await screen.findByText(prompt)
+}
+
 describe('SYNAPSE application integration', () => {
   it('starts the Linux assessment directly', async () => {
-    await startAssessment()
+    const user = await openAssessment()
+
+    expect(learningApi.createSession).not.toHaveBeenCalled()
+
+    await beginAssessment(user)
 
     expect(
       screen.getByRole('region', {
@@ -29,90 +118,91 @@ describe('SYNAPSE application integration', () => {
       }),
     ).toBeInTheDocument()
 
-    expect(screen.getByText('What is the purpose of the Linux root directory?')).toBeInTheDocument()
+    expect(learningApi.createSession).toHaveBeenCalledWith(
+      'linux-fundamentals',
+      expect.any(AbortSignal),
+    )
+
+    expect(screen.getByText(linuxQuestion.prompt)).toBeInTheDocument()
   })
 
   it('starts the networking assessment directly', async () => {
-    await startAssessment(/networking fundamentals/i)
+    vi.mocked(learningApi.startDiagnostic).mockResolvedValue({
+      session_id: 'integration-session',
+      questions: [networkQuestion],
+      total_questions: 1,
+    })
 
-    expect(screen.getByText('What is the primary purpose of an IP address?')).toBeInTheDocument()
+    const user = await openAssessment(/networking fundamentals/i)
+
+    await beginAssessment(user, networkQuestion.prompt)
+
+    expect(learningApi.createSession).toHaveBeenCalledWith(
+      'networking-fundamentals',
+      expect.any(AbortSignal),
+    )
+
+    expect(screen.getByText(networkQuestion.prompt)).toBeInTheDocument()
   })
 
   it('moves keyboard focus to the assessment workspace', async () => {
-    await startAssessment()
+    await openAssessment()
 
     expect(screen.getByRole('main')).toHaveFocus()
   })
 
   it('protects assessment responses from accidental exit', async () => {
-    const user = await startAssessment()
+    const user = await openAssessment()
 
-    await user.click(screen.getAllByRole('radio')[0]!)
+    await beginAssessment(user)
 
-    await user.click(
-      screen.getByRole('button', {
-        name: 'Exit assessment',
-      }),
-    )
+    await user.click(screen.getByRole('radio', { name: 'Operating system' }))
 
-    await user.click(
-      screen.getByRole('button', {
-        name: 'Continue assessment',
-      }),
-    )
+    await user.click(screen.getByRole('button', { name: 'Exit assessment' }))
 
-    expect(screen.getAllByRole('radio')[0]).toBeChecked()
+    await user.click(screen.getByRole('button', { name: 'Continue assessment' }))
+
+    expect(screen.getByRole('radio', { name: 'Operating system' })).toBeChecked()
+
+    expect(learningApi.submitAnswer).not.toHaveBeenCalled()
   })
 
   it('completes the workflow and restores workspace focus', async () => {
-    const user = await startAssessment()
+    const user = await openAssessment()
 
-    for (let index = 0; index < 3; index++) {
-      await user.click(screen.getAllByRole('radio')[0]!)
+    await beginAssessment(user)
 
-      await user.click(
-        screen.getByRole('radio', {
-          name: /^confident/i,
-        }),
-      )
+    await user.click(screen.getByRole('radio', { name: 'Operating system' }))
 
-      await user.click(
-        screen.getByRole('button', {
-          name: index === 2 ? 'Review responses' : 'Next question',
-        }),
-      )
-    }
+    await user.click(screen.getByRole('radio', { name: /^confident/i }))
 
-    await user.click(
-      screen.getByRole('button', {
-        name: 'Finish assessment',
-      }),
+    await user.click(screen.getByRole('button', { name: 'Review responses' }))
+
+    await user.click(screen.getByRole('button', { name: 'Finish assessment' }))
+
+    expect(await screen.findByText('BACKEND-VERIFIED RESULTS')).toBeInTheDocument()
+
+    expect(learningApi.submitAnswer).toHaveBeenCalledWith(
+      {
+        session_id: 'integration-session',
+        question_id: linuxQuestion.id,
+        selected_index: 0,
+        confidence: 0.9,
+      },
+      expect.any(AbortSignal),
     )
 
-    expect(
-      screen.getByRole('heading', {
-        name: 'Assessment completed.',
-      }),
-    ).toBeInTheDocument()
-
-    expect(screen.getByRole('status')).toHaveTextContent('Backend verification is not connected.')
-
-    await user.click(
-      screen.getByRole('button', {
-        name: 'Return to workspace',
-      }),
+    expect(learningApi.getResults).toHaveBeenCalledWith(
+      'integration-session',
+      expect.any(AbortSignal),
     )
 
-    expect(
-      screen.getByRole('heading', {
-        name: /knowledge,\s*connected/i,
-      }),
-    ).toBeInTheDocument()
+    expect(screen.getByText('100%', { selector: 'strong' })).toBeInTheDocument()
 
-    expect(
-      screen.getByRole('button', {
-        name: /start assessment/i,
-      }),
-    ).toHaveFocus()
+    await user.click(screen.getByRole('button', { name: 'Return to workspace' }))
+
+    expect(screen.getByRole('heading', { name: /knowledge,\s*connected/i })).toBeInTheDocument()
+
+    expect(screen.getByRole('button', { name: /start assessment/i })).toHaveFocus()
   })
 })

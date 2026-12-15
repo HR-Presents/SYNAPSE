@@ -1,6 +1,6 @@
 {
-  "source_commit": "c69571afad12de7e09d0425c53627c82eb919a29",
-  "source": "backend/app/curriculum/lesson_bank.txt",
+  "source_commit": "4c8468c37d094f5e6bc3f02e7b4123c50bf44703",
+  "source": "SYNAPSE curriculum API",
   "lessons": [
     {
       "concept_id": "linux.os",
@@ -17,20 +17,6 @@
       "hint": "Consider what happens when several programs need memory at the same time."
     },
     {
-      "concept_id": "linux.shell",
-      "topic_id": "linux-fundamentals",
-      "title": "Shell Basics",
-      "explanation": "A shell is a command interpreter that allows users to interact with an operating system through commands and scripts.",
-      "key_points": [
-        "Bash is a commonly used Linux shell.",
-        "A terminal provides an interface through which a shell can be used.",
-        "A pipeline connects the standard output of one command to the standard input of another."
-      ],
-      "example": "The command ls followed by a pipe and wc -l counts the output lines produced by ls.",
-      "practice_question": "How does a shell differ from the Linux kernel?",
-      "hint": "Think about which component interprets commands and which manages system resources."
-    },
-    {
       "concept_id": "linux.filesystem",
       "topic_id": "linux-fundamentals",
       "title": "Filesystem",
@@ -45,6 +31,20 @@
       "hint": "Consider where an absolute path begins."
     },
     {
+      "concept_id": "linux.shell",
+      "topic_id": "linux-fundamentals",
+      "title": "Shell Basics",
+      "explanation": "A shell is a command interpreter that allows users to interact with an operating system through commands and scripts.",
+      "key_points": [
+        "Bash is a commonly used Linux shell.",
+        "A terminal provides an interface through which a shell can be used.",
+        "A pipeline connects the standard output of one command to the standard input of another."
+      ],
+      "example": "The command ls followed by a pipe and wc -l counts the output lines produced by ls.",
+      "practice_question": "How does a shell differ from the Linux kernel?",
+      "hint": "Think about which component interprets commands and which manages system resources."
+    },
+    {
       "concept_id": "linux.commands",
       "topic_id": "linux-fundamentals",
       "title": "Core Commands",
@@ -57,6 +57,20 @@
       "example": "Use mkdir practice to create a directory and cd practice to enter it.",
       "practice_question": "Which commands would you use to create a directory and confirm your location after entering it?",
       "hint": "Separate directory creation, navigation and location inspection into three operations."
+    },
+    {
+      "concept_id": "linux.processes",
+      "topic_id": "linux-fundamentals",
+      "title": "Process Management",
+      "explanation": "A process is an executing program instance with its own identity and associated operating system resources.",
+      "key_points": [
+        "A PID identifies a process within its PID namespace.",
+        "The ps command displays information about selected processes.",
+        "SIGTERM requests termination and can be handled or ignored by a process."
+      ],
+      "example": "Use ps to inspect running processes before deciding whether a process needs attention.",
+      "practice_question": "Why is it important to identify a process before attempting to stop it?",
+      "hint": "Consider what could happen if you selected an unrelated process."
     },
     {
       "concept_id": "linux.users",
@@ -85,20 +99,6 @@
       "example": "chmod 640 notes.txt sets owner read/write, group read and no other permission bits. Privileged access and additional controls can affect effective access.",
       "practice_question": "What basic permission bits would chmod 754 assign to each category?",
       "hint": "Split each octal digit into its read, write and execute values."
-    },
-    {
-      "concept_id": "linux.processes",
-      "topic_id": "linux-fundamentals",
-      "title": "Process Management",
-      "explanation": "A process is an executing program instance with its own identity and associated operating system resources.",
-      "key_points": [
-        "A PID identifies a process within its PID namespace.",
-        "The ps command displays information about selected processes.",
-        "SIGTERM requests termination and can be handled or ignored by a process."
-      ],
-      "example": "Use ps to inspect running processes before deciding whether a process needs attention.",
-      "practice_question": "Why is it important to identify a process before attempting to stop it?",
-      "hint": "Consider what could happen if you selected an unrelated process."
     },
     {
       "concept_id": "linux.administration",
@@ -157,6 +157,20 @@
       "hint": "Subtract the prefix length from 32 and calculate two raised to the remaining bit count."
     },
     {
+      "concept_id": "net.routing",
+      "topic_id": "networking-fundamentals",
+      "title": "Routing",
+      "explanation": "Routing determines how IP packets are forwarded toward their destinations using routing information.",
+      "key_points": [
+        "Routers forward packets between IP networks.",
+        "A default route provides a forwarding choice when no more specific route matches.",
+        "IP route selection uses longest-prefix matching before relevant tie-breaking rules."
+      ],
+      "example": "A destination matching both a /16 and a /24 route normally uses the more specific /24 route.",
+      "practice_question": "Why might a router prefer a specific network route over a default route?",
+      "hint": "Compare how precisely each route describes the destination."
+    },
+    {
       "concept_id": "net.transport",
       "topic_id": "networking-fundamentals",
       "title": "TCP and UDP",
@@ -199,20 +213,6 @@
       "hint": "Think about the DNS record type associated with 128-bit addresses."
     },
     {
-      "concept_id": "net.routing",
-      "topic_id": "networking-fundamentals",
-      "title": "Routing",
-      "explanation": "Routing determines how IP packets are forwarded toward their destinations using routing information.",
-      "key_points": [
-        "Routers forward packets between IP networks.",
-        "A default route provides a forwarding choice when no more specific route matches.",
-        "IP route selection uses longest-prefix matching before relevant tie-breaking rules."
-      ],
-      "example": "A destination matching both a /16 and a /24 route normally uses the more specific /24 route.",
-      "practice_question": "Why might a router prefer a specific network route over a default route?",
-      "hint": "Compare how precisely each route describes the destination."
-    },
-    {
       "concept_id": "net.troubleshooting",
       "topic_id": "networking-fundamentals",
       "title": "Network Troubleshooting",
@@ -225,6 +225,2022 @@
       "example": "If a service fails by hostname but works by IP address, DNS configuration is one possible cause worth investigating.",
       "practice_question": "How would you distinguish a name resolution problem from a basic connectivity problem?",
       "hint": "Compare tests using a hostname with tests using an IP address."
+    },
+    {
+      "concept_id": "prog.basics",
+      "topic_id": "programming",
+      "title": "Programming Basics",
+      "explanation": "Programming means expressing instructions that a computer can execute to solve a problem. An algorithm describes the steps, while a program implements them in a programming language.",
+      "key_points": [
+        "Instructions normally execute in sequence unless control flow changes.",
+        "An algorithm can be described without programming code.",
+        "Python executes programs through an interpreter."
+      ],
+      "example": "A Python program can calculate the total cost of several products.",
+      "practice_question": "How would you describe the steps for calculating a shopping total?",
+      "hint": "Identify the inputs, calculation and expected output."
+    },
+    {
+      "concept_id": "prog.variables",
+      "topic_id": "programming",
+      "title": "Variables and Types",
+      "explanation": "Variables are names associated with values. Python values have types that determine the operations they support, such as integers, strings and Boolean values.",
+      "key_points": [
+        "An integer represents a whole number.",
+        "A string represents text.",
+        "A Boolean represents True or False."
+      ],
+      "example": "The assignment age = 18 associates the name age with an integer.",
+      "practice_question": "What is the difference between 18 and the string \u002718\u0027?",
+      "hint": "Consider which value supports numeric addition directly."
+    },
+    {
+      "concept_id": "prog.operators",
+      "topic_id": "programming",
+      "title": "Operators",
+      "explanation": "Operators combine or compare values. Arithmetic operators perform calculations, comparison operators produce Boolean results, and logical operators combine conditions.",
+      "key_points": [
+        "The percent operator returns a remainder.",
+        "The double equals operator compares values.",
+        "Multiplication normally has precedence over addition."
+      ],
+      "example": "The expression 3 + 2 * 4 evaluates to 11.",
+      "practice_question": "How can parentheses change the result of an arithmetic expression?",
+      "hint": "Evaluate the expression inside parentheses first."
+    },
+    {
+      "concept_id": "prog.conditions",
+      "topic_id": "programming",
+      "title": "Conditionals",
+      "explanation": "Conditional statements allow programs to choose actions according to Boolean conditions. Python uses if, elif and else to represent alternative branches.",
+      "key_points": [
+        "An if branch executes when its condition is true.",
+        "An elif branch checks another condition if earlier branches did not execute.",
+        "An else branch handles the remaining cases."
+      ],
+      "example": "A program can display Pass when a score is at least 50 and Fail otherwise.",
+      "practice_question": "How would you classify a temperature as hot or cold?",
+      "hint": "Choose a threshold and compare the temperature with it."
+    },
+    {
+      "concept_id": "prog.functions",
+      "topic_id": "programming",
+      "title": "Functions",
+      "explanation": "A function is a reusable block of code that can receive arguments and return a result. Functions help divide complex programs into manageable operations.",
+      "key_points": [
+        "Parameters are names in a function definition.",
+        "Arguments are values supplied when calling a function.",
+        "A return statement sends a result back to the caller."
+      ],
+      "example": "A function named square can return x * x for an input x.",
+      "practice_question": "How would you design a function that calculates a rectangle\u0027s area?",
+      "hint": "Identify two inputs and the calculation that combines them."
+    },
+    {
+      "concept_id": "prog.loops",
+      "topic_id": "programming",
+      "title": "Loops",
+      "explanation": "Loops repeat instructions. A for loop iterates over items, while a while loop continues as long as its condition remains true.",
+      "key_points": [
+        "Python range excludes its stopping value.",
+        "A while loop needs a condition that eventually becomes false to terminate normally.",
+        "The break statement exits the nearest enclosing loop."
+      ],
+      "example": "A for loop over range(3) visits 0, 1 and 2.",
+      "practice_question": "How would you print the numbers from 1 through 5?",
+      "hint": "Remember that the stopping value of range is excluded."
+    },
+    {
+      "concept_id": "prog.collections",
+      "topic_id": "programming",
+      "title": "Collections",
+      "explanation": "Collections store multiple values. Lists preserve order, dictionaries associate keys with values, and sets store unique elements.",
+      "key_points": [
+        "Python list indexing begins at zero.",
+        "Dictionary keys identify associated values.",
+        "Sets do not preserve duplicate elements."
+      ],
+      "example": "A dictionary can associate student names with their scores.",
+      "practice_question": "Which collection would you use to store unique email addresses?",
+      "hint": "Consider whether duplicate entries should be retained."
+    },
+    {
+      "concept_id": "prog.debugging",
+      "topic_id": "programming",
+      "title": "Debugging",
+      "explanation": "Debugging is the systematic process of finding and correcting problems in programs. Developers reproduce errors, inspect evidence, test hypotheses and verify fixes.",
+      "key_points": [
+        "Syntax errors violate language grammar.",
+        "Runtime errors occur during execution.",
+        "Logic errors can produce incorrect results without raising exceptions."
+      ],
+      "example": "A division by zero can be investigated by inspecting the denominator.",
+      "practice_question": "How would you investigate a function returning an unexpected total?",
+      "hint": "Reproduce the issue with a small known input and compare the result."
+    },
+    {
+      "concept_id": "ds.basics",
+      "topic_id": "data-structures",
+      "title": "Data organization",
+      "explanation": "Data structures organize values for efficient access and modification. A contact directory organizes names and phone numbers.",
+      "key_points": [
+        "Data structures organize values for efficient access and modification.",
+        "Choose a structure based on the operations needed.",
+        "Avoid this misconception: Every structure has identical operation costs."
+      ],
+      "example": "A contact directory organizes names and phone numbers.",
+      "practice_question": "How would you apply data organization to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "ds.arrays",
+      "topic_id": "data-structures",
+      "title": "Arrays",
+      "explanation": "An array stores indexed elements in a sequence. Index 2 selects the third element in a zero-based array.",
+      "key_points": [
+        "An array stores indexed elements in a sequence.",
+        "Use indexing to retrieve an element at a known position.",
+        "Avoid this misconception: Indexing begins at one in Python."
+      ],
+      "example": "Index 2 selects the third element in a zero-based array.",
+      "practice_question": "How would you apply arrays to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "ds.linked",
+      "topic_id": "data-structures",
+      "title": "Linked lists",
+      "explanation": "A linked list consists of nodes connected by references. A node can reference the next node in a playlist.",
+      "key_points": [
+        "A linked list consists of nodes connected by references.",
+        "Follow references to traverse a linked list.",
+        "Avoid this misconception: All nodes must occupy adjacent memory locations."
+      ],
+      "example": "A node can reference the next node in a playlist.",
+      "practice_question": "How would you apply linked lists to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "ds.stacks",
+      "topic_id": "data-structures",
+      "title": "Stacks",
+      "explanation": "A stack removes the most recently added item first. An undo history can remove the latest action first.",
+      "key_points": [
+        "A stack removes the most recently added item first.",
+        "Use push and pop for last-in first-out access.",
+        "Avoid this misconception: The oldest item is always removed first."
+      ],
+      "example": "An undo history can remove the latest action first.",
+      "practice_question": "How would you apply stacks to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "ds.queues",
+      "topic_id": "data-structures",
+      "title": "Queues",
+      "explanation": "A FIFO queue removes the earliest added item first. A print queue processes jobs in arrival order.",
+      "key_points": [
+        "A FIFO queue removes the earliest added item first.",
+        "Use enqueue and dequeue for first-in first-out access.",
+        "Avoid this misconception: The newest item must be removed first."
+      ],
+      "example": "A print queue processes jobs in arrival order.",
+      "practice_question": "How would you apply queues to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "ds.hash",
+      "topic_id": "data-structures",
+      "title": "Hash tables",
+      "explanation": "A hash table uses a hash function to locate entries by key. A dictionary maps a username to a profile.",
+      "key_points": [
+        "A hash table uses a hash function to locate entries by key.",
+        "Handle collisions when different keys map to the same location.",
+        "Avoid this misconception: Different keys can never have the same hash."
+      ],
+      "example": "A dictionary maps a username to a profile.",
+      "practice_question": "How would you apply hash tables to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "ds.trees",
+      "topic_id": "data-structures",
+      "title": "Trees",
+      "explanation": "A rooted tree organizes nodes into parent and child relationships without cycles. A folder hierarchy can be represented as a rooted tree.",
+      "key_points": [
+        "A rooted tree organizes nodes into parent and child relationships without cycles.",
+        "Traverse descendants to explore a hierarchy.",
+        "Avoid this misconception: Every tree node must have exactly two children."
+      ],
+      "example": "A folder hierarchy can be represented as a rooted tree.",
+      "practice_question": "How would you apply trees to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "ds.graphs",
+      "topic_id": "data-structures",
+      "title": "Graphs",
+      "explanation": "A graph represents vertices connected by edges. A road network can represent towns as vertices and roads as edges.",
+      "key_points": [
+        "A graph represents vertices connected by edges.",
+        "Use edges to model relationships between entities.",
+        "Avoid this misconception: Every graph must have a root and no cycles."
+      ],
+      "example": "A road network can represent towns as vertices and roads as edges.",
+      "practice_question": "How would you apply graphs to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "alg.basics",
+      "topic_id": "algorithms",
+      "title": "Algorithm fundamentals",
+      "explanation": "An algorithm is a finite procedure for solving a defined problem. A procedure finds the largest number in a finite list.",
+      "key_points": [
+        "An algorithm is a finite procedure for solving a defined problem.",
+        "Specify inputs, steps and expected outputs.",
+        "Avoid this misconception: An algorithm must be written in Python."
+      ],
+      "example": "A procedure finds the largest number in a finite list.",
+      "practice_question": "How would you apply algorithm fundamentals to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "alg.time",
+      "topic_id": "algorithms",
+      "title": "Time complexity",
+      "explanation": "Time complexity describes how operation counts grow with input size. Scanning n elements takes linear time in the usual model.",
+      "key_points": [
+        "Time complexity describes how operation counts grow with input size.",
+        "Compare growth rates rather than hardware timings alone.",
+        "Avoid this misconception: Big O specifies exact elapsed seconds."
+      ],
+      "example": "Scanning n elements takes linear time in the usual model.",
+      "practice_question": "How would you apply time complexity to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "alg.space",
+      "topic_id": "algorithms",
+      "title": "Space complexity",
+      "explanation": "Space complexity describes memory growth as input size increases. Copying a list of n items requires linear additional space.",
+      "key_points": [
+        "Space complexity describes memory growth as input size increases.",
+        "Count additional storage when evaluating auxiliary space.",
+        "Avoid this misconception: Space complexity measures only execution time."
+      ],
+      "example": "Copying a list of n items requires linear additional space.",
+      "practice_question": "How would you apply space complexity to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "alg.linear",
+      "topic_id": "algorithms",
+      "title": "Linear search",
+      "explanation": "Linear search checks elements sequentially until a match or exhaustion. Finding a name in an unsorted list may require checking every entry.",
+      "key_points": [
+        "Linear search checks elements sequentially until a match or exhaustion.",
+        "Scan an unsorted sequence when no index is available.",
+        "Avoid this misconception: Linear search requires sorted input."
+      ],
+      "example": "Finding a name in an unsorted list may require checking every entry.",
+      "practice_question": "How would you apply linear search to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "alg.binary",
+      "topic_id": "algorithms",
+      "title": "Binary search",
+      "explanation": "Binary search repeatedly halves a sorted search interval. Searching a sorted array of numbers discards half the candidates per step.",
+      "key_points": [
+        "Binary search repeatedly halves a sorted search interval.",
+        "Check ordering before applying binary search.",
+        "Avoid this misconception: Binary search works correctly on every unsorted array."
+      ],
+      "example": "Searching a sorted array of numbers discards half the candidates per step.",
+      "practice_question": "How would you apply binary search to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "alg.sorting",
+      "topic_id": "algorithms",
+      "title": "Sorting",
+      "explanation": "Sorting arranges items according to an ordering rule. Sorting prices from lowest to highest orders numeric values.",
+      "key_points": [
+        "Sorting arranges items according to an ordering rule.",
+        "Choose an ordering key appropriate to the task.",
+        "Avoid this misconception: Sorting necessarily removes duplicates."
+      ],
+      "example": "Sorting prices from lowest to highest orders numeric values.",
+      "practice_question": "How would you apply sorting to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "alg.recursion",
+      "topic_id": "algorithms",
+      "title": "Recursion",
+      "explanation": "Recursion solves a problem through calls on smaller instances with a base case. Factorial can be defined using a smaller factorial and a base case.",
+      "key_points": [
+        "Recursion solves a problem through calls on smaller instances with a base case.",
+        "Ensure recursive calls approach a terminating base case.",
+        "Avoid this misconception: A recursive function never needs a stopping condition."
+      ],
+      "example": "Factorial can be defined using a smaller factorial and a base case.",
+      "practice_question": "How would you apply recursion to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "alg.selection",
+      "topic_id": "algorithms",
+      "title": "Algorithm selection",
+      "explanation": "Algorithm selection balances correctness, input properties and resource costs. A sorted array supports efficient binary search for repeated lookups.",
+      "key_points": [
+        "Algorithm selection balances correctness, input properties and resource costs.",
+        "Compare alternatives using the actual constraints.",
+        "Avoid this misconception: One algorithm is optimal for every possible workload."
+      ],
+      "example": "A sorted array supports efficient binary search for repeated lookups.",
+      "practice_question": "How would you apply algorithm selection to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "algbr.expressions",
+      "topic_id": "algebra",
+      "title": "Expressions",
+      "explanation": "An algebraic expression combines numbers, variables and operations. The expression 2x + 3 has value 11 when x is 4.",
+      "key_points": [
+        "An algebraic expression combines numbers, variables and operations.",
+        "Substitute a value before evaluating an expression.",
+        "Avoid this misconception: An expression must contain an equals sign."
+      ],
+      "example": "The expression 2x + 3 has value 11 when x is 4.",
+      "practice_question": "How would you apply expressions to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "algbr.equations",
+      "topic_id": "algebra",
+      "title": "Equations",
+      "explanation": "An equation states that two expressions have equal values. The equation x + 4 = 9 has solution x = 5.",
+      "key_points": [
+        "An equation states that two expressions have equal values.",
+        "Apply equivalent operations to both sides.",
+        "Avoid this misconception: Changing only one side always preserves equality."
+      ],
+      "example": "The equation x + 4 = 9 has solution x = 5.",
+      "practice_question": "How would you apply equations to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "algbr.linear",
+      "topic_id": "algebra",
+      "title": "Linear equations",
+      "explanation": "A linear equation in one variable has degree one after simplification. The equation 3x = 12 has solution x = 4.",
+      "key_points": [
+        "A linear equation in one variable has degree one after simplification.",
+        "Isolate the variable using inverse operations.",
+        "Avoid this misconception: A linear equation must contain x squared."
+      ],
+      "example": "The equation 3x = 12 has solution x = 4.",
+      "practice_question": "How would you apply linear equations to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "algbr.inequalities",
+      "topic_id": "algebra",
+      "title": "Inequalities",
+      "explanation": "An inequality compares expressions using an ordering relation. The inequality x + 2 \u003e 5 means x \u003e 3.",
+      "key_points": [
+        "An inequality compares expressions using an ordering relation.",
+        "Reverse the inequality when multiplying or dividing by a negative number.",
+        "Avoid this misconception: Multiplying by a negative number preserves the inequality direction."
+      ],
+      "example": "The inequality x + 2 \u003e 5 means x \u003e 3.",
+      "practice_question": "How would you apply inequalities to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "algbr.functions",
+      "topic_id": "algebra",
+      "title": "Functions",
+      "explanation": "A function assigns exactly one output to each input in its domain. For f(x) = 2x, f(3) equals 6.",
+      "key_points": [
+        "A function assigns exactly one output to each input in its domain.",
+        "Evaluate a function by substituting its input.",
+        "Avoid this misconception: A function may assign two distinct outputs to the same input."
+      ],
+      "example": "For f(x) = 2x, f(3) equals 6.",
+      "practice_question": "How would you apply functions to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "algbr.systems",
+      "topic_id": "algebra",
+      "title": "Systems of equations",
+      "explanation": "A solution of a system satisfies every equation in the system. The pair x = 2, y = 1 satisfies x + y = 3 and x - y = 1.",
+      "key_points": [
+        "A solution of a system satisfies every equation in the system.",
+        "Check candidate solutions in all equations.",
+        "Avoid this misconception: Satisfying one equation is sufficient for every system."
+      ],
+      "example": "The pair x = 2, y = 1 satisfies x + y = 3 and x - y = 1.",
+      "practice_question": "How would you apply systems of equations to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "algbr.quadratics",
+      "topic_id": "algebra",
+      "title": "Quadratics",
+      "explanation": "A quadratic polynomial has degree two. The equation x squared = 9 has real solutions 3 and -3.",
+      "key_points": [
+        "A quadratic polynomial has degree two.",
+        "Check both roots when solving a squared-variable equation.",
+        "Avoid this misconception: Every quadratic equation has exactly one real solution."
+      ],
+      "example": "The equation x squared = 9 has real solutions 3 and -3.",
+      "practice_question": "How would you apply quadratics to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "algbr.polynomials",
+      "topic_id": "algebra",
+      "title": "Polynomials",
+      "explanation": "A polynomial is a finite sum of terms with nonnegative integer variable exponents. The expression 3x squared + 2x + 1 is a polynomial.",
+      "key_points": [
+        "A polynomial is a finite sum of terms with nonnegative integer variable exponents.",
+        "Combine like terms with matching powers.",
+        "Avoid this misconception: The expression 1/x is a polynomial in x."
+      ],
+      "example": "The expression 3x squared + 2x + 1 is a polynomial.",
+      "practice_question": "How would you apply polynomials to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "geo.points",
+      "topic_id": "geometry",
+      "title": "Points and lines",
+      "explanation": "A point specifies a location and a line extends indefinitely in both directions. Two distinct points determine one straight line.",
+      "key_points": [
+        "A point specifies a location and a line extends indefinitely in both directions.",
+        "Distinguish a segment from a full line.",
+        "Avoid this misconception: A line segment extends infinitely in both directions."
+      ],
+      "example": "Two distinct points determine one straight line.",
+      "practice_question": "How would you apply points and lines to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "geo.angles",
+      "topic_id": "geometry",
+      "title": "Angles",
+      "explanation": "An angle measures the rotation between two rays sharing a vertex. A right angle measures 90 degrees.",
+      "key_points": [
+        "An angle measures the rotation between two rays sharing a vertex.",
+        "Use angle measures to classify geometric relationships.",
+        "Avoid this misconception: A straight angle measures 90 degrees."
+      ],
+      "example": "A right angle measures 90 degrees.",
+      "practice_question": "How would you apply angles to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "geo.triangles",
+      "topic_id": "geometry",
+      "title": "Triangles",
+      "explanation": "A Euclidean triangle has three sides and interior angles totaling 180 degrees. A triangle with angles 60 and 70 degrees has a third angle of 50 degrees.",
+      "key_points": [
+        "A Euclidean triangle has three sides and interior angles totaling 180 degrees.",
+        "Subtract known angles from 180 degrees.",
+        "Avoid this misconception: Every triangle has three equal sides."
+      ],
+      "example": "A triangle with angles 60 and 70 degrees has a third angle of 50 degrees.",
+      "practice_question": "How would you apply triangles to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "geo.perimeter",
+      "topic_id": "geometry",
+      "title": "Perimeter",
+      "explanation": "Perimeter measures the total length around a polygon. A rectangle of sides 3 and 5 has perimeter 16 units.",
+      "key_points": [
+        "Perimeter measures the total length around a polygon.",
+        "Add all boundary side lengths.",
+        "Avoid this misconception: Perimeter is measured in square units."
+      ],
+      "example": "A rectangle of sides 3 and 5 has perimeter 16 units.",
+      "practice_question": "How would you apply perimeter to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "geo.area",
+      "topic_id": "geometry",
+      "title": "Area",
+      "explanation": "Area measures the extent of a two-dimensional region. A rectangle of sides 3 and 5 has area 15 square units.",
+      "key_points": [
+        "Area measures the extent of a two-dimensional region.",
+        "Use the appropriate area formula and square units.",
+        "Avoid this misconception: Area and perimeter always have the same numeric value."
+      ],
+      "example": "A rectangle of sides 3 and 5 has area 15 square units.",
+      "practice_question": "How would you apply area to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "geo.circles",
+      "topic_id": "geometry",
+      "title": "Circles",
+      "explanation": "A circle consists of points at a fixed distance from its center. A circle of radius 4 has diameter 8.",
+      "key_points": [
+        "A circle consists of points at a fixed distance from its center.",
+        "Double the radius to obtain the diameter.",
+        "Avoid this misconception: Radius and diameter are always equal."
+      ],
+      "example": "A circle of radius 4 has diameter 8.",
+      "practice_question": "How would you apply circles to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "geo.pythagoras",
+      "topic_id": "geometry",
+      "title": "Pythagorean theorem",
+      "explanation": "In a right triangle the squared hypotenuse equals the sum of the squared legs. Legs of length 3 and 4 give a hypotenuse of 5.",
+      "key_points": [
+        "In a right triangle the squared hypotenuse equals the sum of the squared legs.",
+        "Identify the hypotenuse opposite the right angle.",
+        "Avoid this misconception: The theorem applies unchanged to all triangles."
+      ],
+      "example": "Legs of length 3 and 4 give a hypotenuse of 5.",
+      "practice_question": "How would you apply pythagorean theorem to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "geo.volume",
+      "topic_id": "geometry",
+      "title": "Volume",
+      "explanation": "Volume measures the space occupied by a three-dimensional object. A rectangular box of dimensions 2, 3 and 4 has volume 24 cubic units.",
+      "key_points": [
+        "Volume measures the space occupied by a three-dimensional object.",
+        "Multiply the three dimensions of a rectangular box.",
+        "Avoid this misconception: Volume is measured in square units."
+      ],
+      "example": "A rectangular box of dimensions 2, 3 and 4 has volume 24 cubic units.",
+      "practice_question": "How would you apply volume to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "stat.data",
+      "topic_id": "statistics",
+      "title": "Data types",
+      "explanation": "Quantitative data measure numeric quantities while categorical data describe groups. Height is quantitative and eye color is categorical.",
+      "key_points": [
+        "Quantitative data measure numeric quantities while categorical data describe groups.",
+        "Distinguish measurements from category labels.",
+        "Avoid this misconception: Every numeric label represents a measured quantity."
+      ],
+      "example": "Height is quantitative and eye color is categorical.",
+      "practice_question": "How would you apply data types to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "stat.mean",
+      "topic_id": "statistics",
+      "title": "Mean",
+      "explanation": "The arithmetic mean is the sum of values divided by their count. The mean of 2, 4 and 6 is 4.",
+      "key_points": [
+        "The arithmetic mean is the sum of values divided by their count.",
+        "Sum observations and divide by their number.",
+        "Avoid this misconception: The mean is always the most frequent value."
+      ],
+      "example": "The mean of 2, 4 and 6 is 4.",
+      "practice_question": "How would you apply mean to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "stat.median",
+      "topic_id": "statistics",
+      "title": "Median",
+      "explanation": "The median is the middle ordered value or average of the two middle values. The median of 1, 3 and 20 is 3.",
+      "key_points": [
+        "The median is the middle ordered value or average of the two middle values.",
+        "Sort observations before locating the middle.",
+        "Avoid this misconception: The median is always the largest observation."
+      ],
+      "example": "The median of 1, 3 and 20 is 3.",
+      "practice_question": "How would you apply median to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "stat.mode",
+      "topic_id": "statistics",
+      "title": "Mode",
+      "explanation": "A mode is a value occurring with greatest frequency. The mode of 2, 2, 5 and 8 is 2.",
+      "key_points": [
+        "A mode is a value occurring with greatest frequency.",
+        "Count occurrences to identify the most frequent values.",
+        "Avoid this misconception: A dataset must have exactly one mode."
+      ],
+      "example": "The mode of 2, 2, 5 and 8 is 2.",
+      "practice_question": "How would you apply mode to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "stat.spread",
+      "topic_id": "statistics",
+      "title": "Spread",
+      "explanation": "Spread describes how dispersed observations are. The range of 3, 7 and 10 is 7.",
+      "key_points": [
+        "Spread describes how dispersed observations are.",
+        "Subtract the minimum from the maximum to obtain the range.",
+        "Avoid this misconception: Range is calculated by adding the maximum and minimum."
+      ],
+      "example": "The range of 3, 7 and 10 is 7.",
+      "practice_question": "How would you apply spread to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "stat.probability",
+      "topic_id": "statistics",
+      "title": "Probability",
+      "explanation": "Probability quantifies event likelihood on a scale from zero to one. A fair coin has probability one half of landing heads.",
+      "key_points": [
+        "Probability quantifies event likelihood on a scale from zero to one.",
+        "Divide favorable outcomes by equally likely total outcomes when applicable.",
+        "Avoid this misconception: A probability can exceed one."
+      ],
+      "example": "A fair coin has probability one half of landing heads.",
+      "practice_question": "How would you apply probability to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "stat.sampling",
+      "topic_id": "statistics",
+      "title": "Sampling",
+      "explanation": "Sampling selects observations from a population to study its properties. Randomly selecting students can estimate a school-wide average.",
+      "key_points": [
+        "Sampling selects observations from a population to study its properties.",
+        "Consider selection bias when interpreting sample results.",
+        "Avoid this misconception: A convenience sample is guaranteed representative."
+      ],
+      "example": "Randomly selecting students can estimate a school-wide average.",
+      "practice_question": "How would you apply sampling to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "stat.correlation",
+      "topic_id": "statistics",
+      "title": "Correlation",
+      "explanation": "Correlation describes statistical association between variables. Temperature and ice cream sales may rise together.",
+      "key_points": [
+        "Correlation describes statistical association between variables.",
+        "Consider confounding factors before making causal claims.",
+        "Avoid this misconception: Correlation alone proves causation."
+      ],
+      "example": "Temperature and ice cream sales may rise together.",
+      "practice_question": "How would you apply correlation to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "phys.motion",
+      "topic_id": "physics",
+      "title": "Motion",
+      "explanation": "Velocity describes displacement per unit time with direction. A car moving east at 10 metres per second has an eastward velocity.",
+      "key_points": [
+        "Velocity describes displacement per unit time with direction.",
+        "Distinguish displacement from distance.",
+        "Avoid this misconception: Speed always specifies direction."
+      ],
+      "example": "A car moving east at 10 metres per second has an eastward velocity.",
+      "practice_question": "How would you apply motion to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "phys.acceleration",
+      "topic_id": "physics",
+      "title": "Acceleration",
+      "explanation": "Acceleration is the rate of change of velocity. A velocity change of 6 metres per second in 2 seconds gives acceleration of 3 metres per second squared.",
+      "key_points": [
+        "Acceleration is the rate of change of velocity.",
+        "Divide velocity change by elapsed time for average acceleration.",
+        "Avoid this misconception: Constant nonzero velocity requires nonzero acceleration."
+      ],
+      "example": "A velocity change of 6 metres per second in 2 seconds gives acceleration of 3 metres per second squared.",
+      "practice_question": "How would you apply acceleration to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "phys.forces",
+      "topic_id": "physics",
+      "title": "Forces",
+      "explanation": "A net force causes acceleration according to Newton\u0027s second law. A net force of 6 newtons accelerates a 2 kilogram mass at 3 metres per second squared.",
+      "key_points": [
+        "A net force causes acceleration according to Newton\u0027s second law.",
+        "Calculate net force before applying Newton\u0027s second law.",
+        "Avoid this misconception: Balanced forces always mean an object is stationary."
+      ],
+      "example": "A net force of 6 newtons accelerates a 2 kilogram mass at 3 metres per second squared.",
+      "practice_question": "How would you apply forces to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "phys.energy",
+      "topic_id": "physics",
+      "title": "Energy",
+      "explanation": "Energy is conserved in an isolated system and can change form. A falling ball converts gravitational potential energy into kinetic energy.",
+      "key_points": [
+        "Energy is conserved in an isolated system and can change form.",
+        "Account for thermal energy when analyzing friction.",
+        "Avoid this misconception: Energy disappears when friction acts."
+      ],
+      "example": "A falling ball converts gravitational potential energy into kinetic energy.",
+      "practice_question": "How would you apply energy to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "phys.momentum",
+      "topic_id": "physics",
+      "title": "Momentum",
+      "explanation": "Linear momentum is mass multiplied by velocity. A 2 kilogram object moving at 3 metres per second has momentum of 6 kilogram metres per second.",
+      "key_points": [
+        "Linear momentum is mass multiplied by velocity.",
+        "Include direction when adding momenta.",
+        "Avoid this misconception: Momentum depends only on mass."
+      ],
+      "example": "A 2 kilogram object moving at 3 metres per second has momentum of 6 kilogram metres per second.",
+      "practice_question": "How would you apply momentum to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "phys.waves",
+      "topic_id": "physics",
+      "title": "Waves",
+      "explanation": "Waves transfer energy through oscillations without requiring net transport of matter. A sound wave travels through air by pressure variations.",
+      "key_points": [
+        "Waves transfer energy through oscillations without requiring net transport of matter.",
+        "Multiply wavelength by frequency to obtain wave speed.",
+        "Avoid this misconception: Sound travels through a perfect vacuum."
+      ],
+      "example": "A sound wave travels through air by pressure variations.",
+      "practice_question": "How would you apply waves to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "phys.electricity",
+      "topic_id": "physics",
+      "title": "Electric circuits",
+      "explanation": "Electric current measures the rate of flow of electric charge. A 6 volt supply across a 3 ohm resistor produces 2 amperes.",
+      "key_points": [
+        "Electric current measures the rate of flow of electric charge.",
+        "Use Ohm\u0027s law for an ohmic resistor at constant temperature.",
+        "Avoid this misconception: Current is measured in volts."
+      ],
+      "example": "A 6 volt supply across a 3 ohm resistor produces 2 amperes.",
+      "practice_question": "How would you apply electric circuits to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "phys.thermal",
+      "topic_id": "physics",
+      "title": "Thermal physics",
+      "explanation": "Heat is energy transferred because of a temperature difference. A hot cup transfers energy to cooler surroundings.",
+      "key_points": [
+        "Heat is energy transferred because of a temperature difference.",
+        "Identify the direction of spontaneous thermal energy transfer.",
+        "Avoid this misconception: Heat and temperature are identical quantities."
+      ],
+      "example": "A hot cup transfers energy to cooler surroundings.",
+      "practice_question": "How would you apply thermal physics to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "chem.atoms",
+      "topic_id": "chemistry",
+      "title": "Atoms",
+      "explanation": "Atoms contain a nucleus and surrounding electrons. A neutral carbon atom has six protons and six electrons.",
+      "key_points": [
+        "Atoms contain a nucleus and surrounding electrons.",
+        "Use proton count to identify an element.",
+        "Avoid this misconception: Electrons are located inside the atomic nucleus."
+      ],
+      "example": "A neutral carbon atom has six protons and six electrons.",
+      "practice_question": "How would you apply atoms to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "chem.periodic",
+      "topic_id": "chemistry",
+      "title": "Periodic table",
+      "explanation": "The periodic table orders elements by atomic number. Oxygen has atomic number eight.",
+      "key_points": [
+        "The periodic table orders elements by atomic number.",
+        "Use group membership to compare broad chemical properties.",
+        "Avoid this misconception: Elements are ordered alphabetically in the periodic table."
+      ],
+      "example": "Oxygen has atomic number eight.",
+      "practice_question": "How would you apply periodic table to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "chem.bonding",
+      "topic_id": "chemistry",
+      "title": "Chemical bonding",
+      "explanation": "Chemical bonds hold atoms or ions together through interactions involving electrons. Sodium chloride contains oppositely charged ions.",
+      "key_points": [
+        "Chemical bonds hold atoms or ions together through interactions involving electrons.",
+        "Distinguish electron sharing from ionic attraction.",
+        "Avoid this misconception: Covalent bonds always involve complete electron transfer."
+      ],
+      "example": "Sodium chloride contains oppositely charged ions.",
+      "practice_question": "How would you apply chemical bonding to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "chem.reactions",
+      "topic_id": "chemistry",
+      "title": "Chemical reactions",
+      "explanation": "Chemical reactions rearrange atoms into different substances. Hydrogen and oxygen can react to form water.",
+      "key_points": [
+        "Chemical reactions rearrange atoms into different substances.",
+        "Balance chemical equations to conserve each element\u0027s atoms.",
+        "Avoid this misconception: Ordinary chemical reactions create new atomic nuclei."
+      ],
+      "example": "Hydrogen and oxygen can react to form water.",
+      "practice_question": "How would you apply chemical reactions to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "chem.moles",
+      "topic_id": "chemistry",
+      "title": "Amount of substance",
+      "explanation": "A mole contains exactly 6.02214076 times ten to the power 23 specified entities. One mole of carbon atoms contains Avogadro\u0027s number of atoms.",
+      "key_points": [
+        "A mole contains exactly 6.02214076 times ten to the power 23 specified entities.",
+        "Divide mass by molar mass to calculate amount in moles.",
+        "Avoid this misconception: One mole of every substance has the same mass."
+      ],
+      "example": "One mole of carbon atoms contains Avogadro\u0027s number of atoms.",
+      "practice_question": "How would you apply amount of substance to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "chem.solutions",
+      "topic_id": "chemistry",
+      "title": "Solutions",
+      "explanation": "A solution is a homogeneous mixture of solute and solvent. Salt dissolved uniformly in water forms a solution.",
+      "key_points": [
+        "A solution is a homogeneous mixture of solute and solvent.",
+        "Calculate molar concentration as moles of solute per litre of solution.",
+        "Avoid this misconception: A solution must contain only one substance."
+      ],
+      "example": "Salt dissolved uniformly in water forms a solution.",
+      "practice_question": "How would you apply solutions to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "chem.acids",
+      "topic_id": "chemistry",
+      "title": "Acids and bases",
+      "explanation": "In the Bronsted model acids donate protons and bases accept protons. Hydrochloric acid donates a proton to water.",
+      "key_points": [
+        "In the Bronsted model acids donate protons and bases accept protons.",
+        "Compare proton transfer when identifying acid-base pairs.",
+        "Avoid this misconception: All bases have a pH below seven in dilute water at room temperature."
+      ],
+      "example": "Hydrochloric acid donates a proton to water.",
+      "practice_question": "How would you apply acids and bases to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "chem.rates",
+      "topic_id": "chemistry",
+      "title": "Reaction rates",
+      "explanation": "Reaction rate describes how quickly reactants are consumed or products formed. A catalyst can increase reaction rate by providing a lower activation energy pathway.",
+      "key_points": [
+        "Reaction rate describes how quickly reactants are consumed or products formed.",
+        "Compare concentration changes over equal time intervals.",
+        "Avoid this misconception: A catalyst is necessarily consumed in the overall reaction."
+      ],
+      "example": "A catalyst can increase reaction rate by providing a lower activation energy pathway.",
+      "practice_question": "How would you apply reaction rates to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "bio.cells",
+      "topic_id": "biology",
+      "title": "Cells",
+      "explanation": "Cells are the basic structural and functional units of living organisms. A bacterium consists of a single cell.",
+      "key_points": [
+        "Cells are the basic structural and functional units of living organisms.",
+        "Distinguish prokaryotic cells from eukaryotic cells.",
+        "Avoid this misconception: All cells contain a membrane-bound nucleus."
+      ],
+      "example": "A bacterium consists of a single cell.",
+      "practice_question": "How would you apply cells to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "bio.membranes",
+      "topic_id": "biology",
+      "title": "Cell membranes",
+      "explanation": "Cell membranes selectively regulate movement of substances into and out of cells. Oxygen can diffuse across a cell membrane.",
+      "key_points": [
+        "Cell membranes selectively regulate movement of substances into and out of cells.",
+        "Compare concentration gradients when considering passive transport.",
+        "Avoid this misconception: Every substance crosses a membrane freely."
+      ],
+      "example": "Oxygen can diffuse across a cell membrane.",
+      "practice_question": "How would you apply cell membranes to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "bio.metabolism",
+      "topic_id": "biology",
+      "title": "Metabolism",
+      "explanation": "Metabolism includes the chemical reactions occurring within living organisms. Cellular respiration transfers chemical energy into usable cellular forms.",
+      "key_points": [
+        "Metabolism includes the chemical reactions occurring within living organisms.",
+        "Distinguish reactions that build molecules from those that break them down.",
+        "Avoid this misconception: Metabolism consists only of digestion."
+      ],
+      "example": "Cellular respiration transfers chemical energy into usable cellular forms.",
+      "practice_question": "How would you apply metabolism to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "bio.dna",
+      "topic_id": "biology",
+      "title": "DNA",
+      "explanation": "DNA stores hereditary information in sequences of nucleotides. A gene contains a DNA sequence that contributes to a functional product.",
+      "key_points": [
+        "DNA stores hereditary information in sequences of nucleotides.",
+        "Identify nucleotide sequences as carriers of genetic information.",
+        "Avoid this misconception: DNA is composed of amino acids."
+      ],
+      "example": "A gene contains a DNA sequence that contributes to a functional product.",
+      "practice_question": "How would you apply dna to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "bio.inheritance",
+      "topic_id": "biology",
+      "title": "Inheritance",
+      "explanation": "Inheritance transfers genetic information from parents to offspring. An offspring can inherit one allele from each parent at an autosomal locus.",
+      "key_points": [
+        "Inheritance transfers genetic information from parents to offspring.",
+        "Distinguish genotype from observable phenotype.",
+        "Avoid this misconception: Dominant alleles are necessarily more common in a population."
+      ],
+      "example": "An offspring can inherit one allele from each parent at an autosomal locus.",
+      "practice_question": "How would you apply inheritance to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "bio.evolution",
+      "topic_id": "biology",
+      "title": "Evolution",
+      "explanation": "Biological evolution involves changes in inherited characteristics of populations across generations. Antibiotic resistance can become more frequent under selection.",
+      "key_points": [
+        "Biological evolution involves changes in inherited characteristics of populations across generations.",
+        "Analyze variation and differential reproductive success in populations.",
+        "Avoid this misconception: Individual organisms evolve inherited traits because they need them."
+      ],
+      "example": "Antibiotic resistance can become more frequent under selection.",
+      "practice_question": "How would you apply evolution to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "bio.ecology",
+      "topic_id": "biology",
+      "title": "Ecology",
+      "explanation": "Ecology studies interactions among organisms and their environments. Pollinators and flowering plants interact in an ecosystem.",
+      "key_points": [
+        "Ecology studies interactions among organisms and their environments.",
+        "Include nonliving environmental factors when analyzing ecosystems.",
+        "Avoid this misconception: An ecosystem contains only living components."
+      ],
+      "example": "Pollinators and flowering plants interact in an ecosystem.",
+      "practice_question": "How would you apply ecology to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "bio.homeostasis",
+      "topic_id": "biology",
+      "title": "Homeostasis",
+      "explanation": "Homeostasis regulates internal conditions within functional ranges. Sweating can help regulate human body temperature.",
+      "key_points": [
+        "Homeostasis regulates internal conditions within functional ranges.",
+        "Identify feedback mechanisms that counter disturbances.",
+        "Avoid this misconception: Homeostasis requires internal conditions to remain perfectly constant."
+      ],
+      "example": "Sweating can help regulate human body temperature.",
+      "practice_question": "How would you apply homeostasis to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "ai.basics",
+      "topic_id": "ai-fundamentals",
+      "title": "Artificial intelligence",
+      "explanation": "AI systems perform tasks associated with intelligent behavior using computational methods. A system classifies incoming messages as spam or legitimate.",
+      "key_points": [
+        "AI systems perform tasks associated with intelligent behavior using computational methods.",
+        "Define the task and evaluate observable system behavior.",
+        "Avoid this misconception: Every AI system possesses human consciousness."
+      ],
+      "example": "A system classifies incoming messages as spam or legitimate.",
+      "practice_question": "How would you apply artificial intelligence to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "ai.rules",
+      "topic_id": "ai-fundamentals",
+      "title": "Rule-based systems",
+      "explanation": "Rule-based systems use explicitly specified conditions and actions. An expert system applies a rule when its conditions are satisfied.",
+      "key_points": [
+        "Rule-based systems use explicitly specified conditions and actions.",
+        "Trace which rules produce a decision.",
+        "Avoid this misconception: Every AI system must learn from training data."
+      ],
+      "example": "An expert system applies a rule when its conditions are satisfied.",
+      "practice_question": "How would you apply rule-based systems to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "ai.learning",
+      "topic_id": "ai-fundamentals",
+      "title": "Learning from data",
+      "explanation": "Machine learning fits models using examples or experience. A classifier learns patterns from labeled photographs.",
+      "key_points": [
+        "Machine learning fits models using examples or experience.",
+        "Evaluate a learned model using independent examples.",
+        "Avoid this misconception: Learning guarantees perfect predictions on unseen data."
+      ],
+      "example": "A classifier learns patterns from labeled photographs.",
+      "practice_question": "How would you apply learning from data to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "ai.search",
+      "topic_id": "ai-fundamentals",
+      "title": "Search and planning",
+      "explanation": "Search explores possible states or actions to find a solution. A route planner compares paths between locations.",
+      "key_points": [
+        "Search explores possible states or actions to find a solution.",
+        "Specify goals and constraints before selecting a search strategy.",
+        "Avoid this misconception: Search must always enumerate every possible state."
+      ],
+      "example": "A route planner compares paths between locations.",
+      "practice_question": "How would you apply search and planning to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "ai.nlp",
+      "topic_id": "ai-fundamentals",
+      "title": "Natural language processing",
+      "explanation": "Natural language processing concerns computational analysis and generation of human language. A sentiment classifier estimates the tone of a review.",
+      "key_points": [
+        "Natural language processing concerns computational analysis and generation of human language.",
+        "Check generated language against reliable evidence.",
+        "Avoid this misconception: Language models always understand facts correctly."
+      ],
+      "example": "A sentiment classifier estimates the tone of a review.",
+      "practice_question": "How would you apply natural language processing to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "ai.vision",
+      "topic_id": "ai-fundamentals",
+      "title": "Computer vision",
+      "explanation": "Computer vision extracts information from images or video. An image classifier identifies categories of objects.",
+      "key_points": [
+        "Computer vision extracts information from images or video.",
+        "Evaluate visual predictions on representative images.",
+        "Avoid this misconception: Computer vision requires human-like visual consciousness."
+      ],
+      "example": "An image classifier identifies categories of objects.",
+      "practice_question": "How would you apply computer vision to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "ai.generative",
+      "topic_id": "ai-fundamentals",
+      "title": "Generative AI",
+      "explanation": "Generative models produce new outputs based on learned patterns or specified distributions. A language model generates a draft explanation from a prompt.",
+      "key_points": [
+        "Generative models produce new outputs based on learned patterns or specified distributions.",
+        "Verify generated claims before relying on them.",
+        "Avoid this misconception: Generated text is guaranteed to be factually accurate."
+      ],
+      "example": "A language model generates a draft explanation from a prompt.",
+      "practice_question": "How would you apply generative ai to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "ai.responsibility",
+      "topic_id": "ai-fundamentals",
+      "title": "Responsible AI",
+      "explanation": "Responsible AI considers reliability, fairness, privacy and human oversight. A team evaluates model error rates across relevant groups.",
+      "key_points": [
+        "Responsible AI considers reliability, fairness, privacy and human oversight.",
+        "Assess risks and limitations before deploying an AI system.",
+        "Avoid this misconception: High overall accuracy guarantees fairness for every group."
+      ],
+      "example": "A team evaluates model error rates across relevant groups.",
+      "practice_question": "How would you apply responsible ai to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "ml.features",
+      "topic_id": "machine-learning",
+      "title": "Features and labels",
+      "explanation": "Features are model inputs while labels are target values in supervised learning. House size can be a feature and sale price a regression target.",
+      "key_points": [
+        "Features are model inputs while labels are target values in supervised learning.",
+        "Separate available input information from the target.",
+        "Avoid this misconception: A label must always be supplied as a prediction-time input."
+      ],
+      "example": "House size can be a feature and sale price a regression target.",
+      "practice_question": "How would you apply features and labels to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "ml.supervised",
+      "topic_id": "machine-learning",
+      "title": "Supervised learning",
+      "explanation": "Supervised learning fits a model using examples with known targets. A model learns to classify emails from labeled messages.",
+      "key_points": [
+        "Supervised learning fits a model using examples with known targets.",
+        "Choose a target and suitable loss for a supervised task.",
+        "Avoid this misconception: Supervised learning never uses target values."
+      ],
+      "example": "A model learns to classify emails from labeled messages.",
+      "practice_question": "How would you apply supervised learning to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "ml.unsupervised",
+      "topic_id": "machine-learning",
+      "title": "Unsupervised learning",
+      "explanation": "Unsupervised learning seeks patterns without supplied target labels. Clustering groups similar customer records.",
+      "key_points": [
+        "Unsupervised learning seeks patterns without supplied target labels.",
+        "Interpret discovered groups rather than assuming they are ground truth.",
+        "Avoid this misconception: Clustering requires a correct class label for every training record."
+      ],
+      "example": "Clustering groups similar customer records.",
+      "practice_question": "How would you apply unsupervised learning to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "ml.regression",
+      "topic_id": "machine-learning",
+      "title": "Regression",
+      "explanation": "Regression predicts numeric target values. A model predicts a home\u0027s sale price.",
+      "key_points": [
+        "Regression predicts numeric target values.",
+        "Measure numeric prediction errors using appropriate metrics.",
+        "Avoid this misconception: Regression always predicts discrete class names."
+      ],
+      "example": "A model predicts a home\u0027s sale price.",
+      "practice_question": "How would you apply regression to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "ml.classification",
+      "topic_id": "machine-learning",
+      "title": "Classification",
+      "explanation": "Classification predicts membership in defined categories. A classifier predicts whether a transaction is fraudulent.",
+      "key_points": [
+        "Classification predicts membership in defined categories.",
+        "Compare predicted categories against known labels.",
+        "Avoid this misconception: Classification must predict a continuous physical quantity."
+      ],
+      "example": "A classifier predicts whether a transaction is fraudulent.",
+      "practice_question": "How would you apply classification to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "ml.validation",
+      "topic_id": "machine-learning",
+      "title": "Model validation",
+      "explanation": "Model validation estimates performance on data not used to fit the model. A held-out validation set helps select model settings.",
+      "key_points": [
+        "Model validation estimates performance on data not used to fit the model.",
+        "Keep evaluation data separate from training and preprocessing fits.",
+        "Avoid this misconception: Testing on training data alone proves generalization."
+      ],
+      "example": "A held-out validation set helps select model settings.",
+      "practice_question": "How would you apply model validation to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "ml.overfitting",
+      "topic_id": "machine-learning",
+      "title": "Overfitting",
+      "explanation": "Overfitting occurs when a model fits training-specific patterns that generalize poorly. A model achieves high training accuracy but much lower independent test accuracy.",
+      "key_points": [
+        "Overfitting occurs when a model fits training-specific patterns that generalize poorly.",
+        "Compare training and validation performance to detect generalization gaps.",
+        "Avoid this misconception: Increasing model complexity always improves unseen-data performance."
+      ],
+      "example": "A model achieves high training accuracy but much lower independent test accuracy.",
+      "practice_question": "How would you apply overfitting to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "ml.metrics",
+      "topic_id": "machine-learning",
+      "title": "Evaluation metrics",
+      "explanation": "Evaluation metrics quantify model performance for a specified task. Recall measures the fraction of actual positives detected.",
+      "key_points": [
+        "Evaluation metrics quantify model performance for a specified task.",
+        "Select metrics that reflect the costs of different errors.",
+        "Avoid this misconception: Accuracy alone is sufficient for every imbalanced classification task."
+      ],
+      "example": "Recall measures the fraction of actual positives detected.",
+      "practice_question": "How would you apply evaluation metrics to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "sec.cia",
+      "topic_id": "security-fundamentals",
+      "title": "CIA triad",
+      "explanation": "Confidentiality limits disclosure, integrity protects accuracy, and availability supports access. A hospital restricts records, checks changes and maintains backups.",
+      "key_points": [
+        "Confidentiality limits disclosure, integrity protects accuracy, and availability supports access.",
+        "Identify which security property a control protects.",
+        "Avoid this misconception: Security means confidentiality alone."
+      ],
+      "example": "A hospital restricts records, checks changes and maintains backups.",
+      "practice_question": "How would you apply cia triad to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "sec.risks",
+      "topic_id": "security-fundamentals",
+      "title": "Risk",
+      "explanation": "Risk combines uncertainty about harmful events with their potential consequences. A lost unencrypted laptop may expose sensitive records.",
+      "key_points": [
+        "Risk combines uncertainty about harmful events with their potential consequences.",
+        "Prioritize risks using likelihood and impact.",
+        "Avoid this misconception: Every threat has identical risk."
+      ],
+      "example": "A lost unencrypted laptop may expose sensitive records.",
+      "practice_question": "How would you apply risk to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "sec.auth",
+      "topic_id": "security-fundamentals",
+      "title": "Authentication",
+      "explanation": "Authentication establishes the identity of a requesting party. A user signs in with a password and security key.",
+      "key_points": [
+        "Authentication establishes the identity of a requesting party.",
+        "Use multiple independent authentication factors.",
+        "Avoid this misconception: Authentication automatically grants administrator rights."
+      ],
+      "example": "A user signs in with a password and security key.",
+      "practice_question": "How would you apply authentication to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "sec.access",
+      "topic_id": "security-fundamentals",
+      "title": "Authorization",
+      "explanation": "Authorization determines which actions an identity may perform. A reader can view a document but cannot edit it.",
+      "key_points": [
+        "Authorization determines which actions an identity may perform.",
+        "Grant only the permissions needed for a task.",
+        "Avoid this misconception: Every authenticated user should have full access."
+      ],
+      "example": "A reader can view a document but cannot edit it.",
+      "practice_question": "How would you apply authorization to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "sec.crypto",
+      "topic_id": "security-fundamentals",
+      "title": "Encryption",
+      "explanation": "Encryption transforms plaintext into ciphertext using a cryptographic algorithm and key. A device encrypts its disk to protect stored data.",
+      "key_points": [
+        "Encryption transforms plaintext into ciphertext using a cryptographic algorithm and key.",
+        "Protect encryption keys separately from encrypted data.",
+        "Avoid this misconception: Encryption alone guarantees data availability."
+      ],
+      "example": "A device encrypts its disk to protect stored data.",
+      "practice_question": "How would you apply encryption to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "sec.hashing",
+      "topic_id": "security-fundamentals",
+      "title": "Hashing",
+      "explanation": "Cryptographic hashing produces a fixed-length digest for a given input. A downloaded file is checked against a trusted SHA-256 digest.",
+      "key_points": [
+        "Cryptographic hashing produces a fixed-length digest for a given input.",
+        "Compare digests against trusted reference values.",
+        "Avoid this misconception: A cryptographic hash is designed to be decrypted."
+      ],
+      "example": "A downloaded file is checked against a trusted SHA-256 digest.",
+      "practice_question": "How would you apply hashing to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "sec.patching",
+      "topic_id": "security-fundamentals",
+      "title": "Patch management",
+      "explanation": "Patch management identifies, tests and deploys software updates to address defects. A team installs a tested security update on its servers.",
+      "key_points": [
+        "Patch management identifies, tests and deploys software updates to address defects.",
+        "Prioritize security fixes and verify deployment.",
+        "Avoid this misconception: Software never needs updates after installation."
+      ],
+      "example": "A team installs a tested security update on its servers.",
+      "practice_question": "How would you apply patch management to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "sec.incident",
+      "topic_id": "security-fundamentals",
+      "title": "Incident response",
+      "explanation": "Incident response coordinates detection, containment, recovery and learning from security incidents. A team isolates an affected workstation and preserves evidence.",
+      "key_points": [
+        "Incident response coordinates detection, containment, recovery and learning from security incidents.",
+        "Follow a documented response plan and preserve relevant evidence.",
+        "Avoid this misconception: Delete all evidence immediately after detecting an incident."
+      ],
+      "example": "A team isolates an affected workstation and preserves evidence.",
+      "practice_question": "How would you apply incident response to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "nsec.boundaries",
+      "topic_id": "network-security",
+      "title": "Trust boundaries",
+      "explanation": "Trust boundaries separate areas with different security assumptions. An internal service checks requests arriving from an external network.",
+      "key_points": [
+        "Trust boundaries separate areas with different security assumptions.",
+        "Validate requests crossing a trust boundary.",
+        "Avoid this misconception: All internal traffic is inherently trustworthy."
+      ],
+      "example": "An internal service checks requests arriving from an external network.",
+      "practice_question": "How would you apply trust boundaries to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "nsec.firewalls",
+      "topic_id": "network-security",
+      "title": "Firewalls",
+      "explanation": "Firewalls enforce rules governing network traffic. A server permits HTTPS while denying unnecessary inbound ports.",
+      "key_points": [
+        "Firewalls enforce rules governing network traffic.",
+        "Permit only required traffic and review rules regularly.",
+        "Avoid this misconception: A firewall guarantees that every allowed application is safe."
+      ],
+      "example": "A server permits HTTPS while denying unnecessary inbound ports.",
+      "practice_question": "How would you apply firewalls to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "nsec.segmentation",
+      "topic_id": "network-security",
+      "title": "Segmentation",
+      "explanation": "Network segmentation divides networks into controlled zones. Guest Wi-Fi cannot directly access internal finance servers.",
+      "key_points": [
+        "Network segmentation divides networks into controlled zones.",
+        "Restrict communication between zones according to need.",
+        "Avoid this misconception: Segmentation requires every device to share one unrestricted network."
+      ],
+      "example": "Guest Wi-Fi cannot directly access internal finance servers.",
+      "practice_question": "How would you apply segmentation to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "nsec.tls",
+      "topic_id": "network-security",
+      "title": "TLS",
+      "explanation": "TLS protects communication in transit and can authenticate peers using certificates. A browser verifies a website certificate before exchanging protected data.",
+      "key_points": [
+        "TLS protects communication in transit and can authenticate peers using certificates.",
+        "Validate certificates and use supported protocol versions.",
+        "Avoid this misconception: TLS guarantees the website itself is honest."
+      ],
+      "example": "A browser verifies a website certificate before exchanging protected data.",
+      "practice_question": "How would you apply tls to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "nsec.vpn",
+      "topic_id": "network-security",
+      "title": "VPNs",
+      "explanation": "A VPN creates a protected tunnel across an underlying network. An employee connects to a company network through an encrypted tunnel.",
+      "key_points": [
+        "A VPN creates a protected tunnel across an underlying network.",
+        "Apply access controls to tunnel users and devices.",
+        "Avoid this misconception: A VPN removes every endpoint security risk."
+      ],
+      "example": "An employee connects to a company network through an encrypted tunnel.",
+      "practice_question": "How would you apply vpns to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "nsec.monitoring",
+      "topic_id": "network-security",
+      "title": "Network monitoring",
+      "explanation": "Network monitoring collects traffic and event information to identify operational or security issues. A monitor flags unusual connection volumes from a workstation.",
+      "key_points": [
+        "Network monitoring collects traffic and event information to identify operational or security issues.",
+        "Investigate alerts using contextual evidence.",
+        "Avoid this misconception: Every monitoring alert proves an attack occurred."
+      ],
+      "example": "A monitor flags unusual connection volumes from a workstation.",
+      "practice_question": "How would you apply network monitoring to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "nsec.ids",
+      "topic_id": "network-security",
+      "title": "Intrusion detection",
+      "explanation": "Intrusion detection systems identify activity matching suspicious patterns or behaviors. A sensor alerts on a known malicious traffic signature.",
+      "key_points": [
+        "Intrusion detection systems identify activity matching suspicious patterns or behaviors.",
+        "Distinguish detection from prevention capabilities.",
+        "Avoid this misconception: An intrusion detection alert always blocks traffic."
+      ],
+      "example": "A sensor alerts on a known malicious traffic signature.",
+      "practice_question": "How would you apply intrusion detection to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "nsec.response",
+      "topic_id": "network-security",
+      "title": "Network incident response",
+      "explanation": "Network incident response investigates and contains harmful network activity. A team restricts an affected host while retaining relevant logs.",
+      "key_points": [
+        "Network incident response investigates and contains harmful network activity.",
+        "Document containment actions and verify restored connectivity.",
+        "Avoid this misconception: Recovery should begin by erasing all network logs."
+      ],
+      "example": "A team restricts an affected host while retaining relevant logs.",
+      "practice_question": "How would you apply network incident response to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "cloud.models",
+      "topic_id": "cloud-computing",
+      "title": "Service models",
+      "explanation": "Cloud service models divide operational responsibilities between providers and customers. A managed application service handles more infrastructure than a virtual machine service.",
+      "key_points": [
+        "Cloud service models divide operational responsibilities between providers and customers.",
+        "Identify responsibility boundaries before deployment.",
+        "Avoid this misconception: All cloud service models have identical customer responsibilities."
+      ],
+      "example": "A managed application service handles more infrastructure than a virtual machine service.",
+      "practice_question": "How would you apply service models to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "cloud.compute",
+      "topic_id": "cloud-computing",
+      "title": "Cloud compute",
+      "explanation": "Cloud compute supplies processing resources on demand. A team provisions a virtual machine to run a web service.",
+      "key_points": [
+        "Cloud compute supplies processing resources on demand.",
+        "Choose compute capacity based on workload requirements.",
+        "Avoid this misconception: Cloud compute resources have unlimited capacity at no cost."
+      ],
+      "example": "A team provisions a virtual machine to run a web service.",
+      "practice_question": "How would you apply cloud compute to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "cloud.storage",
+      "topic_id": "cloud-computing",
+      "title": "Cloud storage",
+      "explanation": "Cloud storage provides remotely managed data storage with different access models. An object store holds uploaded images under object keys.",
+      "key_points": [
+        "Cloud storage provides remotely managed data storage with different access models.",
+        "Select storage according to access and durability requirements.",
+        "Avoid this misconception: Object storage behaves identically to every local filesystem."
+      ],
+      "example": "An object store holds uploaded images under object keys.",
+      "practice_question": "How would you apply cloud storage to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "cloud.network",
+      "topic_id": "cloud-computing",
+      "title": "Cloud networking",
+      "explanation": "Cloud networking connects resources through configurable virtual networks. A private subnet hosts a database without a public address.",
+      "key_points": [
+        "Cloud networking connects resources through configurable virtual networks.",
+        "Restrict network exposure to required services.",
+        "Avoid this misconception: Every cloud resource must be publicly reachable."
+      ],
+      "example": "A private subnet hosts a database without a public address.",
+      "practice_question": "How would you apply cloud networking to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "cloud.iam",
+      "topic_id": "cloud-computing",
+      "title": "Cloud identity",
+      "explanation": "Cloud identity and access management controls identities and their permissions. A service identity receives permission to read one storage bucket.",
+      "key_points": [
+        "Cloud identity and access management controls identities and their permissions.",
+        "Use scoped roles and short-lived credentials where possible.",
+        "Avoid this misconception: All cloud workloads require unrestricted administrator access."
+      ],
+      "example": "A service identity receives permission to read one storage bucket.",
+      "practice_question": "How would you apply cloud identity to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "cloud.scaling",
+      "topic_id": "cloud-computing",
+      "title": "Scaling",
+      "explanation": "Scaling adjusts resource capacity to workload demand. A service adds instances during a traffic surge.",
+      "key_points": [
+        "Scaling adjusts resource capacity to workload demand.",
+        "Measure demand and bottlenecks before choosing scaling policies.",
+        "Avoid this misconception: Scaling always eliminates application bottlenecks."
+      ],
+      "example": "A service adds instances during a traffic surge.",
+      "practice_question": "How would you apply scaling to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "cloud.resilience",
+      "topic_id": "cloud-computing",
+      "title": "Resilience",
+      "explanation": "Resilience is the ability to withstand disruption and recover service. An application uses redundant instances in separate failure domains.",
+      "key_points": [
+        "Resilience is the ability to withstand disruption and recover service.",
+        "Test recovery procedures against defined recovery objectives.",
+        "Avoid this misconception: A single backup guarantees uninterrupted service."
+      ],
+      "example": "An application uses redundant instances in separate failure domains.",
+      "practice_question": "How would you apply resilience to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "cloud.cost",
+      "topic_id": "cloud-computing",
+      "title": "Cloud costs",
+      "explanation": "Cloud costs depend on resource usage, pricing and service configuration. A team tracks compute hours and storage consumption.",
+      "key_points": [
+        "Cloud costs depend on resource usage, pricing and service configuration.",
+        "Monitor usage and remove unnecessary resources safely.",
+        "Avoid this misconception: Unused provisioned resources can never incur charges."
+      ],
+      "example": "A team tracks compute hours and storage consumption.",
+      "practice_question": "How would you apply cloud costs to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "docker.images",
+      "topic_id": "docker",
+      "title": "Images",
+      "explanation": "A container image packages application files and runtime dependencies. A web application image contains its code and required libraries.",
+      "key_points": [
+        "A container image packages application files and runtime dependencies.",
+        "Use versioned images from trusted sources.",
+        "Avoid this misconception: An image is necessarily a running process."
+      ],
+      "example": "A web application image contains its code and required libraries.",
+      "practice_question": "How would you apply images to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "docker.containers",
+      "topic_id": "docker",
+      "title": "Containers",
+      "explanation": "A container is an isolated running or stopped instance created from an image. Two containers run independently from the same application image.",
+      "key_points": [
+        "A container is an isolated running or stopped instance created from an image.",
+        "Understand the isolation boundary and shared host kernel model.",
+        "Avoid this misconception: Each container necessarily includes a separate guest kernel."
+      ],
+      "example": "Two containers run independently from the same application image.",
+      "practice_question": "How would you apply containers to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "docker.dockerfile",
+      "topic_id": "docker",
+      "title": "Dockerfiles",
+      "explanation": "A Dockerfile describes instructions used to build an image. A Dockerfile copies application files and installs dependencies.",
+      "key_points": [
+        "A Dockerfile describes instructions used to build an image.",
+        "Keep build instructions reproducible and avoid embedding secrets.",
+        "Avoid this misconception: A Dockerfile is a running container."
+      ],
+      "example": "A Dockerfile copies application files and installs dependencies.",
+      "practice_question": "How would you apply dockerfiles to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "docker.volumes",
+      "topic_id": "docker",
+      "title": "Volumes",
+      "explanation": "Volumes provide storage whose lifecycle can be independent of a container. A database stores its files in a named volume.",
+      "key_points": [
+        "Volumes provide storage whose lifecycle can be independent of a container.",
+        "Plan persistent storage and backups explicitly.",
+        "Avoid this misconception: Deleting a container must always delete every named volume."
+      ],
+      "example": "A database stores its files in a named volume.",
+      "practice_question": "How would you apply volumes to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "docker.networking",
+      "topic_id": "docker",
+      "title": "Container networking",
+      "explanation": "Container networking enables controlled communication between containers and other systems. Two services communicate over a shared Docker network.",
+      "key_points": [
+        "Container networking enables controlled communication between containers and other systems.",
+        "Publish only ports that require external access.",
+        "Avoid this misconception: Every container port is automatically published to the host."
+      ],
+      "example": "Two services communicate over a shared Docker network.",
+      "practice_question": "How would you apply container networking to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "docker.compose",
+      "topic_id": "docker",
+      "title": "Compose",
+      "explanation": "Docker Compose describes and manages multi-container applications. A Compose file defines a web service and database service.",
+      "key_points": [
+        "Docker Compose describes and manages multi-container applications.",
+        "Declare service dependencies and configuration explicitly.",
+        "Avoid this misconception: Compose requires each service to be manually started separately."
+      ],
+      "example": "A Compose file defines a web service and database service.",
+      "practice_question": "How would you apply compose to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "docker.registry",
+      "topic_id": "docker",
+      "title": "Registries",
+      "explanation": "A registry stores and distributes container images. A deployment pulls a versioned image from a private registry.",
+      "key_points": [
+        "A registry stores and distributes container images.",
+        "Authenticate to private registries and verify image provenance.",
+        "Avoid this misconception: A registry is the same as a running container."
+      ],
+      "example": "A deployment pulls a versioned image from a private registry.",
+      "practice_question": "How would you apply registries to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "docker.security",
+      "topic_id": "docker",
+      "title": "Container security",
+      "explanation": "Container security reduces risks in images, configuration and runtime isolation. An application runs as a non-root user with limited capabilities.",
+      "key_points": [
+        "Container security reduces risks in images, configuration and runtime isolation.",
+        "Scan images and minimize privileges and dependencies.",
+        "Avoid this misconception: Containers make vulnerable application code harmless."
+      ],
+      "example": "An application runs as a non-root user with limited capabilities.",
+      "practice_question": "How would you apply container security to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "cicd.versioning",
+      "topic_id": "ci-cd",
+      "title": "Version control",
+      "explanation": "Version control records changes to files and supports collaboration. A developer commits a tested change to a feature branch.",
+      "key_points": [
+        "Version control records changes to files and supports collaboration.",
+        "Use meaningful commits and review changes before merging.",
+        "Avoid this misconception: Version control eliminates the need for backups or reviews."
+      ],
+      "example": "A developer commits a tested change to a feature branch.",
+      "practice_question": "How would you apply version control to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "cicd.ci",
+      "topic_id": "ci-cd",
+      "title": "Continuous integration",
+      "explanation": "Continuous integration frequently combines changes with automated verification. A pull request triggers linting and unit tests.",
+      "key_points": [
+        "Continuous integration frequently combines changes with automated verification.",
+        "Run repeatable checks on proposed changes.",
+        "Avoid this misconception: Continuous integration means every change must deploy to production."
+      ],
+      "example": "A pull request triggers linting and unit tests.",
+      "practice_question": "How would you apply continuous integration to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "cicd.builds",
+      "topic_id": "ci-cd",
+      "title": "Build automation",
+      "explanation": "Build automation converts source and dependencies into usable artifacts. A pipeline produces a versioned application package.",
+      "key_points": [
+        "Build automation converts source and dependencies into usable artifacts.",
+        "Pin dependencies and retain build metadata.",
+        "Avoid this misconception: A successful build proves every feature works correctly."
+      ],
+      "example": "A pipeline produces a versioned application package.",
+      "practice_question": "How would you apply build automation to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "cicd.tests",
+      "topic_id": "ci-cd",
+      "title": "Automated testing",
+      "explanation": "Automated testing checks specified behavior using repeatable assertions. A test verifies an API rejects invalid input.",
+      "key_points": [
+        "Automated testing checks specified behavior using repeatable assertions.",
+        "Cover important behavior and failure paths.",
+        "Avoid this misconception: Passing tests prove the absence of every possible defect."
+      ],
+      "example": "A test verifies an API rejects invalid input.",
+      "practice_question": "How would you apply automated testing to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "cicd.artifacts",
+      "topic_id": "ci-cd",
+      "title": "Artifacts",
+      "explanation": "Build artifacts are outputs retained for later use or deployment. A pipeline stores a tested container image by digest.",
+      "key_points": [
+        "Build artifacts are outputs retained for later use or deployment.",
+        "Promote the same verified artifact between environments.",
+        "Avoid this misconception: A build artifact must be rebuilt differently in each environment."
+      ],
+      "example": "A pipeline stores a tested container image by digest.",
+      "practice_question": "How would you apply artifacts to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "cicd.delivery",
+      "topic_id": "ci-cd",
+      "title": "Continuous delivery",
+      "explanation": "Continuous delivery keeps changes in a releasable state with controlled release decisions. A tested package awaits approval for production release.",
+      "key_points": [
+        "Continuous delivery keeps changes in a releasable state with controlled release decisions.",
+        "Use explicit release gates where required.",
+        "Avoid this misconception: Continuous delivery always requires automatic production deployment."
+      ],
+      "example": "A tested package awaits approval for production release.",
+      "practice_question": "How would you apply continuous delivery to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "cicd.deployment",
+      "topic_id": "ci-cd",
+      "title": "Deployment",
+      "explanation": "Deployment installs or activates a release in a target environment. A team gradually rolls out a new service version.",
+      "key_points": [
+        "Deployment installs or activates a release in a target environment.",
+        "Verify service health and expected behavior after deployment.",
+        "Avoid this misconception: A deployment is successful merely because a command exited."
+      ],
+      "example": "A team gradually rolls out a new service version.",
+      "practice_question": "How would you apply deployment to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "cicd.rollback",
+      "topic_id": "ci-cd",
+      "title": "Rollback",
+      "explanation": "Rollback restores a previous compatible release or configuration after a problem. A team returns traffic to a known healthy service version.",
+      "key_points": [
+        "Rollback restores a previous compatible release or configuration after a problem.",
+        "Plan recovery and data compatibility before release.",
+        "Avoid this misconception: Every database migration can be reversed without planning."
+      ],
+      "example": "A team returns traffic to a known healthy service version.",
+      "practice_question": "How would you apply rollback to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "econ.scarcity",
+      "topic_id": "economics",
+      "title": "Scarcity",
+      "explanation": "Scarcity means available resources are limited relative to competing wants. A student allocates limited study time among subjects.",
+      "key_points": [
+        "Scarcity means available resources are limited relative to competing wants.",
+        "Identify tradeoffs when allocating limited resources.",
+        "Avoid this misconception: Scarcity means every resource is completely unavailable."
+      ],
+      "example": "A student allocates limited study time among subjects.",
+      "practice_question": "How would you apply scarcity to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "econ.opportunity",
+      "topic_id": "economics",
+      "title": "Opportunity cost",
+      "explanation": "Opportunity cost is the value of the next best alternative forgone. Choosing work over a class sacrifices the benefit of that class.",
+      "key_points": [
+        "Opportunity cost is the value of the next best alternative forgone.",
+        "Compare the chosen option with the best forgone alternative.",
+        "Avoid this misconception: Opportunity cost includes every rejected alternative added together."
+      ],
+      "example": "Choosing work over a class sacrifices the benefit of that class.",
+      "practice_question": "How would you apply opportunity cost to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "econ.demand",
+      "topic_id": "economics",
+      "title": "Demand",
+      "explanation": "Demand describes quantities buyers are willing and able to purchase at different prices. Other things equal, buyers may purchase more when a price falls.",
+      "key_points": [
+        "Demand describes quantities buyers are willing and able to purchase at different prices.",
+        "Distinguish a demand shift from movement along a demand curve.",
+        "Avoid this misconception: Demand measures only what sellers produce."
+      ],
+      "example": "Other things equal, buyers may purchase more when a price falls.",
+      "practice_question": "How would you apply demand to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "econ.supply",
+      "topic_id": "economics",
+      "title": "Supply",
+      "explanation": "Supply describes quantities sellers are willing and able to offer at different prices. Other things equal, a higher price may encourage greater output.",
+      "key_points": [
+        "Supply describes quantities sellers are willing and able to offer at different prices.",
+        "Consider production costs when analyzing supply changes.",
+        "Avoid this misconception: Supply measures only buyer preferences."
+      ],
+      "example": "Other things equal, a higher price may encourage greater output.",
+      "practice_question": "How would you apply supply to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "econ.equilibrium",
+      "topic_id": "economics",
+      "title": "Market equilibrium",
+      "explanation": "Market equilibrium occurs where quantity demanded equals quantity supplied in a simple market model. At a clearing price, planned purchases match planned sales.",
+      "key_points": [
+        "Market equilibrium occurs where quantity demanded equals quantity supplied in a simple market model.",
+        "Distinguish market clearing from fairness judgments.",
+        "Avoid this misconception: Equilibrium guarantees that everyone can afford a product."
+      ],
+      "example": "At a clearing price, planned purchases match planned sales.",
+      "practice_question": "How would you apply market equilibrium to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "econ.elasticity",
+      "topic_id": "economics",
+      "title": "Elasticity",
+      "explanation": "Elasticity measures responsiveness of one variable to percentage changes in another. Demand with a large quantity response to a small price change is relatively elastic.",
+      "key_points": [
+        "Elasticity measures responsiveness of one variable to percentage changes in another.",
+        "Use percentage changes when comparing responsiveness.",
+        "Avoid this misconception: Elasticity is measured only in currency units."
+      ],
+      "example": "Demand with a large quantity response to a small price change is relatively elastic.",
+      "practice_question": "How would you apply elasticity to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "econ.inflation",
+      "topic_id": "economics",
+      "title": "Inflation",
+      "explanation": "Inflation is a sustained increase in the general price level. A broad consumer price index rises over a period.",
+      "key_points": [
+        "Inflation is a sustained increase in the general price level.",
+        "Use broad price measures and distinguish levels from rates.",
+        "Avoid this misconception: A price rise for one product alone proves economy-wide inflation."
+      ],
+      "example": "A broad consumer price index rises over a period.",
+      "practice_question": "How would you apply inflation to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "econ.gdp",
+      "topic_id": "economics",
+      "title": "GDP",
+      "explanation": "Gross domestic product measures final production within an economy over a period. Domestic production of a new final good contributes to GDP.",
+      "key_points": [
+        "Gross domestic product measures final production within an economy over a period.",
+        "Distinguish real GDP from nominal GDP when comparing output over time.",
+        "Avoid this misconception: GDP directly measures every aspect of human wellbeing."
+      ],
+      "example": "Domestic production of a new final good contributes to GDP.",
+      "practice_question": "How would you apply gdp to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "biz.value",
+      "topic_id": "business-fundamentals",
+      "title": "Value proposition",
+      "explanation": "A value proposition explains the benefit a product offers its intended customers. A scheduling tool helps clinics reduce missed appointments.",
+      "key_points": [
+        "A value proposition explains the benefit a product offers its intended customers.",
+        "Identify a customer problem and the benefit offered.",
+        "Avoid this misconception: A value proposition is only a list of internal technical features."
+      ],
+      "example": "A scheduling tool helps clinics reduce missed appointments.",
+      "practice_question": "How would you apply value proposition to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "biz.market",
+      "topic_id": "business-fundamentals",
+      "title": "Market research",
+      "explanation": "Market research gathers evidence about customers, competitors and demand. A team interviews potential customers before developing a product.",
+      "key_points": [
+        "Market research gathers evidence about customers, competitors and demand.",
+        "Validate assumptions with relevant customer evidence.",
+        "Avoid this misconception: Personal preference alone proves market demand."
+      ],
+      "example": "A team interviews potential customers before developing a product.",
+      "practice_question": "How would you apply market research to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "biz.model",
+      "topic_id": "business-fundamentals",
+      "title": "Business model",
+      "explanation": "A business model describes how an organization creates, delivers and captures value. A software company charges subscriptions for ongoing access.",
+      "key_points": [
+        "A business model describes how an organization creates, delivers and captures value.",
+        "Identify customers, costs and revenue mechanisms.",
+        "Avoid this misconception: Every business model must use advertising revenue."
+      ],
+      "example": "A software company charges subscriptions for ongoing access.",
+      "practice_question": "How would you apply business model to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "biz.revenue",
+      "topic_id": "business-fundamentals",
+      "title": "Revenue",
+      "explanation": "Revenue is income earned from ordinary business activities before deducting expenses. A shop records sales of products as revenue.",
+      "key_points": [
+        "Revenue is income earned from ordinary business activities before deducting expenses.",
+        "Separate sales income from operating costs.",
+        "Avoid this misconception: Revenue and profit are always identical."
+      ],
+      "example": "A shop records sales of products as revenue.",
+      "practice_question": "How would you apply revenue to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "biz.costs",
+      "topic_id": "business-fundamentals",
+      "title": "Costs",
+      "explanation": "Business costs are resources consumed in producing or delivering goods and services. Rent is often fixed over a relevant activity range.",
+      "key_points": [
+        "Business costs are resources consumed in producing or delivering goods and services.",
+        "Distinguish fixed and variable costs within a defined period.",
+        "Avoid this misconception: All costs change directly with every additional sale."
+      ],
+      "example": "Rent is often fixed over a relevant activity range.",
+      "practice_question": "How would you apply costs to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "biz.profit",
+      "topic_id": "business-fundamentals",
+      "title": "Profit",
+      "explanation": "Profit is the excess of relevant revenue over expenses for a period. Revenue of 100 and expenses of 70 produce profit of 30.",
+      "key_points": [
+        "Profit is the excess of relevant revenue over expenses for a period.",
+        "Compare revenue and expenses on a consistent accounting basis.",
+        "Avoid this misconception: Positive profit guarantees sufficient cash at every moment."
+      ],
+      "example": "Revenue of 100 and expenses of 70 produce profit of 30.",
+      "practice_question": "How would you apply profit to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "biz.cashflow",
+      "topic_id": "business-fundamentals",
+      "title": "Cash flow",
+      "explanation": "Cash flow measures actual cash entering and leaving a business. A credit sale may generate revenue before cash is collected.",
+      "key_points": [
+        "Cash flow measures actual cash entering and leaving a business.",
+        "Forecast payment timing and cash obligations.",
+        "Avoid this misconception: Every recorded sale immediately increases cash."
+      ],
+      "example": "A credit sale may generate revenue before cash is collected.",
+      "practice_question": "How would you apply cash flow to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
+    },
+    {
+      "concept_id": "biz.operations",
+      "topic_id": "business-fundamentals",
+      "title": "Operations",
+      "explanation": "Operations coordinate resources and processes to deliver products or services. A team monitors order fulfillment time and defect rates.",
+      "key_points": [
+        "Operations coordinate resources and processes to deliver products or services.",
+        "Measure quality, capacity and delivery reliability.",
+        "Avoid this misconception: Operations performance depends only on sales revenue."
+      ],
+      "example": "A team monitors order fulfillment time and defect rates.",
+      "practice_question": "How would you apply operations to a new problem?",
+      "hint": "Use the definition and work through a concrete example."
     }
   ]
 }

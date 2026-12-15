@@ -1,9 +1,10 @@
 import { ArrowDown, Network } from 'lucide-react'
 import { conceptDiagrams } from './concept-diagrams'
+import { MathematicalVisual } from './MathematicalVisual'
 import './concept-diagram.css'
 
 export function ConceptDiagram({ conceptId }: { conceptId: string }) {
-  const diagram = conceptDiagrams[conceptId]
+  const diagram = Object.hasOwn(conceptDiagrams, conceptId) ? conceptDiagrams[conceptId] : undefined
 
   if (!diagram) return null
 
@@ -17,6 +18,8 @@ export function ConceptDiagram({ conceptId }: { conceptId: string }) {
       </div>
 
       <h3>{diagram.title}</h3>
+
+      <MathematicalVisual conceptId={conceptId} />
 
       {branching ? (
         <div className="diagram-branch">

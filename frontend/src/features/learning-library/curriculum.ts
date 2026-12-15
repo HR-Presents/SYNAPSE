@@ -39,7 +39,9 @@ export const CurriculumSchema = z
         'networking-fundamentals': 'net.',
       }
 
-      const prefix = knownPrefixes[lesson.topic_id]
+      const prefix = Object.hasOwn(knownPrefixes, lesson.topic_id)
+        ? knownPrefixes[lesson.topic_id]
+        : undefined
 
       if (prefix && !lesson.concept_id.startsWith(prefix)) {
         context.addIssue({
@@ -68,9 +70,10 @@ export function resolveCurriculumTopic(topicId: string): CurriculumTopic | undef
   const aliases: Record<string, string> = {
     linux: 'linux-fundamentals',
     networking: 'networking-fundamentals',
+    cicd: 'ci-cd',
   }
 
-  const canonicalId = aliases[topicId] ?? topicId
+  const canonicalId = Object.hasOwn(aliases, topicId) ? aliases[topicId]! : topicId
 
   return getLessons(canonicalId).length > 0 ? canonicalId : undefined
 }
@@ -84,6 +87,7 @@ export function getAvailableCurriculumTopics(): string[] {
 }
 
 export function getCurriculumTitle(topicId: string): string {
+  if (topicId === 'ci-cd' || topicId === 'cicd') return 'CI/CD'
   return topicId
     .split('-')
     .map((part, index) => (index === 0 ? part.charAt(0).toUpperCase() + part.slice(1) : part))

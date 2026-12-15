@@ -9,6 +9,7 @@ export interface DiagnosticAnswer {
 }
 
 export interface DiagnosticAssessmentProps {
+  mode?: 'preview' | 'live'
   topicTitle: string
   questions: Question[]
   onComplete: (answers: DiagnosticAnswer[]) => void

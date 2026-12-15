@@ -1,0 +1,248 @@
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { LiveDiagnosticWorkflow } from './LiveDiagnosticWorkflow'
+import { learningApi } from '../../services/api/learning'
+
+vi.mock('../../services/api/learning', () => ({
+  learningApi: {
+    createSession: vi.fn(),
+    startDiagnostic: vi.fn(),
+    submitAnswer: vi.fn(),
+    getResults: vi.fn(),
+  },
+}))
+
+const session = {
+  id: 'session-1',
+  topic_id: 'linux-fundamentals',
+  status: 'created' as const,
+  created_at: '2026-12-15T10:00:00Z',
+}
+
+const assessment = {
+  session_id: 'session-1',
+  questions: [
+    {
+      id: 'linux.os.q1',
+      concept_id: 'linux.os',
+      prompt: 'What manages hardware and system resources?',
+      options: ['Operating system', 'Text editor'],
+    },
+  ],
+  total_questions: 1,
+}
+
+const receipt = {
+  session_id: 'session-1',
+  question_id: 'linux.os.q1',
+  accepted: true,
+  answered: 1,
+  total_questions: 1,
+  completed: true,
+}
+
+const result = {
+  session_id: 'session-1',
+  answered: 1,
+  correct: 1,
+  total_questions: 1,
+  completed: true,
+  score: 1,
+  concepts: [
+    {
+      concept_id: 'linux.os',
+      answered: 1,
+      correct: 1,
+      total: 1,
+      score: 1,
+      average_confidence: 0.9,
+    },
+  ],
+}
+
+beforeEach(() => {
+  vi.mocked(learningApi.createSession).mockReset()
+  vi.mocked(learningApi.startDiagnostic).mockReset()
+  vi.mocked(learningApi.submitAnswer).mockReset()
+  vi.mocked(learningApi.getResults).mockReset()
+
+  vi.mocked(learningApi.createSession).mockResolvedValue(session)
+
+  vi.mocked(learningApi.startDiagnostic).mockResolvedValue(assessment)
+
+  vi.mocked(learningApi.submitAnswer).mockResolvedValue(receipt)
+
+  vi.mocked(learningApi.getResults).mockResolvedValue(result)
+})
+
+function setup(topicId = 'linux') {
+  const user = userEvent.setup()
+  const onExit = vi.fn()
+
+  render(
+    <LiveDiagnosticWorkflow topicId={topicId} topicTitle="Linux fundamentals" onExit={onExit} />,
+  )
+
+  return { user, onExit }
+}
+
+async function begin(user: ReturnType<typeof userEvent.setup>) {
+  await user.click(
+    screen.getByRole('button', {
+      name: 'Begin live assessment',
+    }),
+  )
+
+  await screen.findByText(assessment.questions[0]!.prompt)
+}
+
+async function finish(user: ReturnType<typeof userEvent.setup>) {
+  await user.click(
+    screen.getByRole('radio', {
+      name: 'Operating system',
+    }),
+  )
+
+  await user.click(
+    screen.getByRole('radio', {
+      name: /^Confident/,
+    }),
+  )
+
+  await user.click(
+    screen.getByRole('button', {
+      name: 'Review responses',
+    }),
+  )
+
+  await user.click(
+    screen.getByRole('button', {
+      name: 'Finish assessment',
+    }),
+  )
+}
+
+describe('Live diagnostic workflow', () => {
+  it('waits for explicit assessment consent', () => {
+    setup()
+
+    expect(learningApi.createSession).not.toHaveBeenCalled()
+  })
+
+  it('requests canonical backend subjects', async () => {
+    const { user } = setup()
+
+    await begin(user)
+
+    expect(learningApi.createSession).toHaveBeenCalledWith(
+      'linux-fundamentals',
+      expect.any(AbortSignal),
+    )
+  })
+
+  it('renders actual backend questions', async () => {
+    const { user } = setup()
+
+    await begin(user)
+
+    expect(screen.getByText(assessment.questions[0]!.prompt)).toBeInTheDocument()
+
+    expect(screen.getByText('Your responses will be evaluated by SYNAPSE.')).toBeInTheDocument()
+  })
+
+  it('submits responses and displays backend results', async () => {
+    const { user } = setup()
+
+    await begin(user)
+    await finish(user)
+
+    expect(await screen.findByText('BACKEND-VERIFIED RESULTS')).toBeInTheDocument()
+
+    expect(learningApi.submitAnswer).toHaveBeenCalledWith(
+      {
+        session_id: 'session-1',
+        question_id: 'linux.os.q1',
+        selected_index: 0,
+        confidence: 0.9,
+      },
+      expect.any(AbortSignal),
+    )
+
+    expect(screen.getByText('100%', { selector: 'strong' })).toBeInTheDocument()
+  })
+
+  it('handles unavailable backend connections', async () => {
+    vi.mocked(learningApi.createSession).mockRejectedValue(new Error('Backend unavailable'))
+
+    const { user } = setup()
+
+    await user.click(
+      screen.getByRole('button', {
+        name: 'Begin live assessment',
+      }),
+    )
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Backend unavailable')
+  })
+
+  it('rejects mismatched assessment sessions', async () => {
+    vi.mocked(learningApi.startDiagnostic).mockResolvedValue({
+      ...assessment,
+      session_id: 'incorrect-session',
+    })
+
+    const { user } = setup()
+
+    await user.click(
+      screen.getByRole('button', {
+        name: 'Begin live assessment',
+      }),
+    )
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Assessment session verification failed.',
+    )
+  })
+
+  it('does not display fabricated results after failure', async () => {
+    vi.mocked(learningApi.submitAnswer).mockRejectedValue(new Error('Connection interrupted'))
+
+    const { user } = setup()
+
+    await begin(user)
+    await finish(user)
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Connection interrupted')
+
+    expect(learningApi.getResults).not.toHaveBeenCalled()
+
+    expect(screen.queryByText('BACKEND-VERIFIED RESULTS')).not.toBeInTheDocument()
+  })
+
+  it('rejects incomplete backend results', async () => {
+    vi.mocked(learningApi.getResults).mockResolvedValue({
+      ...result,
+      completed: false,
+    })
+
+    const { user } = setup()
+
+    await begin(user)
+    await finish(user)
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Diagnostic results are incomplete.')
+  })
+
+  it('returns to the learning workspace', async () => {
+    const { user, onExit } = setup()
+
+    await user.click(
+      screen.getByRole('button', {
+        name: 'Return to workspace',
+      }),
+    )
+
+    expect(onExit).toHaveBeenCalledOnce()
+  })
+})

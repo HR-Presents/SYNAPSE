@@ -66,7 +66,7 @@ describe('Integrated learning workspace', () => {
 
     expect(
       screen.getByRole('heading', {
-        name: 'Shell Basics',
+        name: 'Filesystem',
       }),
     ).toBeInTheDocument()
   })
@@ -82,11 +82,11 @@ describe('Integrated learning workspace', () => {
 
     expect(
       screen.getByRole('region', {
-        name: 'Diagnostic assessment',
+        name: 'Live diagnostic workspace',
       }),
     ).toBeInTheDocument()
 
-    expect(screen.getByText('What is the purpose of the Linux root directory?')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /begin live assessment/i })).toBeInTheDocument()
   })
 
   it('returns home and restores the learning button focus', async () => {

@@ -9,6 +9,8 @@ import {
   ChartNoAxesCombined,
 } from 'lucide-react'
 
+import { resolveCurriculumTopic } from '../learning-library/curriculum'
+
 export type Subject = {
   id: string
   title: string
@@ -19,13 +21,18 @@ export type Subject = {
 
 type SubjectSeed = [string, string, string]
 
-function planned(subjects: SubjectSeed[]): Subject[] {
-  return subjects.map(([id, title, description]) => ({
-    id,
-    title,
-    description,
-    status: 'planned',
-  }))
+function curriculumSubjects(subjects: SubjectSeed[]): Subject[] {
+  return subjects.map(([id, title, description]) => {
+    const curriculumId = resolveCurriculumTopic(id)
+
+    return {
+      id,
+      title,
+      description,
+      status: curriculumId ? 'available' : 'planned',
+      curriculumId,
+    }
+  })
 }
 
 export const domains = [
@@ -56,7 +63,7 @@ export const domains = [
     title: 'Computer Science',
     icon: Code2,
     color: 'sage',
-    subjects: planned([
+    subjects: curriculumSubjects([
       ['programming', 'Programming', 'Variables, logic, functions and problem solving.'],
       ['data-structures', 'Data Structures', 'Arrays, lists, trees and graphs.'],
       ['algorithms', 'Algorithms', 'Searching, sorting and computational efficiency.'],
@@ -67,7 +74,7 @@ export const domains = [
     title: 'Mathematics',
     icon: Calculator,
     color: 'honey',
-    subjects: planned([
+    subjects: curriculumSubjects([
       ['algebra', 'Algebra', 'Expressions, equations and mathematical relationships.'],
       ['geometry', 'Geometry', 'Shapes, measurements and spatial reasoning.'],
       ['statistics', 'Statistics', 'Probability, distributions and data interpretation.'],
@@ -78,7 +85,7 @@ export const domains = [
     title: 'Natural Sciences',
     icon: FlaskConical,
     color: 'peach',
-    subjects: planned([
+    subjects: curriculumSubjects([
       ['physics', 'Physics', 'Motion, forces, energy and physical systems.'],
       ['chemistry', 'Chemistry', 'Atoms, molecules and chemical reactions.'],
       ['biology', 'Biology', 'Cells, organisms and living systems.'],
@@ -89,7 +96,7 @@ export const domains = [
     title: 'Artificial Intelligence',
     icon: Brain,
     color: 'lavender',
-    subjects: planned([
+    subjects: curriculumSubjects([
       ['ai-fundamentals', 'AI Fundamentals', 'Intelligent systems and core AI concepts.'],
       ['machine-learning', 'Machine Learning', 'Models, training, prediction and evaluation.'],
     ]),
@@ -99,7 +106,7 @@ export const domains = [
     title: 'Cybersecurity',
     icon: ShieldCheck,
     color: 'sage',
-    subjects: planned([
+    subjects: curriculumSubjects([
       ['security-fundamentals', 'Security Fundamentals', 'Threats, risk and defensive principles.'],
       ['network-security', 'Network Security', 'Network protection and secure communication.'],
     ]),
@@ -109,7 +116,7 @@ export const domains = [
     title: 'Cloud & DevOps',
     icon: Cloud,
     color: 'blue',
-    subjects: planned([
+    subjects: curriculumSubjects([
       ['cloud-computing', 'Cloud Computing', 'Cloud infrastructure and service models.'],
       ['docker', 'Docker', 'Containers, images and application isolation.'],
       ['cicd', 'CI/CD', 'Automated testing, integration and delivery.'],
@@ -120,7 +127,7 @@ export const domains = [
     title: 'Business',
     icon: ChartNoAxesCombined,
     color: 'honey',
-    subjects: planned([
+    subjects: curriculumSubjects([
       ['economics', 'Economics', 'Markets, resources, supply and demand.'],
       ['business-fundamentals', 'Business Fundamentals', 'Organizations, operations and strategy.'],
     ]),

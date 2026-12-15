@@ -8,8 +8,8 @@ import {
 } from './curriculum'
 
 describe('Learning curriculum', () => {
-  it('contains all sixteen imported lessons', () => {
-    expect(curriculum.lessons).toHaveLength(16)
+  it('contains all 160 imported lessons', () => {
+    expect(curriculum.lessons).toHaveLength(160)
   })
 
   it('contains eight Linux lessons', () => {

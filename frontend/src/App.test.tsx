@@ -87,6 +87,8 @@ describe('SYNAPSE learning workspace', () => {
   it('clearly identifies the development preview', () => {
     render(<App />)
 
-    expect(screen.getByText(/backend integration pending/i)).toBeInTheDocument()
+    expect(
+      screen.getByText(/Development preview\. Live diagnostic assessments available\./i),
+    ).toBeInTheDocument()
   })
 })

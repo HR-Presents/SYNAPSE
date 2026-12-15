@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { KnowledgeCore } from './components/ui/KnowledgeCore'
 import { WorkflowIllustration } from './components/ui/LearningIllustration'
 import { SubjectLibrary } from './features/topics/SubjectLibrary'
-import { DiagnosticWorkflow } from './features/diagnostics/DiagnosticWorkflow'
+import { LiveDiagnosticWorkflow } from './features/diagnostics/LiveDiagnosticWorkflow'
 import { LessonReader } from './features/learning-library/LessonReader'
 import {
   curriculum,
@@ -117,9 +117,10 @@ function App() {
             }}
           />
         ) : activeTopic ? (
-          <DiagnosticWorkflow
+          <LiveDiagnosticWorkflow
             key={activeTopic.id}
-            initialTopicId={activeTopic.id}
+            topicId={activeTopic.id}
+            topicTitle={activeTopic.title}
             onExit={() => setActiveTopic(null)}
           />
         ) : (
@@ -144,7 +145,7 @@ function App() {
                 </a>
 
                 <p className="development-note">
-                  Development preview. Backend integration pending.
+                  Development preview. Live diagnostic assessments available.
                 </p>
               </div>
 
@@ -163,8 +164,8 @@ function App() {
 
               <p className="development-note">
                 {curriculum.lessons.length} guided lessons across{' '}
-                {getAvailableCurriculumTopics().length} available subjects. Diagnostic grading is
-                pending backend integration.
+                {getAvailableCurriculumTopics().length} available subjects. Diagnostic assessments
+                are evaluated by the local backend.
               </p>
 
               {selectedTopic && (

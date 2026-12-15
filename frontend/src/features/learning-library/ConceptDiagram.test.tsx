@@ -4,15 +4,48 @@ import { ConceptDiagram } from './ConceptDiagram'
 import { conceptDiagrams } from './concept-diagrams'
 import { curriculum } from './curriculum'
 
+const completedSubjects = [
+  'linux-fundamentals',
+  'networking-fundamentals',
+  'programming',
+  'data-structures',
+  'algorithms',
+  'algebra',
+  'geometry',
+  'statistics',
+]
+
 describe('Educational concept diagrams', () => {
-  it('covers every existing curriculum concept', () => {
-    for (const lesson of curriculum.lessons) {
-      expect(conceptDiagrams[lesson.concept_id]).toBeDefined()
+  it('covers every concept in completed visualization subjects', () => {
+    for (const topicId of completedSubjects) {
+      const lessons = curriculum.lessons.filter((lesson) => lesson.topic_id === topicId)
+
+      expect(lessons).toHaveLength(8)
+
+      for (const lesson of lessons) {
+        expect(Object.hasOwn(conceptDiagrams, lesson.concept_id)).toBe(true)
+      }
     }
   })
 
-  it('contains sixteen concept diagrams', () => {
-    expect(Object.keys(conceptDiagrams)).toHaveLength(16)
+  it('contains at least 64 valid curriculum diagrams', () => {
+    const ids = new Set(curriculum.lessons.map((lesson) => lesson.concept_id))
+
+    const entries = Object.entries(conceptDiagrams)
+
+    expect(entries.length).toBeGreaterThanOrEqual(64)
+    expect(entries.length).toBeLessThanOrEqual(ids.size)
+
+    for (const [id, diagram] of entries) {
+      expect(ids.has(id)).toBe(true)
+      expect(diagram.title.trim().length).toBeGreaterThan(0)
+      expect(diagram.nodes.length).toBeGreaterThanOrEqual(2)
+      expect(diagram.explanation.trim().length).toBeGreaterThan(0)
+
+      for (const node of diagram.nodes) {
+        expect(node.trim().length).toBeGreaterThan(0)
+      }
+    }
   })
 
   it('renders Linux architecture', () => {

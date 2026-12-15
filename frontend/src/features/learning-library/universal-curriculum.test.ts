@@ -62,8 +62,8 @@ describe('Universal curriculum architecture', () => {
   })
 
   it('does not activate subjects without actual lessons', () => {
-    expect(hasCurriculum('algebra')).toBe(false)
-    expect(resolveCurriculumTopic('physics')).toBeUndefined()
+    expect(hasCurriculum('unsupported-subject')).toBe(false)
+    expect(resolveCurriculumTopic('unsupported-subject')).toBeUndefined()
   })
 
   it('preserves existing Linux curriculum routing', () => {
@@ -76,14 +76,15 @@ describe('Universal curriculum architecture', () => {
   })
 
   it('derives available subjects from actual lessons', () => {
-    expect(getAvailableCurriculumTopics().sort()).toEqual([
-      'linux-fundamentals',
-      'networking-fundamentals',
-    ])
+    expect(getAvailableCurriculumTopics()).toHaveLength(20)
+
+    for (const topicId of getAvailableCurriculumTopics()) {
+      expect(getLessons(topicId)).toHaveLength(8)
+    }
   })
 
   it('returns no lessons for an unavailable subject', () => {
-    expect(getLessons('physics')).toEqual([])
+    expect(getLessons('unsupported-subject')).toEqual([])
   })
 
   it('generates subject headings dynamically', () => {

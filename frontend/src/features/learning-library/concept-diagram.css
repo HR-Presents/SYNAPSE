@@ -131,3 +131,16 @@
     grid-template-columns: 1fr;
   }
 }
+
+.mathematical-visual {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  margin: 0 auto 24px;
+  padding: 12px;
+  border: 1px solid #ded8e4;
+  border-radius: 14px;
+  background: #ffffff;
+  font-family: inherit;
+}

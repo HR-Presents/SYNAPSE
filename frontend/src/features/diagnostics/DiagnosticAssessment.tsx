@@ -25,6 +25,7 @@ const confidenceOptions: {
 ]
 
 export function DiagnosticAssessment({
+  mode = 'preview',
   topicTitle,
   questions,
   onComplete,
@@ -99,7 +100,11 @@ export function DiagnosticAssessment({
         <div>
           <p className="eyebrow">KNOWLEDGE DIAGNOSTICS</p>
           <h2>{topicTitle}</h2>
-          <p className="development-note">Development preview - responses are not graded.</p>
+          <p className="development-note">
+            {mode === 'live'
+              ? 'Your responses will be evaluated by SYNAPSE.'
+              : 'Development preview - responses are not graded.'}
+          </p>
         </div>
 
         <button className="secondary-button" onClick={() => setConfirmExit(true)}>

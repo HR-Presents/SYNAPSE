@@ -44,7 +44,7 @@ describe('Interactive lesson reader', () => {
 
     await user.click(screen.getByRole('button', { name: 'Next concept' }))
 
-    expect(screen.getByRole('heading', { name: 'Shell Basics' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Filesystem' })).toBeInTheDocument()
   })
 
   it('reveals a lesson hint on request', async () => {
