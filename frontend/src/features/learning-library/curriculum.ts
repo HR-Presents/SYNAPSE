@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import snapshot from './data/curriculum.json'
 
-export const CurriculumTopicSchema = z.enum(['linux-fundamentals', 'networking-fundamentals'])
+export const CurriculumTopicSchema = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
 
 export const LessonSchema = z.object({
   concept_id: z.string().min(1),
@@ -34,9 +34,14 @@ export const CurriculumSchema = z
 
       ids.add(lesson.concept_id)
 
-      const prefix = lesson.topic_id === 'linux-fundamentals' ? 'linux.' : 'net.'
+      const knownPrefixes: Record<string, string> = {
+        'linux-fundamentals': 'linux.',
+        'networking-fundamentals': 'net.',
+      }
 
-      if (!lesson.concept_id.startsWith(prefix)) {
+      const prefix = knownPrefixes[lesson.topic_id]
+
+      if (prefix && !lesson.concept_id.startsWith(prefix)) {
         context.addIssue({
           code: 'custom',
           message: 'Concept does not belong to its topic',
@@ -60,13 +65,27 @@ export function getLesson(conceptId: string): Lesson | undefined {
 }
 
 export function resolveCurriculumTopic(topicId: string): CurriculumTopic | undefined {
-  if (topicId === 'linux' || topicId === 'linux-fundamentals') {
-    return 'linux-fundamentals'
+  const aliases: Record<string, string> = {
+    linux: 'linux-fundamentals',
+    networking: 'networking-fundamentals',
   }
 
-  if (topicId === 'networking' || topicId === 'networking-fundamentals') {
-    return 'networking-fundamentals'
-  }
+  const canonicalId = aliases[topicId] ?? topicId
 
-  return undefined
+  return getLessons(canonicalId).length > 0 ? canonicalId : undefined
+}
+
+export function hasCurriculum(topicId: string): boolean {
+  return resolveCurriculumTopic(topicId) !== undefined
+}
+
+export function getAvailableCurriculumTopics(): string[] {
+  return [...new Set(curriculum.lessons.map((lesson) => lesson.topic_id))]
+}
+
+export function getCurriculumTitle(topicId: string): string {
+  return topicId
+    .split('-')
+    .map((part, index) => (index === 0 ? part.charAt(0).toUpperCase() + part.slice(1) : part))
+    .join(' ')
 }

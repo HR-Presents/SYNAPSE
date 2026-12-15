@@ -5,7 +5,11 @@ import { WorkflowIllustration } from './components/ui/LearningIllustration'
 import { SubjectLibrary } from './features/topics/SubjectLibrary'
 import { DiagnosticWorkflow } from './features/diagnostics/DiagnosticWorkflow'
 import { LessonReader } from './features/learning-library/LessonReader'
-import type { CurriculumTopic } from './features/learning-library/curriculum'
+import {
+  curriculum,
+  resolveCurriculumTopic,
+  getAvailableCurriculumTopics,
+} from './features/learning-library/curriculum'
 import type { Topic } from './types/api'
 import './App.css'
 import './styles/brand.css'
@@ -17,11 +21,6 @@ const stages = [
   ['04', 'Master', 'Demonstrate genuine mastery.'],
 ]
 
-const curriculumTopicIds: Record<string, CurriculumTopic> = {
-  linux: 'linux-fundamentals',
-  networking: 'networking-fundamentals',
-}
-
 function App() {
   const [selectedTopic, setSelectedTopic] = useState<Topic | null>(null)
 
@@ -29,6 +28,8 @@ function App() {
   const [learningTopic, setLearningTopic] = useState<Topic | null>(null)
 
   const workspaceActive = Boolean(activeTopic || learningTopic)
+
+  const learningCurriculumId = learningTopic ? resolveCurriculumTopic(learningTopic.id) : undefined
 
   const [motionEnabled, setMotionEnabled] = useState(
     () => !(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false),
@@ -105,10 +106,10 @@ function App() {
       </header>
 
       <main id="main" className="main-content" ref={mainRef} tabIndex={-1}>
-        {learningTopic ? (
+        {learningTopic && learningCurriculumId ? (
           <LessonReader
             key={learningTopic.id}
-            topicId={curriculumTopicIds[learningTopic.id]!}
+            topicId={learningCurriculumId}
             onExit={() => setLearningTopic(null)}
             onAssessment={() => {
               setActiveTopic(learningTopic)
@@ -161,8 +162,9 @@ function App() {
               </p>
 
               <p className="development-note">
-                16 guided lessons across two learning domains. Diagnostic grading is pending backend
-                integration.
+                {curriculum.lessons.length} guided lessons across{' '}
+                {getAvailableCurriculumTopics().length} available subjects. Diagnostic grading is
+                pending backend integration.
               </p>
 
               {selectedTopic && (
@@ -196,7 +198,12 @@ function App() {
                       className="secondary-button learn-entry-button"
                       type="button"
                       ref={learnButtonRef}
-                      onClick={() => setLearningTopic(selectedTopic)}
+                      disabled={!resolveCurriculumTopic(selectedTopic.id)}
+                      onClick={() => {
+                        if (resolveCurriculumTopic(selectedTopic.id)) {
+                          setLearningTopic(selectedTopic)
+                        }
+                      }}
                     >
                       Learn from scratch
                     </button>

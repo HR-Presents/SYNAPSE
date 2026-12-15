@@ -1,23 +1,16 @@
+import { subjects } from '../topics/catalog'
 import { useState } from 'react'
 import { DiagnosticAssessment } from './DiagnosticAssessment'
 import { diagnosticFixtures } from './fixtures'
 import type { DiagnosticAnswer } from './types'
 import './workflow.css'
 
-const topics = [
-  {
-    id: 'linux',
-    title: 'Linux fundamentals',
-    description: 'Explore filesystems, permissions and process management.',
-    category: 'OPERATING SYSTEMS',
-  },
-  {
-    id: 'networking',
-    title: 'Networking fundamentals',
-    description: 'Explore addressing, DNS and transport protocols.',
-    category: 'COMPUTER NETWORKS',
-  },
-]
+const topics = subjects
+  .filter((subject) => (diagnosticFixtures[subject.id]?.length ?? 0) > 0)
+  .map((subject) => ({
+    ...subject,
+    category: 'KNOWLEDGE DIAGNOSTICS',
+  }))
 
 type WorkflowState =
   | { stage: 'selection' }

@@ -11,7 +11,7 @@ import {
   Lightbulb,
   NotebookPen,
 } from 'lucide-react'
-import { curriculum, getLessons, type CurriculumTopic } from './curriculum'
+import { curriculum, getLessons, getCurriculumTitle, type CurriculumTopic } from './curriculum'
 import './lesson-reader.css'
 
 interface LessonReaderProps {
@@ -68,7 +68,7 @@ export function LessonReader({ topicId, onExit, onAssessment }: LessonReaderProp
     headingRef.current?.focus()
   }, [index])
 
-  const title = topicId === 'linux-fundamentals' ? 'Linux fundamentals' : 'Networking fundamentals'
+  const title = getCurriculumTitle(topicId)
 
   if (!lesson) {
     return (
