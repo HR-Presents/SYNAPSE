@@ -105,7 +105,7 @@ describe('SYNAPSE application integration', () => {
 
     expect(
       screen.getByRole('heading', {
-        name: /beyond answers/i,
+        name: /knowledge,\s*connected/i,
       }),
     ).toBeInTheDocument()
 

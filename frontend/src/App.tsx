@@ -1,8 +1,11 @@
+import { SynapseLogo } from './components/ui/SynapseLogo'
 import { useEffect, useRef, useState } from 'react'
 import { KnowledgeCore } from './components/ui/KnowledgeCore'
+import { LearningIllustration, WorkflowIllustration } from './components/ui/LearningIllustration'
 import { DiagnosticWorkflow } from './features/diagnostics/DiagnosticWorkflow'
 import type { Topic } from './types/api'
 import './App.css'
+import './styles/brand.css'
 
 const topics: Topic[] = [
   {
@@ -21,7 +24,7 @@ const stages = [
   ['01', 'Diagnose', 'Discover gaps in your understanding.'],
   ['02', 'Connect', 'Explore relationships between concepts.'],
   ['03', 'Learn', 'Follow a personalized learning path.'],
-  ['04', 'Verify', 'Demonstrate genuine mastery.'],
+  ['04', 'Master', 'Demonstrate genuine mastery.'],
 ]
 
 function App() {
@@ -29,7 +32,9 @@ function App() {
 
   const [activeTopic, setActiveTopic] = useState<Topic | null>(null)
 
-  const [motionEnabled, setMotionEnabled] = useState(true)
+  const [motionEnabled, setMotionEnabled] = useState(
+    () => !(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false),
+  )
 
   const mainRef = useRef<HTMLElement>(null)
   const startButtonRef = useRef<HTMLButtonElement>(null)
@@ -53,17 +58,11 @@ function App() {
       <header className="app-header">
         {activeTopic ? (
           <span className="brand">
-            <span className="brand-mark" aria-hidden="true">
-              S
-            </span>
-            <span>SYNAPSE</span>
+            <SynapseLogo />
           </span>
         ) : (
           <a className="brand" href="#main" aria-label="SYNAPSE home">
-            <span className="brand-mark" aria-hidden="true">
-              S
-            </span>
-            <span>SYNAPSE</span>
+            <SynapseLogo />
           </a>
         )}
 
@@ -97,11 +96,11 @@ function App() {
           <>
             <section className="hero" aria-labelledby="hero-title">
               <div className="hero-copy">
-                <p className="eyebrow">ADAPTIVE KNOWLEDGE INTELLIGENCE</p>
+                <p className="eyebrow">A MORE MEANINGFUL WAY TO LEARN</p>
 
                 <h1 id="hero-title">
-                  Beyond answers.
-                  <span>Build understanding.</span>
+                  Knowledge,
+                  <span>connected.</span>
                 </h1>
 
                 <p className="hero-description">
@@ -115,26 +114,24 @@ function App() {
                 </a>
 
                 <p className="development-note">
-                  Development preview &mdash; backend integration pending.
+                  Development preview. Backend integration pending.
                 </p>
               </div>
 
-              <KnowledgeCore />
+              <KnowledgeCore motionEnabled={motionEnabled} />
             </section>
 
             <section id="domains" className="section">
               <p className="eyebrow">LEARNING WORKSPACE</p>
 
-              <h2>Choose your learning domain.</h2>
+              <h2>Your learning workspace</h2>
 
               <p className="section-description">
                 Begin with a topic. SYNAPSE will adapt your learning experience to your
                 understanding.
               </p>
 
-              <p className="development-note">
-                Preview curriculum &mdash; local development fixtures.
-              </p>
+              <p className="development-note">Preview curriculum. Local development fixtures.</p>
 
               <div className="topic-grid">
                 {topics.map((topic, index) => (
@@ -145,6 +142,7 @@ function App() {
                     aria-pressed={selectedTopic?.id === topic.id}
                     onClick={() => setSelectedTopic(topic)}
                   >
+                    <LearningIllustration topicId={topic.id} />
                     <span className="topic-number">DOMAIN 0{index + 1}</span>
 
                     <h3>{topic.title}</h3>
@@ -198,12 +196,12 @@ function App() {
             <section id="workflow" className="section">
               <p className="eyebrow">THE LEARNING LOOP</p>
 
-              <h2>Understanding, not memorization.</h2>
+              <h2>Small steps. Deeper understanding.</h2>
 
               <div className="workflow-grid">
                 {stages.map(([number, title, description]) => (
                   <article className="workflow-card" key={number}>
-                    <span>{number}</span>
+                    <WorkflowIllustration stage={number} />
                     <h3>{title}</h3>
                     <p>{description}</p>
                   </article>

@@ -9,7 +9,7 @@ describe('SYNAPSE learning workspace', () => {
 
     expect(
       screen.getByRole('heading', {
-        name: /beyond answers/i,
+        name: /knowledge,\s*connected/i,
       }),
     ).toBeInTheDocument()
   })

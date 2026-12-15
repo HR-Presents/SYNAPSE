@@ -1,33 +1,63 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/manrope';
 @import 'tailwindcss';
 
 :root {
-  font-family: Inter, 'Segoe UI', system-ui, sans-serif;
-  color: #e6edf3;
-  background: #090d12;
-  color-scheme: dark;
+  font-family: 'Inter Variable', sans-serif;
+  color: #302b38;
+  background: #f7f4ee;
+  color-scheme: light;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 
-  --background: #090d12;
-  --surface: #10171e;
-  --surface-raised: #172129;
-  --border: #26343d;
-  --text-primary: #e6edf3;
-  --text-secondary: #9baab8;
-  --accent: #5eead4;
-  --success: #4ade80;
-  --warning: #fbbf24;
-  --danger: #fb7185;
+  --background: #f7f4ee;
+  --surface: #fffdf9;
+  --surface-raised: #f1ebe3;
+  --surface-lavender: #f0ebf6;
+  --surface-sage: #eaf0e9;
+
+  --border: #e6ded4;
+  --border-strong: #d8ccbe;
+
+  --text-primary: #302b38;
+  --text-secondary: #51485c;
+  --text-muted: #655d69;
+
+  --accent: #725a9c;
+  --accent-hover: #594477;
+  --accent-soft: #eee8f6;
+
+  --coral: #d99a83;
+  --coral-soft: #f8eae3;
+
+  --sage: #819c88;
+  --sage-soft: #eaf0e9;
+
+  --success: #527d63;
+  --warning: #b47a38;
+  --danger: #b85d5d;
+
+  --font-heading: 'Manrope Variable', sans-serif;
+
+  --radius-card: 18px;
+  --shadow-card: 0 8px 30px rgba(67, 54, 76, 0.045);
 }
 
 * {
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
 body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  background: var(--background);
 }
 
 button,
@@ -45,14 +75,27 @@ button:disabled {
   cursor: not-allowed;
 }
 
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  color: var(--text-primary);
+  letter-spacing: -0.04em;
+}
+
+a {
+  color: inherit;
+}
+
 :focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 5px;
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
 }
 
 ::selection {
-  background: #5eead4;
-  color: #090d12;
+  color: #fff;
+  background: #725a9c;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -60,6 +103,8 @@ button:disabled {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
