@@ -3,7 +3,7 @@ from collections import Counter
 import pytest
 from pydantic import ValidationError
 
-from app.curriculum.concepts import get_concepts
+from app.curriculum.concepts import CURRICULA, get_concepts
 from app.curriculum.questions import QUESTION_BANK, get_questions
 from app.engines.diagnostics.scoring import DiagnosticEngine
 from app.schemas.diagnostics import DiagnosticAnswer
@@ -24,7 +24,7 @@ def make_answer(question, correct=True):
 
 
 def test_question_bank_size():
-    assert len(QUESTION_BANK) == 48
+    assert len(QUESTION_BANK) == sum(len(c) * 3 for c in CURRICULA.values())
 
 
 def test_unique_question_ids():

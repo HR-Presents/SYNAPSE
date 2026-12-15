@@ -44,3 +44,27 @@ net.dns.q2|1|dns_record_confusion|DNS record type confusion|AAAA records contain
 net.dns.q2|2|dns_record_confusion|DNS record type confusion|MX records identify mail exchangers; A records contain IPv4 addresses.
 net.dns.q3|2|dns_record_confusion|DNS record type confusion|A records contain IPv4 addresses; AAAA records contain IPv6 addresses.
 net.dns.q3|0|dns_record_confusion|DNS record type confusion|MX records identify mail exchangers; AAAA records contain IPv6 addresses.
+prog.basics.q1|2|prog_basics_q1_confusion|Programming Basics: A computer monitor|An algorithm specifies a procedure for solving a problem.
+prog.basics.q2|3|prog_basics_q2_confusion|Programming Basics: Designs computer hardware|The interpreter executes Python code.
+prog.basics.q3|1|prog_basics_q3_confusion|Programming Basics: Only the source code|Output is information produced by execution.
+prog.variables.q1|0|prog_variables_q1_confusion|Variables and Types: '42'|42 is a whole-number integer literal.
+prog.variables.q2|1|prog_variables_q2_confusion|Variables and Types: Compares x with 7|A single equals sign performs assignment.
+prog.variables.q3|2|prog_variables_q3_confusion|Variables and Types: 'False'|False is a Boolean literal.
+prog.operators.q1|1|prog_operators_q1_confusion|Operators: =|Double equals compares values.
+prog.operators.q2|0|prog_operators_q2_confusion|Operators: 3|The remainder after dividing 10 by 3 is 1.
+prog.operators.q3|3|prog_operators_q3_confusion|Operators: True|Logical and requires both operands to be true for Boolean inputs.
+prog.conditions.q1|2|prog_conditions_q1_confusion|Conditionals: Whenever its condition is false|An if branch is selected when its condition is truthy.
+prog.conditions.q2|2|prog_conditions_q2_confusion|Conditionals: Repeat instructions forever|Else handles the remaining cases in a conditional chain.
+prog.conditions.q3|1|prog_conditions_q3_confusion|Conditionals: return|Elif introduces another conditional branch.
+prog.loops.q1|2|prog_loops_q1_confusion|Loops: Declaring only constants|Loops repeat a block of instructions.
+prog.loops.q2|1|prog_loops_q2_confusion|Loops: 1, 2, 3|Range starts at zero by default and excludes its stop.
+prog.loops.q3|1|prog_loops_q3_confusion|Loops: Restarts the entire program|Break terminates the nearest enclosing loop.
+prog.functions.q1|3|prog_functions_q1_confusion|Functions: for|The def keyword introduces a function definition.
+prog.functions.q2|1|prog_functions_q2_confusion|Functions: Always prints a message|Return transfers control and optionally a value to the caller.
+prog.functions.q3|3|prog_functions_q3_confusion|Functions: A syntax error|Arguments are values passed when invoking functions.
+prog.collections.q1|3|prog_collections_q1_confusion|Collections: 1|Python sequences use zero-based indexing.
+prog.collections.q2|2|prog_collections_q2_confusion|Collections: Integer|A dictionary maps keys to values.
+prog.collections.q3|2|prog_collections_q3_confusion|Collections: List|A set contains distinct elements.
+prog.debugging.q1|1|prog_debugging_q1_confusion|Debugging: Any incorrect output|Syntax errors prevent code from being parsed correctly.
+prog.debugging.q2|0|prog_debugging_q2_confusion|Debugging: Always a missing colon|Logic errors can produce wrong results without exceptions.
+prog.debugging.q3|1|prog_debugging_q3_confusion|Debugging: To delete all tests|Reproduction provides a baseline for investigating and verifying a fix.

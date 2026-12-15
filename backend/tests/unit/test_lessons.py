@@ -21,7 +21,7 @@ SOURCE = (
 
 
 def test_complete_curriculum():
-    assert len(LESSONS) == 16
+    assert len(LESSONS) == len(CONCEPT_IDS)
     assert set(LESSONS) == set(CONCEPT_IDS)
 
 

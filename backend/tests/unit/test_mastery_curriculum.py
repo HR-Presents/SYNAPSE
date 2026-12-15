@@ -22,7 +22,7 @@ CONCEPTS = [
 
 
 def test_total_questions():
-    assert len(MASTERY_QUESTION_BANK) == 80
+    assert len(MASTERY_QUESTION_BANK) == sum(len(c) * 5 for c in CURRICULA.values())
 
 
 def test_unique_question_ids():
@@ -33,7 +33,7 @@ def test_unique_question_ids():
 def test_curriculum_coverage():
     counts = Counter(question.concept_id for question in MASTERY_QUESTION_BANK)
 
-    assert len(counts) == 16
+    assert set(counts) == {c.id for cs in CURRICULA.values() for c in cs}
     assert set(counts.values()) == {5}
 
 
@@ -51,7 +51,7 @@ def test_independent_question_prompts():
     mastery_prompts = {normalize(question.prompt) for question in MASTERY_QUESTION_BANK}
 
     assert diagnostic_prompts.isdisjoint(mastery_prompts)
-    assert len(mastery_prompts) == 80
+    assert len(mastery_prompts) == len(MASTERY_QUESTION_BANK)
 
 
 @pytest.mark.parametrize("topic,concept", CONCEPTS)

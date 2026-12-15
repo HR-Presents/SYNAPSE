@@ -1,6 +1,7 @@
 import pytest
 from fastapi.testclient import TestClient
 
+from app.curriculum.concepts import CURRICULA
 from app.main import create_app
 
 
@@ -22,11 +23,11 @@ def test_topic_catalog(client):
 
     topics = response.json()
 
-    assert len(topics) == 2
-    assert {topic["id"] for topic in topics} == {
-        "linux-fundamentals",
-        "networking-fundamentals",
-    }
+    assert len(topics) == len(CURRICULA)
+    assert {topic["id"] for topic in topics} == set(CURRICULA)
+    assert {"linux-fundamentals", "networking-fundamentals"}.issubset(
+        {topic["id"] for topic in topics}
+    )
 
 
 def test_create_session(client):

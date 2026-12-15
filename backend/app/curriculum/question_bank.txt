@@ -46,3 +46,27 @@ net.routing|Which matching route is normally preferred?|Longest prefix match|Sho
 net.troubleshooting|Which command commonly tests ICMP reachability?|chmod|ping|mkdir|whoami|1|ping sends ICMP echo requests.
 net.troubleshooting|Which tool queries DNS records?|ps|df|nslookup|chmod|2|nslookup queries DNS information.
 net.troubleshooting|Which Linux command displays network interfaces and addresses?|pwd|cat|mkdir|ip addr|3|ip addr displays interface address information.
+prog.basics|What is an algorithm?|A programming error|A storage device|A computer monitor|A sequence of steps for solving a problem|3|An algorithm specifies a procedure for solving a problem.
+prog.basics|What does a Python interpreter do?|Executes Python instructions|Creates network cables|Stores passwords automatically|Designs computer hardware|0|The interpreter executes Python code.
+prog.basics|What is program output?|Information produced by a program|Only the source code|The computer's battery|Every input variable|0|Output is information produced by execution.
+prog.variables|Which Python value is an integer?|'42'|42|True|4.2|1|42 is a whole-number integer literal.
+prog.variables|What does x = 7 do?|Creates a loop|Compares x with 7|Associates x with the value 7|Deletes x|2|A single equals sign performs assignment.
+prog.variables|Which value has Boolean type?|'0'|False|'False'|0.5|1|False is a Boolean literal.
+prog.operators|Which operator tests equality?|==|=|+=|**|0|Double equals compares values.
+prog.operators|What is the result of 10 % 3?|3|10|0|1|3|The remainder after dividing 10 by 3 is 1.
+prog.operators|What does True and False evaluate to?|An integer error|None|False|True|2|Logical and requires both operands to be true for Boolean inputs.
+prog.conditions|When does an if branch execute?|Only after a loop|When its condition is true|Whenever its condition is false|Always|1|An if branch is selected when its condition is truthy.
+prog.conditions|What is the purpose of else?|Import a module|Handle cases not selected by earlier branches|Repeat instructions forever|Define a variable type|1|Else handles the remaining cases in a conditional chain.
+prog.conditions|Which keyword checks another condition in an if chain?|break|return|def|elif|3|Elif introduces another conditional branch.
+prog.loops|What is a loop used for?|Preventing all decisions|Deleting the interpreter|Declaring only constants|Repeating instructions|3|Loops repeat a block of instructions.
+prog.loops|Which values does range(3) produce?|0, 1, 2, 3|1, 2, 3|0, 1, 2|3 only|2|Range starts at zero by default and excludes its stop.
+prog.loops|What does break do inside a loop?|Skips every future function|Restarts the entire program|Exits the nearest enclosing loop|Defines a variable|2|Break terminates the nearest enclosing loop.
+prog.functions|Which keyword defines a Python function?|while|else|def|for|2|The def keyword introduces a function definition.
+prog.functions|What does return do?|Sends a result to the caller and exits the function|Always prints a message|Imports a package|Creates an infinite loop|0|Return transfers control and optionally a value to the caller.
+prog.functions|What is an argument?|A loop condition only|A file extension|A value supplied to a function call|A syntax error|2|Arguments are values passed when invoking functions.
+prog.collections|What is the first index of a Python list?|-2|0|10|1|1|Python sequences use zero-based indexing.
+prog.collections|Which collection associates keys with values?|Boolean|Float|Integer|Dictionary|3|A dictionary maps keys to values.
+prog.collections|Which collection stores unique elements?|Float|String|List|Set|3|A set contains distinct elements.
+prog.debugging|What is a syntax error?|A violation of programming language grammar|Any incorrect output|A successful test|A variable assignment|0|Syntax errors prevent code from being parsed correctly.
+prog.debugging|What is a logic error?|Always a missing colon|Incorrect program behavior caused by flawed logic|Always a hardware failure|A correct result|1|Logic errors can produce wrong results without exceptions.
+prog.debugging|Why reproduce a bug before fixing it?|To avoid inspecting code|To delete all tests|To guarantee the first fix works|To establish observable evidence of the problem|3|Reproduction provides a baseline for investigating and verifying a fix.

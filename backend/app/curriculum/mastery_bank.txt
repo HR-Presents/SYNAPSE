@@ -78,3 +78,43 @@ net.troubleshooting|A host does not reply to ping. What can be concluded?|It is 
 net.troubleshooting|Which Linux command inspects configured interface addresses?|ip addr|chmod|mkdir|pwd|0|ip addr displays network interface address information.
 net.troubleshooting|Which tool can inspect DNS resolution for a hostname?|df|ps|nslookup|id|2|nslookup queries DNS information.
 net.troubleshooting|A service is unreachable. What is a sensible initial troubleshooting approach?|Change every setting immediately|Check configuration, connectivity and service behavior systematically|Delete all routes|Disable all network interfaces|1|Systematic checks help isolate the cause without unnecessary changes.
+prog.basics|A recipe lists steps without Python syntax. What does it resemble?|A memory address|A Boolean value|An algorithm|A syntax error|2|Algorithms can be expressed without a programming language.
+prog.basics|Which action represents input in a calculator program?|Multiplying internally|Closing the program|Displaying the result|Entering two numbers|3|Input is information supplied to the program.
+prog.basics|Two sequential print statements display A and B. What appears first?|Both necessarily simultaneously|B|A|Neither|2|Sequential instructions normally execute in their written order.
+prog.basics|What turns a problem-solving procedure into executable Python instructions?|Changing screen brightness|Renaming the computer|Implementing it as Python code|Removing all instructions|2|Implementation expresses an algorithm in executable code.
+prog.basics|Why divide a complex problem into smaller steps?|To make the solution easier to understand and implement|To prevent execution|To guarantee zero errors|To eliminate all inputs|0|Decomposition reduces the complexity of individual tasks.
+prog.variables|What is the result of int('12') + 3?|9|123|15|12|2|int converts the numeric string before addition.
+prog.variables|After x = 5 followed by x = 8, what is x?|8|None|5|13|0|The second assignment rebinds the name x.
+prog.variables|Which type represents 2.75 in Python?|int|bool|str|float|3|A decimal-point numeric literal normally creates a float.
+prog.variables|What is the result of str(4) + str(5)?|1|20|9|'45'|3|Adding strings concatenates their text.
+prog.variables|Which name is valid as a Python variable?|total_score|2score|total-score|class|0|Identifiers may contain underscores but cannot start with a digit or be reserved keywords.
+prog.operators|What is 2 + 3 * 4?|24|14|20|9|1|Multiplication is evaluated before addition.
+prog.operators|What is (2 + 3) * 4?|14|24|20|12|2|Parentheses make the addition occur first.
+prog.operators|What does 17 // 5 evaluate to?|3|2|3.4|4|0|Floor division returns the integer quotient for these positive integers.
+prog.operators|What does 8 > 5 evaluate to?|True|False|5|8|0|Eight is greater than five.
+prog.operators|What is the result of not (4 == 4)?|False|True|None|4|0|The equality is true and logical not reverses it.
+prog.conditions|A score is 50 and passing requires score >= 50. What happens?|The score becomes zero|The passing condition is true|The passing condition is false|Python raises a syntax error|1|Greater-than-or-equal includes the boundary value.
+prog.conditions|If x is 3, is x > 10 true?|No|Yes|Only in a function|Only on Windows|0|Three is not greater than ten.
+prog.conditions|An if condition is true and an elif condition is also true. Which branch executes?|Only the if branch|Both branches|Only elif|Only else|0|An if-elif chain selects the first matching branch.
+prog.conditions|Which expression checks whether age is between 18 and 65 inclusive?|age < 18 and age > 65|18 <= age <= 65|age == 18 and age == 65|age > 65|1|The chained comparison includes both boundaries.
+prog.conditions|Why is indentation important inside a Python if statement?|It defines the statements belonging to the branch|It disables conditions|It changes all numbers to strings|It automatically creates functions|0|Python indentation determines block structure.
+prog.loops|How many iterations occur in for i in range(2, 6)?|6|4|5|3|1|The values are 2, 3, 4 and 5.
+prog.loops|A while loop starts with x = 0 and increments x by 1 while x < 3. What is x afterward?|3|0|4|2|0|The loop terminates when x reaches 3.
+prog.loops|Which statement skips the remainder of the current loop iteration?|def|continue|import|return|1|Continue proceeds to the next iteration.
+prog.loops|What is the sum of the values in range(4)?|4|10|3|6|3|The values 0, 1, 2 and 3 sum to 6.
+prog.loops|What can cause a while loop to run indefinitely?|Its condition is initially false|Its variable has a name|It contains one print statement|Its condition never becomes false and no exit occurs|3|A loop needs a terminating condition or another exit.
+prog.functions|A function returns x * 2. What does it return for x = 6?|8|12|6|36|1|Multiplying six by two produces twelve.
+prog.functions|What does a Python function return if execution reaches its end without an explicit return?|False|None|An empty string|0|1|Python implicitly returns None.
+prog.functions|Why use a function for repeated calculations?|To prevent testing|To guarantee faster hardware|To reuse one implementation|To avoid all variables|2|Functions reduce duplicated implementation.
+prog.functions|In def add(a, b), what are a and b?|Exceptions|Return values|Parameters|Modules|2|Parameters name the inputs in a function definition.
+prog.functions|A function calculates a value but never prints it. How can the caller obtain it?|Delete its parameters|Return the value and assign the call result|Restart Python|Use a comment|1|Returning a value makes it available to the caller.
+prog.collections|What is [10, 20, 30][1]?|30|10|1|20|3|Index one selects the second list element.
+prog.collections|What does len([4, 5, 6]) return?|3|15|2|6|0|The list contains three elements.
+prog.collections|What is the value of {'a': 9}['a']?|0|9|'a'|None|1|The key a maps to the integer nine.
+prog.collections|How many elements are in the set {1, 1, 2, 3}?|2|3|4|1|1|Duplicate set elements collapse into one element.
+prog.collections|Which operation adds a value to the end of a Python list named items?|items.clear()|items.append(value)|items.remove(value)|items.keys(value)|1|Append adds one element at the end of a list.
+prog.debugging|What exception does Python raise for 10 / 0?|KeyError|NameError|IndexError|ZeroDivisionError|3|Division by zero raises ZeroDivisionError.
+prog.debugging|A program adds prices but subtracts tax when it should add tax. What kind of defect is this?|Syntax error|Indentation error|Import error|Logic error|3|The calculation implements the wrong behavior.
+prog.debugging|What is a useful first step when investigating an unexpected function result?|Randomly rewrite every file|Test a small input with a known expected result|Disable all error reporting|Remove the function name|1|A controlled input helps isolate incorrect behavior.
+prog.debugging|Why rerun existing tests after correcting a defect?|To hide failures|To detect regressions introduced by the fix|To increase the number of bugs|To remove expected results|1|Regression tests check that existing behavior remains correct.
+prog.debugging|Accessing index 5 of a three-element list raises which exception?|NameError|IndexError|SyntaxError|ZeroDivisionError|1|Index five is outside the valid list index range.

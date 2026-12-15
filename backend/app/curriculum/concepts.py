@@ -117,6 +117,60 @@ CURRICULA = {
 }
 
 
+PROGRAMMING_CONCEPTS = (
+    Concept(
+        "prog.basics",
+        "Programming Basics",
+        "Understand instructions, algorithms and program execution.",
+        (),
+    ),
+    Concept(
+        "prog.variables",
+        "Variables and Types",
+        "Store values and distinguish common Python data types.",
+        ("prog.basics",),
+    ),
+    Concept(
+        "prog.operators",
+        "Operators",
+        "Evaluate arithmetic, comparison and logical expressions.",
+        ("prog.variables",),
+    ),
+    Concept(
+        "prog.conditions",
+        "Conditionals",
+        "Control program decisions using conditional statements.",
+        ("prog.operators",),
+    ),
+    Concept(
+        "prog.loops",
+        "Loops",
+        "Repeat instructions using for and while loops.",
+        ("prog.conditions",),
+    ),
+    Concept(
+        "prog.functions",
+        "Functions",
+        "Organize reusable behavior using functions.",
+        ("prog.variables", "prog.conditions"),
+    ),
+    Concept(
+        "prog.collections",
+        "Collections",
+        "Organize values using lists, dictionaries and sets.",
+        ("prog.variables", "prog.loops"),
+    ),
+    Concept(
+        "prog.debugging",
+        "Debugging",
+        "Identify, investigate and correct programming errors.",
+        ("prog.functions", "prog.collections"),
+    ),
+)
+
+CURRICULA["programming"] = PROGRAMMING_CONCEPTS
+
+
 def get_concepts(topic_id: str) -> tuple[Concept, ...]:
     if topic_id not in CURRICULA:
         raise KeyError(f"Unknown curriculum: {topic_id}")

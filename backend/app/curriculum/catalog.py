@@ -20,6 +20,15 @@ TOPICS = (
 )
 
 
+TOPICS += (
+    Topic(
+        id="programming",
+        title="Programming",
+        description="Learn foundational programming with Python.",
+    ),
+)
+
+
 def list_topics() -> list[Topic]:
     return list(TOPICS)
 
