@@ -1,0 +1,230 @@
+{
+  "source_commit": "c69571afad12de7e09d0425c53627c82eb919a29",
+  "source": "backend/app/curriculum/lesson_bank.txt",
+  "lessons": [
+    {
+      "concept_id": "linux.os",
+      "topic_id": "linux-fundamentals",
+      "title": "Operating System Basics",
+      "explanation": "An operating system manages hardware resources and provides services that applications use to run.",
+      "key_points": [
+        "The kernel is the central component of an operating system.",
+        "The operating system manages memory, processes and devices.",
+        "Applications normally access hardware through operating system interfaces."
+      ],
+      "example": "When a text editor opens a file, it requests filesystem services from the operating system.",
+      "practice_question": "Why do applications need an operating system to manage hardware resources?",
+      "hint": "Consider what happens when several programs need memory at the same time."
+    },
+    {
+      "concept_id": "linux.shell",
+      "topic_id": "linux-fundamentals",
+      "title": "Shell Basics",
+      "explanation": "A shell is a command interpreter that allows users to interact with an operating system through commands and scripts.",
+      "key_points": [
+        "Bash is a commonly used Linux shell.",
+        "A terminal provides an interface through which a shell can be used.",
+        "A pipeline connects the standard output of one command to the standard input of another."
+      ],
+      "example": "The command ls followed by a pipe and wc -l counts the output lines produced by ls.",
+      "practice_question": "How does a shell differ from the Linux kernel?",
+      "hint": "Think about which component interprets commands and which manages system resources."
+    },
+    {
+      "concept_id": "linux.filesystem",
+      "topic_id": "linux-fundamentals",
+      "title": "Filesystem",
+      "explanation": "The Linux filesystem organizes files and directories into a hierarchical structure beginning at the root directory.",
+      "key_points": [
+        "The root directory is represented by /.",
+        "An absolute path begins at the root directory.",
+        "A relative path is interpreted from the current working directory."
+      ],
+      "example": "If the working directory is /home/student, the relative path notes.txt refers to /home/student/notes.txt.",
+      "practice_question": "How would you express a file location independently of your current working directory?",
+      "hint": "Consider where an absolute path begins."
+    },
+    {
+      "concept_id": "linux.commands",
+      "topic_id": "linux-fundamentals",
+      "title": "Core Commands",
+      "explanation": "Linux commands perform operations such as displaying directories, changing locations and creating files or directories.",
+      "key_points": [
+        "pwd displays the current working directory.",
+        "ls lists directory entries.",
+        "mkdir creates directories and cd changes the shell working directory."
+      ],
+      "example": "Use mkdir practice to create a directory and cd practice to enter it.",
+      "practice_question": "Which commands would you use to create a directory and confirm your location after entering it?",
+      "hint": "Separate directory creation, navigation and location inspection into three operations."
+    },
+    {
+      "concept_id": "linux.users",
+      "topic_id": "linux-fundamentals",
+      "title": "Users and Groups",
+      "explanation": "Linux identifies users and groups using numeric identifiers that help determine ownership and access permissions.",
+      "key_points": [
+        "A UID identifies a user account.",
+        "A GID identifies a group.",
+        "The root account conventionally has UID 0 and elevated privileges."
+      ],
+      "example": "The id command displays user and group identifiers associated with an account.",
+      "practice_question": "Why can two users have different access to the same file?",
+      "hint": "Think about ownership, group membership and permissions."
+    },
+    {
+      "concept_id": "linux.permissions",
+      "topic_id": "linux-fundamentals",
+      "title": "File Permissions",
+      "explanation": "Linux permission bits describe read, write and execute access for the owner, group and others.",
+      "key_points": [
+        "Read, write and execute have numeric values 4, 2 and 1 respectively.",
+        "For directories, read permits listing entries while execute permits traversal, subject to other access controls.",
+        "chmod 750 sets the basic permission bits to rwx for the owner, r-x for the group and --- for others."
+      ],
+      "example": "chmod 640 notes.txt sets owner read/write, group read and no other permission bits. Privileged access and additional controls can affect effective access.",
+      "practice_question": "What basic permission bits would chmod 754 assign to each category?",
+      "hint": "Split each octal digit into its read, write and execute values."
+    },
+    {
+      "concept_id": "linux.processes",
+      "topic_id": "linux-fundamentals",
+      "title": "Process Management",
+      "explanation": "A process is an executing program instance with its own identity and associated operating system resources.",
+      "key_points": [
+        "A PID identifies a process within its PID namespace.",
+        "The ps command displays information about selected processes.",
+        "SIGTERM requests termination and can be handled or ignored by a process."
+      ],
+      "example": "Use ps to inspect running processes before deciding whether a process needs attention.",
+      "practice_question": "Why is it important to identify a process before attempting to stop it?",
+      "hint": "Consider what could happen if you selected an unrelated process."
+    },
+    {
+      "concept_id": "linux.administration",
+      "topic_id": "linux-fundamentals",
+      "title": "System Administration",
+      "explanation": "Linux administration involves managing system resources, accounts, services and configuration while maintaining reliability and security.",
+      "key_points": [
+        "sudo executes permitted commands as another user, commonly root.",
+        "df reports filesystem space usage.",
+        "Backups and tested recovery procedures help reduce the impact of failures."
+      ],
+      "example": "An administrator can use df -h to inspect filesystem capacity before investigating a storage warning.",
+      "practice_question": "What should an administrator check before making a significant configuration change?",
+      "hint": "Consider how you would verify the current state and recover if the change fails."
+    },
+    {
+      "concept_id": "net.basics",
+      "topic_id": "networking-fundamentals",
+      "title": "Network Fundamentals",
+      "explanation": "A computer network connects devices so they can exchange information using agreed communication protocols.",
+      "key_points": [
+        "A LAN connects devices within a relatively limited area.",
+        "Protocols define rules for communication.",
+        "Network communication may involve switches, routers and wireless access points."
+      ],
+      "example": "Two computers connected to the same local network may exchange data when their configuration and access rules permit it.",
+      "practice_question": "Why do communicating devices need shared protocols?",
+      "hint": "Think about how a receiver interprets information sent by another device."
+    },
+    {
+      "concept_id": "net.ip",
+      "topic_id": "networking-fundamentals",
+      "title": "IP Addressing",
+      "explanation": "Internet Protocol addresses identify network interfaces and support the delivery of packets across IP networks.",
+      "key_points": [
+        "IPv4 addresses contain 32 bits.",
+        "IPv6 addresses contain 128 bits.",
+        "The IPv4 address 127.0.0.1 is commonly used for local loopback communication."
+      ],
+      "example": "192.0.2.10 is an IPv4 documentation address, while 2001:db8::10 is an IPv6 documentation address.",
+      "practice_question": "How does an IPv6 address differ from an IPv4 address in size?",
+      "hint": "Compare the number of bits used by each protocol."
+    },
+    {
+      "concept_id": "net.subnet",
+      "topic_id": "networking-fundamentals",
+      "title": "Subnetting",
+      "explanation": "Subnetting divides IP address space into prefixes that describe network boundaries and address ranges.",
+      "key_points": [
+        "An IPv4 /24 prefix contains 24 network bits.",
+        "An IPv4 /24 contains 256 total addresses.",
+        "A /24 IPv4 subnet mask is 255.255.255.0."
+      ],
+      "example": "The documentation network 192.0.2.0/24 contains addresses from 192.0.2.0 through 192.0.2.255. Conventional host assignments exclude its network and broadcast addresses.",
+      "practice_question": "How many total addresses are contained in an IPv4 /26 prefix?",
+      "hint": "Subtract the prefix length from 32 and calculate two raised to the remaining bit count."
+    },
+    {
+      "concept_id": "net.transport",
+      "topic_id": "networking-fundamentals",
+      "title": "TCP and UDP",
+      "explanation": "TCP and UDP are transport protocols that provide different communication properties to applications.",
+      "key_points": [
+        "TCP provides a reliable ordered byte stream while a connection remains functional.",
+        "UDP provides datagrams without built-in delivery or ordering guarantees.",
+        "UDP has lower protocol overhead, but application performance depends on network conditions and design."
+      ],
+      "example": "A file transfer may use TCP for reliable delivery, while a real-time application may use UDP with application-level loss handling.",
+      "practice_question": "Why might a real-time application tolerate packet loss rather than wait for retransmission?",
+      "hint": "Consider whether delayed information remains useful to the application."
+    },
+    {
+      "concept_id": "net.ports",
+      "topic_id": "networking-fundamentals",
+      "title": "Network Ports",
+      "explanation": "Transport-layer ports help identify communication endpoints and distinguish services using the same IP address.",
+      "key_points": [
+        "TCP and UDP each have a separate 16-bit port number space.",
+        "HTTPS commonly uses port 443, including UDP 443 for HTTP/3.",
+        "SSH commonly uses TCP port 22, while DNS commonly uses TCP or UDP port 53."
+      ],
+      "example": "A client can connect to an HTTPS service on TCP port 443 while an SSH service uses TCP port 22 on the same server.",
+      "practice_question": "Why can one server provide several network services through a single IP address?",
+      "hint": "Consider how transport protocols distinguish communication endpoints."
+    },
+    {
+      "concept_id": "net.dns",
+      "topic_id": "networking-fundamentals",
+      "title": "DNS",
+      "explanation": "The Domain Name System is a distributed naming system that stores and retrieves information associated with domain names.",
+      "key_points": [
+        "An A record contains an IPv4 address.",
+        "An AAAA record contains an IPv6 address.",
+        "DNS commonly uses port 53 over UDP or TCP, while encrypted DNS mechanisms also exist."
+      ],
+      "example": "A hypothetical example.com configuration could contain an A record for 192.0.2.10 and an AAAA record for 2001:db8::10.",
+      "practice_question": "Which record type would an administrator configure to publish an IPv6 address?",
+      "hint": "Think about the DNS record type associated with 128-bit addresses."
+    },
+    {
+      "concept_id": "net.routing",
+      "topic_id": "networking-fundamentals",
+      "title": "Routing",
+      "explanation": "Routing determines how IP packets are forwarded toward their destinations using routing information.",
+      "key_points": [
+        "Routers forward packets between IP networks.",
+        "A default route provides a forwarding choice when no more specific route matches.",
+        "IP route selection uses longest-prefix matching before relevant tie-breaking rules."
+      ],
+      "example": "A destination matching both a /16 and a /24 route normally uses the more specific /24 route.",
+      "practice_question": "Why might a router prefer a specific network route over a default route?",
+      "hint": "Compare how precisely each route describes the destination."
+    },
+    {
+      "concept_id": "net.troubleshooting",
+      "topic_id": "networking-fundamentals",
+      "title": "Network Troubleshooting",
+      "explanation": "Network troubleshooting systematically identifies communication failures by examining configuration, connectivity and service behavior.",
+      "key_points": [
+        "ip addr displays interface address information on Linux systems with iproute2.",
+        "ping can test ICMP echo reachability, but blocked replies do not necessarily mean a host is offline.",
+        "nslookup can help investigate DNS resolution."
+      ],
+      "example": "If a service fails by hostname but works by IP address, DNS configuration is one possible cause worth investigating.",
+      "practice_question": "How would you distinguish a name resolution problem from a basic connectivity problem?",
+      "hint": "Compare tests using a hostname with tests using an IP address."
+    }
+  ]
+}
