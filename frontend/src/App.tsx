@@ -1,10 +1,10 @@
 import { SynapseLogo } from './components/ui/SynapseLogo'
-import { useEffect, useRef, useState } from 'react'
+import { WorkspaceErrorBoundary } from './components/ui/WorkspaceErrorBoundary'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { KnowledgeCore } from './components/ui/KnowledgeCore'
 import { WorkflowIllustration } from './components/ui/LearningIllustration'
 import { SubjectLibrary } from './features/topics/SubjectLibrary'
-import { LiveDiagnosticWorkflow } from './features/diagnostics/LiveDiagnosticWorkflow'
-import { LessonReader } from './features/learning-library/LessonReader'
+
 import {
   curriculum,
   resolveCurriculumTopic,
@@ -13,6 +13,44 @@ import {
 import type { Topic } from './types/api'
 import './App.css'
 import './styles/brand.css'
+
+const LazyLessonReader = lazy(() =>
+  import('./features/learning-library/LessonReader').then((module) => ({
+    default: module.LessonReader,
+  })),
+)
+
+const LazyLiveDiagnosticWorkflow = lazy(() =>
+  import('./features/diagnostics/LiveDiagnosticWorkflow').then((module) => ({
+    default: module.LiveDiagnosticWorkflow,
+  })),
+)
+
+function WorkspaceLoading({
+  mode,
+  onExit,
+}: {
+  mode: 'learning' | 'assessment'
+  onExit: () => void
+}) {
+  return (
+    <section className="workspace-loading" aria-label="Loading workspace">
+      <div role="status" aria-live="polite">
+        <span className="workspace-loading-indicator" aria-hidden="true" />
+
+        <p className="eyebrow">SYNAPSE LEARNING INTELLIGENCE</p>
+
+        <h2>{mode === 'learning' ? 'Preparing your lessons' : 'Preparing your assessment'}</h2>
+
+        <p>Loading your learning workspace.</p>
+      </div>
+
+      <button className="secondary-button" type="button" onClick={onExit}>
+        Return to workspace
+      </button>
+    </section>
+  )
+}
 
 const stages = [
   ['01', 'Diagnose', 'Discover gaps in your understanding.'],
@@ -107,22 +145,42 @@ function App() {
 
       <main id="main" className="main-content" ref={mainRef} tabIndex={-1}>
         {learningTopic && learningCurriculumId ? (
-          <LessonReader
-            key={learningTopic.id}
-            topicId={learningCurriculumId}
+          <WorkspaceErrorBoundary
+            key={`learning:${learningTopic.id}`}
+            mode="learning"
             onExit={() => setLearningTopic(null)}
-            onAssessment={() => {
-              setActiveTopic(learningTopic)
-              setLearningTopic(null)
-            }}
-          />
+          >
+            <Suspense
+              fallback={<WorkspaceLoading mode="learning" onExit={() => setLearningTopic(null)} />}
+            >
+              <LazyLessonReader
+                key={learningTopic.id}
+                topicId={learningCurriculumId}
+                onExit={() => setLearningTopic(null)}
+                onAssessment={() => {
+                  setActiveTopic(learningTopic)
+                  setLearningTopic(null)
+                }}
+              />
+            </Suspense>
+          </WorkspaceErrorBoundary>
         ) : activeTopic ? (
-          <LiveDiagnosticWorkflow
-            key={activeTopic.id}
-            topicId={activeTopic.id}
-            topicTitle={activeTopic.title}
+          <WorkspaceErrorBoundary
+            key={`assessment:${activeTopic.id}`}
+            mode="assessment"
             onExit={() => setActiveTopic(null)}
-          />
+          >
+            <Suspense
+              fallback={<WorkspaceLoading mode="assessment" onExit={() => setActiveTopic(null)} />}
+            >
+              <LazyLiveDiagnosticWorkflow
+                key={activeTopic.id}
+                topicId={activeTopic.id}
+                topicTitle={activeTopic.title}
+                onExit={() => setActiveTopic(null)}
+              />
+            </Suspense>
+          </WorkspaceErrorBoundary>
         ) : (
           <>
             <section className="hero" aria-labelledby="hero-title">

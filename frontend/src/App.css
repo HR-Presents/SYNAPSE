@@ -561,3 +561,130 @@
     width: 100%;
   }
 }
+
+.workspace-loading {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 24px;
+  min-height: 420px;
+  padding: 48px 24px;
+  text-align: center;
+}
+
+.workspace-loading > [role='status'] {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+}
+
+.workspace-loading h2 {
+  margin: 0;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 400;
+}
+
+.workspace-loading p {
+  margin: 0;
+}
+
+.workspace-loading-indicator {
+  display: block;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 10px;
+  border: 3px solid #e5dced;
+  border-top-color: #79649d;
+  border-radius: 50%;
+  animation: workspace-loading-spin 900ms linear infinite;
+}
+
+@keyframes workspace-loading-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.motion-paused .workspace-loading-indicator {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workspace-loading-indicator {
+    animation: none;
+  }
+}
+
+.workspace-recovery {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 28px;
+  min-height: 420px;
+  padding: 48px 24px;
+  text-align: center;
+}
+
+.workspace-recovery-content {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  max-width: 620px;
+}
+
+.workspace-recovery-icon {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  color: #966747;
+  background: #f4e8db;
+  border: 1px solid #e6d4c3;
+  border-radius: 22px;
+}
+
+.workspace-recovery h2 {
+  margin: 0;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 400;
+}
+
+.workspace-recovery h2:focus-visible {
+  outline: 2px solid #79649d;
+  outline-offset: 6px;
+}
+
+.workspace-recovery p {
+  margin: 0;
+  line-height: 1.7;
+}
+
+.workspace-recovery-note {
+  font-size: 0.85rem;
+  color: #6d626f;
+}
+
+.workspace-recovery-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.workspace-recovery-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+
+@media (max-width: 520px) {
+  .workspace-recovery-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .workspace-recovery-actions button {
+    width: 100%;
+  }
+}

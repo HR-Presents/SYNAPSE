@@ -88,6 +88,8 @@ async function openAssessment(domain: RegExp = /linux fundamentals/i) {
     }),
   )
 
+  await screen.findByRole('region', { name: 'Live diagnostic workspace' }, { timeout: 5000 })
+
   return user
 }
 

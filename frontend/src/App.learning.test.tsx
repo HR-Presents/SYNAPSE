@@ -16,6 +16,8 @@ async function openLearning(domain: RegExp = /linux fundamentals/i) {
     }),
   )
 
+  await screen.findByRole('region', { name: 'Learning workspace' }, { timeout: 5000 })
+
   return user
 }
 
@@ -81,9 +83,7 @@ describe('Integrated learning workspace', () => {
     )
 
     expect(
-      screen.getByRole('region', {
-        name: 'Live diagnostic workspace',
-      }),
+      await screen.findByRole('region', { name: 'Live diagnostic workspace' }, { timeout: 5000 }),
     ).toBeInTheDocument()
 
     expect(screen.getByRole('button', { name: /begin live assessment/i })).toBeInTheDocument()
