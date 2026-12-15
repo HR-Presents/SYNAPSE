@@ -681,6 +681,341 @@ CURRICULA["machine-learning"] = (
 )
 
 
+CURRICULA["security-fundamentals"] = (
+    Concept("sec.cia", "CIA triad", "Understand cia triad and its applications.", ()),
+    Concept("sec.risks", "Risk", "Understand risk and its applications.", ("sec.cia",)),
+    Concept(
+        "sec.auth",
+        "Authentication",
+        "Understand authentication and its applications.",
+        ("sec.risks",),
+    ),
+    Concept(
+        "sec.access",
+        "Authorization",
+        "Understand authorization and its applications.",
+        ("sec.auth",),
+    ),
+    Concept(
+        "sec.crypto",
+        "Encryption",
+        "Understand encryption and its applications.",
+        ("sec.access",),
+    ),
+    Concept(
+        "sec.hashing",
+        "Hashing",
+        "Understand hashing and its applications.",
+        ("sec.crypto",),
+    ),
+    Concept(
+        "sec.patching",
+        "Patch management",
+        "Understand patch management and its applications.",
+        ("sec.hashing",),
+    ),
+    Concept(
+        "sec.incident",
+        "Incident response",
+        "Understand incident response and its applications.",
+        ("sec.patching",),
+    ),
+)
+
+
+CURRICULA["network-security"] = (
+    Concept(
+        "nsec.boundaries",
+        "Trust boundaries",
+        "Understand trust boundaries and its applications.",
+        (),
+    ),
+    Concept(
+        "nsec.firewalls",
+        "Firewalls",
+        "Understand firewalls and its applications.",
+        ("nsec.boundaries",),
+    ),
+    Concept(
+        "nsec.segmentation",
+        "Segmentation",
+        "Understand segmentation and its applications.",
+        ("nsec.firewalls",),
+    ),
+    Concept(
+        "nsec.tls",
+        "TLS",
+        "Understand tls and its applications.",
+        ("nsec.segmentation",),
+    ),
+    Concept("nsec.vpn", "VPNs", "Understand vpns and its applications.", ("nsec.tls",)),
+    Concept(
+        "nsec.monitoring",
+        "Network monitoring",
+        "Understand network monitoring and its applications.",
+        ("nsec.vpn",),
+    ),
+    Concept(
+        "nsec.ids",
+        "Intrusion detection",
+        "Understand intrusion detection and its applications.",
+        ("nsec.monitoring",),
+    ),
+    Concept(
+        "nsec.response",
+        "Network incident response",
+        "Understand network incident response and its applications.",
+        ("nsec.ids",),
+    ),
+)
+
+
+CURRICULA["cloud-computing"] = (
+    Concept(
+        "cloud.models",
+        "Service models",
+        "Understand service models and its applications.",
+        (),
+    ),
+    Concept(
+        "cloud.compute",
+        "Cloud compute",
+        "Understand cloud compute and its applications.",
+        ("cloud.models",),
+    ),
+    Concept(
+        "cloud.storage",
+        "Cloud storage",
+        "Understand cloud storage and its applications.",
+        ("cloud.compute",),
+    ),
+    Concept(
+        "cloud.network",
+        "Cloud networking",
+        "Understand cloud networking and its applications.",
+        ("cloud.storage",),
+    ),
+    Concept(
+        "cloud.iam",
+        "Cloud identity",
+        "Understand cloud identity and its applications.",
+        ("cloud.network",),
+    ),
+    Concept(
+        "cloud.scaling",
+        "Scaling",
+        "Understand scaling and its applications.",
+        ("cloud.iam",),
+    ),
+    Concept(
+        "cloud.resilience",
+        "Resilience",
+        "Understand resilience and its applications.",
+        ("cloud.scaling",),
+    ),
+    Concept(
+        "cloud.cost",
+        "Cloud costs",
+        "Understand cloud costs and its applications.",
+        ("cloud.resilience",),
+    ),
+)
+
+
+CURRICULA["docker"] = (
+    Concept("docker.images", "Images", "Understand images and its applications.", ()),
+    Concept(
+        "docker.containers",
+        "Containers",
+        "Understand containers and its applications.",
+        ("docker.images",),
+    ),
+    Concept(
+        "docker.dockerfile",
+        "Dockerfiles",
+        "Understand dockerfiles and its applications.",
+        ("docker.containers",),
+    ),
+    Concept(
+        "docker.volumes",
+        "Volumes",
+        "Understand volumes and its applications.",
+        ("docker.dockerfile",),
+    ),
+    Concept(
+        "docker.networking",
+        "Container networking",
+        "Understand container networking and its applications.",
+        ("docker.volumes",),
+    ),
+    Concept(
+        "docker.compose",
+        "Compose",
+        "Understand compose and its applications.",
+        ("docker.networking",),
+    ),
+    Concept(
+        "docker.registry",
+        "Registries",
+        "Understand registries and its applications.",
+        ("docker.compose",),
+    ),
+    Concept(
+        "docker.security",
+        "Container security",
+        "Understand container security and its applications.",
+        ("docker.registry",),
+    ),
+)
+
+
+CURRICULA["ci-cd"] = (
+    Concept(
+        "cicd.versioning",
+        "Version control",
+        "Understand version control and its applications.",
+        (),
+    ),
+    Concept(
+        "cicd.ci",
+        "Continuous integration",
+        "Understand continuous integration and its applications.",
+        ("cicd.versioning",),
+    ),
+    Concept(
+        "cicd.builds",
+        "Build automation",
+        "Understand build automation and its applications.",
+        ("cicd.ci",),
+    ),
+    Concept(
+        "cicd.tests",
+        "Automated testing",
+        "Understand automated testing and its applications.",
+        ("cicd.builds",),
+    ),
+    Concept(
+        "cicd.artifacts",
+        "Artifacts",
+        "Understand artifacts and its applications.",
+        ("cicd.tests",),
+    ),
+    Concept(
+        "cicd.delivery",
+        "Continuous delivery",
+        "Understand continuous delivery and its applications.",
+        ("cicd.artifacts",),
+    ),
+    Concept(
+        "cicd.deployment",
+        "Deployment",
+        "Understand deployment and its applications.",
+        ("cicd.delivery",),
+    ),
+    Concept(
+        "cicd.rollback",
+        "Rollback",
+        "Understand rollback and its applications.",
+        ("cicd.deployment",),
+    ),
+)
+
+
+CURRICULA["economics"] = (
+    Concept(
+        "econ.scarcity", "Scarcity", "Understand scarcity and its applications.", ()
+    ),
+    Concept(
+        "econ.opportunity",
+        "Opportunity cost",
+        "Understand opportunity cost and its applications.",
+        ("econ.scarcity",),
+    ),
+    Concept(
+        "econ.demand",
+        "Demand",
+        "Understand demand and its applications.",
+        ("econ.opportunity",),
+    ),
+    Concept(
+        "econ.supply",
+        "Supply",
+        "Understand supply and its applications.",
+        ("econ.demand",),
+    ),
+    Concept(
+        "econ.equilibrium",
+        "Market equilibrium",
+        "Understand market equilibrium and its applications.",
+        ("econ.supply",),
+    ),
+    Concept(
+        "econ.elasticity",
+        "Elasticity",
+        "Understand elasticity and its applications.",
+        ("econ.equilibrium",),
+    ),
+    Concept(
+        "econ.inflation",
+        "Inflation",
+        "Understand inflation and its applications.",
+        ("econ.elasticity",),
+    ),
+    Concept(
+        "econ.gdp", "GDP", "Understand gdp and its applications.", ("econ.inflation",)
+    ),
+)
+
+
+CURRICULA["business-fundamentals"] = (
+    Concept(
+        "biz.value",
+        "Value proposition",
+        "Understand value proposition and its applications.",
+        (),
+    ),
+    Concept(
+        "biz.market",
+        "Market research",
+        "Understand market research and its applications.",
+        ("biz.value",),
+    ),
+    Concept(
+        "biz.model",
+        "Business model",
+        "Understand business model and its applications.",
+        ("biz.market",),
+    ),
+    Concept(
+        "biz.revenue",
+        "Revenue",
+        "Understand revenue and its applications.",
+        ("biz.model",),
+    ),
+    Concept(
+        "biz.costs", "Costs", "Understand costs and its applications.", ("biz.revenue",)
+    ),
+    Concept(
+        "biz.profit",
+        "Profit",
+        "Understand profit and its applications.",
+        ("biz.costs",),
+    ),
+    Concept(
+        "biz.cashflow",
+        "Cash flow",
+        "Understand cash flow and its applications.",
+        ("biz.profit",),
+    ),
+    Concept(
+        "biz.operations",
+        "Operations",
+        "Understand operations and its applications.",
+        ("biz.cashflow",),
+    ),
+)
+
+
 def get_concepts(topic_id: str) -> tuple[Concept, ...]:
     if topic_id not in CURRICULA:
         raise KeyError(f"Unknown curriculum: {topic_id}")

@@ -105,6 +105,61 @@ TOPICS += (
 )
 
 
+TOPICS += (
+    Topic(
+        id="security-fundamentals",
+        title="Security Fundamentals",
+        description="Beginner foundations of Security Fundamentals",
+    ),
+)
+
+
+TOPICS += (
+    Topic(
+        id="network-security",
+        title="Network Security",
+        description="Beginner foundations of Network Security",
+    ),
+)
+
+
+TOPICS += (
+    Topic(
+        id="cloud-computing",
+        title="Cloud Computing",
+        description="Beginner foundations of Cloud Computing",
+    ),
+)
+
+
+TOPICS += (
+    Topic(id="docker", title="Docker", description="Beginner foundations of Docker"),
+)
+
+
+TOPICS += (
+    Topic(id="ci-cd", title="CI/CD", description="Beginner foundations of CI/CD"),
+)
+
+
+TOPICS += (
+    Topic(
+        id="economics",
+        title="Economics",
+        description="Beginner foundations of Economics",
+    ),
+)
+
+
+TOPICS += (
+    Topic(
+        id="business-fundamentals",
+        title="Business Fundamentals",
+        description="Beginner foundations of Business Fundamentals",
+    ),
+)
+
+
 def list_topics() -> list[Topic]:
     return list(TOPICS)
 
