@@ -4,6 +4,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { KnowledgeCore } from './components/ui/KnowledgeCore'
 import { WorkflowIllustration } from './components/ui/LearningIllustration'
 import { SubjectLibrary } from './features/topics/SubjectLibrary'
+import { getStudySummary } from './features/learning-library/study-summary'
 
 import {
   curriculum,
@@ -66,6 +67,7 @@ function App() {
   const [learningTopic, setLearningTopic] = useState<Topic | null>(null)
 
   const workspaceActive = Boolean(activeTopic || learningTopic)
+  const studySummary = selectedTopic ? getStudySummary(selectedTopic.id) : null
 
   const learningCurriculumId = learningTopic ? resolveCurriculumTopic(learningTopic.id) : undefined
 
@@ -244,6 +246,39 @@ function App() {
                     </p>
                   </div>
 
+                  {studySummary?.started && (
+                    <div className="returning-learner">
+                      <p className="eyebrow">YOUR SAVED PROGRESS</p>
+
+                      <div className="returning-learner-heading">
+                        <strong>
+                          {studySummary.finished
+                            ? 'Course completed'
+                            : 'Continue your learning journey'}
+                        </strong>
+
+                        <strong>{studySummary.percentage}%</strong>
+                      </div>
+
+                      <progress
+                        value={studySummary.completed}
+                        max={studySummary.total}
+                        aria-label="Saved subject progress"
+                      />
+
+                      <p>
+                        {studySummary.completed} of {studySummary.total} lessons completed
+                      </p>
+
+                      <p>Last opened: {studySummary.currentConcept}</p>
+
+                      <small>
+                        Study progress is saved on this device. Verified mastery is measured
+                        separately.
+                      </small>
+                    </div>
+                  )}
+
                   <div className="selection-actions">
                     <button
                       className="secondary-button"
@@ -264,7 +299,11 @@ function App() {
                         }
                       }}
                     >
-                      Learn from scratch
+                      {studySummary?.finished
+                        ? 'Review lessons'
+                        : studySummary?.started
+                          ? 'Resume learning'
+                          : 'Learn from scratch'}
                     </button>
 
                     <button

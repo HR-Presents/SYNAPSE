@@ -688,3 +688,55 @@
     width: 100%;
   }
 }
+
+/* Persistent learner experience */
+
+.returning-learner {
+  display: grid;
+  flex: 1 1 100%;
+  gap: 10px;
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid #ded5e8;
+  border-radius: 18px;
+  background: #f7f3fb;
+  color: #302b38;
+}
+
+.returning-learner-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.returning-learner-heading strong:last-child {
+  color: #79649d;
+  font-size: 1.5rem;
+}
+
+.returning-learner progress {
+  width: 100%;
+  height: 9px;
+  accent-color: #79649d;
+}
+
+.returning-learner p {
+  margin: 0;
+}
+
+.returning-learner small {
+  color: #655c70;
+  line-height: 1.6;
+}
+
+.selection-panel:has(.returning-learner) {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 600px) {
+  .returning-learner {
+    padding: 16px;
+  }
+}
