@@ -439,6 +439,248 @@ CURRICULA["statistics"] = (
 )
 
 
+CURRICULA["physics"] = (
+    Concept("phys.motion", "Motion", "Understand motion and its applications.", ()),
+    Concept(
+        "phys.acceleration",
+        "Acceleration",
+        "Understand acceleration and its applications.",
+        ("phys.motion",),
+    ),
+    Concept(
+        "phys.forces",
+        "Forces",
+        "Understand forces and its applications.",
+        ("phys.acceleration",),
+    ),
+    Concept(
+        "phys.energy",
+        "Energy",
+        "Understand energy and its applications.",
+        ("phys.forces",),
+    ),
+    Concept(
+        "phys.momentum",
+        "Momentum",
+        "Understand momentum and its applications.",
+        ("phys.energy",),
+    ),
+    Concept(
+        "phys.waves",
+        "Waves",
+        "Understand waves and its applications.",
+        ("phys.momentum",),
+    ),
+    Concept(
+        "phys.electricity",
+        "Electric circuits",
+        "Understand electric circuits and its applications.",
+        ("phys.waves",),
+    ),
+    Concept(
+        "phys.thermal",
+        "Thermal physics",
+        "Understand thermal physics and its applications.",
+        ("phys.electricity",),
+    ),
+)
+
+
+CURRICULA["chemistry"] = (
+    Concept("chem.atoms", "Atoms", "Understand atoms and its applications.", ()),
+    Concept(
+        "chem.periodic",
+        "Periodic table",
+        "Understand periodic table and its applications.",
+        ("chem.atoms",),
+    ),
+    Concept(
+        "chem.bonding",
+        "Chemical bonding",
+        "Understand chemical bonding and its applications.",
+        ("chem.periodic",),
+    ),
+    Concept(
+        "chem.reactions",
+        "Chemical reactions",
+        "Understand chemical reactions and its applications.",
+        ("chem.bonding",),
+    ),
+    Concept(
+        "chem.moles",
+        "Amount of substance",
+        "Understand amount of substance and its applications.",
+        ("chem.reactions",),
+    ),
+    Concept(
+        "chem.solutions",
+        "Solutions",
+        "Understand solutions and its applications.",
+        ("chem.moles",),
+    ),
+    Concept(
+        "chem.acids",
+        "Acids and bases",
+        "Understand acids and bases and its applications.",
+        ("chem.solutions",),
+    ),
+    Concept(
+        "chem.rates",
+        "Reaction rates",
+        "Understand reaction rates and its applications.",
+        ("chem.acids",),
+    ),
+)
+
+
+CURRICULA["biology"] = (
+    Concept("bio.cells", "Cells", "Understand cells and its applications.", ()),
+    Concept(
+        "bio.membranes",
+        "Cell membranes",
+        "Understand cell membranes and its applications.",
+        ("bio.cells",),
+    ),
+    Concept(
+        "bio.metabolism",
+        "Metabolism",
+        "Understand metabolism and its applications.",
+        ("bio.membranes",),
+    ),
+    Concept(
+        "bio.dna", "DNA", "Understand dna and its applications.", ("bio.metabolism",)
+    ),
+    Concept(
+        "bio.inheritance",
+        "Inheritance",
+        "Understand inheritance and its applications.",
+        ("bio.dna",),
+    ),
+    Concept(
+        "bio.evolution",
+        "Evolution",
+        "Understand evolution and its applications.",
+        ("bio.inheritance",),
+    ),
+    Concept(
+        "bio.ecology",
+        "Ecology",
+        "Understand ecology and its applications.",
+        ("bio.evolution",),
+    ),
+    Concept(
+        "bio.homeostasis",
+        "Homeostasis",
+        "Understand homeostasis and its applications.",
+        ("bio.ecology",),
+    ),
+)
+
+
+CURRICULA["ai-fundamentals"] = (
+    Concept(
+        "ai.basics",
+        "Artificial intelligence",
+        "Understand artificial intelligence and its applications.",
+        (),
+    ),
+    Concept(
+        "ai.rules",
+        "Rule-based systems",
+        "Understand rule-based systems and its applications.",
+        ("ai.basics",),
+    ),
+    Concept(
+        "ai.learning",
+        "Learning from data",
+        "Understand learning from data and its applications.",
+        ("ai.rules",),
+    ),
+    Concept(
+        "ai.search",
+        "Search and planning",
+        "Understand search and planning and its applications.",
+        ("ai.learning",),
+    ),
+    Concept(
+        "ai.nlp",
+        "Natural language processing",
+        "Understand natural language processing and its applications.",
+        ("ai.search",),
+    ),
+    Concept(
+        "ai.vision",
+        "Computer vision",
+        "Understand computer vision and its applications.",
+        ("ai.nlp",),
+    ),
+    Concept(
+        "ai.generative",
+        "Generative AI",
+        "Understand generative ai and its applications.",
+        ("ai.vision",),
+    ),
+    Concept(
+        "ai.responsibility",
+        "Responsible AI",
+        "Understand responsible ai and its applications.",
+        ("ai.generative",),
+    ),
+)
+
+
+CURRICULA["machine-learning"] = (
+    Concept(
+        "ml.features",
+        "Features and labels",
+        "Understand features and labels and its applications.",
+        (),
+    ),
+    Concept(
+        "ml.supervised",
+        "Supervised learning",
+        "Understand supervised learning and its applications.",
+        ("ml.features",),
+    ),
+    Concept(
+        "ml.unsupervised",
+        "Unsupervised learning",
+        "Understand unsupervised learning and its applications.",
+        ("ml.supervised",),
+    ),
+    Concept(
+        "ml.regression",
+        "Regression",
+        "Understand regression and its applications.",
+        ("ml.unsupervised",),
+    ),
+    Concept(
+        "ml.classification",
+        "Classification",
+        "Understand classification and its applications.",
+        ("ml.regression",),
+    ),
+    Concept(
+        "ml.validation",
+        "Model validation",
+        "Understand model validation and its applications.",
+        ("ml.classification",),
+    ),
+    Concept(
+        "ml.overfitting",
+        "Overfitting",
+        "Understand overfitting and its applications.",
+        ("ml.validation",),
+    ),
+    Concept(
+        "ml.metrics",
+        "Evaluation metrics",
+        "Understand evaluation metrics and its applications.",
+        ("ml.overfitting",),
+    ),
+)
+
+
 def get_concepts(topic_id: str) -> tuple[Concept, ...]:
     if topic_id not in CURRICULA:
         raise KeyError(f"Unknown curriculum: {topic_id}")

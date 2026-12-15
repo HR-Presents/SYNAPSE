@@ -188,3 +188,123 @@ stat.sampling.q3|3|stat_sampling_3|Sampling misunderstanding 3|Sampling selects 
 stat.correlation.q1|1|stat_correlation_1|Correlation misunderstanding 1|Correlation describes statistical association between variables. Consider confounding factors before making causal claims.
 stat.correlation.q2|2|stat_correlation_2|Correlation misunderstanding 2|Correlation describes statistical association between variables. Consider confounding factors before making causal claims.
 stat.correlation.q3|1|stat_correlation_3|Correlation misunderstanding 3|Correlation describes statistical association between variables. Consider confounding factors before making causal claims.
+phys.motion.q1|1|phys_motion_1|Motion misunderstanding 1|Velocity describes displacement per unit time with direction. Distinguish displacement from distance.
+phys.motion.q2|1|phys_motion_2|Motion misunderstanding 2|Velocity describes displacement per unit time with direction. Distinguish displacement from distance.
+phys.motion.q3|3|phys_motion_3|Motion misunderstanding 3|Velocity describes displacement per unit time with direction. Distinguish displacement from distance.
+phys.acceleration.q1|3|phys_acceleration_1|Acceleration misunderstanding 1|Acceleration is the rate of change of velocity. Divide velocity change by elapsed time for average acceleration.
+phys.acceleration.q2|0|phys_acceleration_2|Acceleration misunderstanding 2|Acceleration is the rate of change of velocity. Divide velocity change by elapsed time for average acceleration.
+phys.acceleration.q3|2|phys_acceleration_3|Acceleration misunderstanding 3|Acceleration is the rate of change of velocity. Divide velocity change by elapsed time for average acceleration.
+phys.forces.q1|1|phys_forces_1|Forces misunderstanding 1|A net force causes acceleration according to Newton's second law. Calculate net force before applying Newton's second law.
+phys.forces.q2|0|phys_forces_2|Forces misunderstanding 2|A net force causes acceleration according to Newton's second law. Calculate net force before applying Newton's second law.
+phys.forces.q3|1|phys_forces_3|Forces misunderstanding 3|A net force causes acceleration according to Newton's second law. Calculate net force before applying Newton's second law.
+phys.energy.q1|1|phys_energy_1|Energy misunderstanding 1|Energy is conserved in an isolated system and can change form. Account for thermal energy when analyzing friction.
+phys.energy.q2|1|phys_energy_2|Energy misunderstanding 2|Energy is conserved in an isolated system and can change form. Account for thermal energy when analyzing friction.
+phys.energy.q3|3|phys_energy_3|Energy misunderstanding 3|Energy is conserved in an isolated system and can change form. Account for thermal energy when analyzing friction.
+phys.momentum.q1|2|phys_momentum_1|Momentum misunderstanding 1|Linear momentum is mass multiplied by velocity. Include direction when adding momenta.
+phys.momentum.q2|1|phys_momentum_2|Momentum misunderstanding 2|Linear momentum is mass multiplied by velocity. Include direction when adding momenta.
+phys.momentum.q3|3|phys_momentum_3|Momentum misunderstanding 3|Linear momentum is mass multiplied by velocity. Include direction when adding momenta.
+phys.waves.q1|3|phys_waves_1|Waves misunderstanding 1|Waves transfer energy through oscillations without requiring net transport of matter. Multiply wavelength by frequency to obtain wave speed.
+phys.waves.q2|1|phys_waves_2|Waves misunderstanding 2|Waves transfer energy through oscillations without requiring net transport of matter. Multiply wavelength by frequency to obtain wave speed.
+phys.waves.q3|2|phys_waves_3|Waves misunderstanding 3|Waves transfer energy through oscillations without requiring net transport of matter. Multiply wavelength by frequency to obtain wave speed.
+phys.electricity.q1|0|phys_electricity_1|Electric circuits misunderstanding 1|Electric current measures the rate of flow of electric charge. Use Ohm's law for an ohmic resistor at constant temperature.
+phys.electricity.q2|2|phys_electricity_2|Electric circuits misunderstanding 2|Electric current measures the rate of flow of electric charge. Use Ohm's law for an ohmic resistor at constant temperature.
+phys.electricity.q3|2|phys_electricity_3|Electric circuits misunderstanding 3|Electric current measures the rate of flow of electric charge. Use Ohm's law for an ohmic resistor at constant temperature.
+phys.thermal.q1|2|phys_thermal_1|Thermal physics misunderstanding 1|Heat is energy transferred because of a temperature difference. Identify the direction of spontaneous thermal energy transfer.
+phys.thermal.q2|2|phys_thermal_2|Thermal physics misunderstanding 2|Heat is energy transferred because of a temperature difference. Identify the direction of spontaneous thermal energy transfer.
+phys.thermal.q3|0|phys_thermal_3|Thermal physics misunderstanding 3|Heat is energy transferred because of a temperature difference. Identify the direction of spontaneous thermal energy transfer.
+chem.atoms.q1|3|chem_atoms_1|Atoms misunderstanding 1|Atoms contain a nucleus and surrounding electrons. Use proton count to identify an element.
+chem.atoms.q2|1|chem_atoms_2|Atoms misunderstanding 2|Atoms contain a nucleus and surrounding electrons. Use proton count to identify an element.
+chem.atoms.q3|1|chem_atoms_3|Atoms misunderstanding 3|Atoms contain a nucleus and surrounding electrons. Use proton count to identify an element.
+chem.periodic.q1|3|chem_periodic_1|Periodic table misunderstanding 1|The periodic table orders elements by atomic number. Use group membership to compare broad chemical properties.
+chem.periodic.q2|0|chem_periodic_2|Periodic table misunderstanding 2|The periodic table orders elements by atomic number. Use group membership to compare broad chemical properties.
+chem.periodic.q3|0|chem_periodic_3|Periodic table misunderstanding 3|The periodic table orders elements by atomic number. Use group membership to compare broad chemical properties.
+chem.bonding.q1|3|chem_bonding_1|Chemical bonding misunderstanding 1|Chemical bonds hold atoms or ions together through interactions involving electrons. Distinguish electron sharing from ionic attraction.
+chem.bonding.q2|0|chem_bonding_2|Chemical bonding misunderstanding 2|Chemical bonds hold atoms or ions together through interactions involving electrons. Distinguish electron sharing from ionic attraction.
+chem.bonding.q3|3|chem_bonding_3|Chemical bonding misunderstanding 3|Chemical bonds hold atoms or ions together through interactions involving electrons. Distinguish electron sharing from ionic attraction.
+chem.reactions.q1|1|chem_reactions_1|Chemical reactions misunderstanding 1|Chemical reactions rearrange atoms into different substances. Balance chemical equations to conserve each element's atoms.
+chem.reactions.q2|0|chem_reactions_2|Chemical reactions misunderstanding 2|Chemical reactions rearrange atoms into different substances. Balance chemical equations to conserve each element's atoms.
+chem.reactions.q3|1|chem_reactions_3|Chemical reactions misunderstanding 3|Chemical reactions rearrange atoms into different substances. Balance chemical equations to conserve each element's atoms.
+chem.moles.q1|2|chem_moles_1|Amount of substance misunderstanding 1|A mole contains exactly 6.02214076 times ten to the power 23 specified entities. Divide mass by molar mass to calculate amount in moles.
+chem.moles.q2|1|chem_moles_2|Amount of substance misunderstanding 2|A mole contains exactly 6.02214076 times ten to the power 23 specified entities. Divide mass by molar mass to calculate amount in moles.
+chem.moles.q3|2|chem_moles_3|Amount of substance misunderstanding 3|A mole contains exactly 6.02214076 times ten to the power 23 specified entities. Divide mass by molar mass to calculate amount in moles.
+chem.solutions.q1|1|chem_solutions_1|Solutions misunderstanding 1|A solution is a homogeneous mixture of solute and solvent. Calculate molar concentration as moles of solute per litre of solution.
+chem.solutions.q2|1|chem_solutions_2|Solutions misunderstanding 2|A solution is a homogeneous mixture of solute and solvent. Calculate molar concentration as moles of solute per litre of solution.
+chem.solutions.q3|2|chem_solutions_3|Solutions misunderstanding 3|A solution is a homogeneous mixture of solute and solvent. Calculate molar concentration as moles of solute per litre of solution.
+chem.acids.q1|0|chem_acids_1|Acids and bases misunderstanding 1|In the Bronsted model acids donate protons and bases accept protons. Compare proton transfer when identifying acid-base pairs.
+chem.acids.q2|2|chem_acids_2|Acids and bases misunderstanding 2|In the Bronsted model acids donate protons and bases accept protons. Compare proton transfer when identifying acid-base pairs.
+chem.acids.q3|0|chem_acids_3|Acids and bases misunderstanding 3|In the Bronsted model acids donate protons and bases accept protons. Compare proton transfer when identifying acid-base pairs.
+chem.rates.q1|3|chem_rates_1|Reaction rates misunderstanding 1|Reaction rate describes how quickly reactants are consumed or products formed. Compare concentration changes over equal time intervals.
+chem.rates.q2|1|chem_rates_2|Reaction rates misunderstanding 2|Reaction rate describes how quickly reactants are consumed or products formed. Compare concentration changes over equal time intervals.
+chem.rates.q3|0|chem_rates_3|Reaction rates misunderstanding 3|Reaction rate describes how quickly reactants are consumed or products formed. Compare concentration changes over equal time intervals.
+bio.cells.q1|3|bio_cells_1|Cells misunderstanding 1|Cells are the basic structural and functional units of living organisms. Distinguish prokaryotic cells from eukaryotic cells.
+bio.cells.q2|2|bio_cells_2|Cells misunderstanding 2|Cells are the basic structural and functional units of living organisms. Distinguish prokaryotic cells from eukaryotic cells.
+bio.cells.q3|2|bio_cells_3|Cells misunderstanding 3|Cells are the basic structural and functional units of living organisms. Distinguish prokaryotic cells from eukaryotic cells.
+bio.membranes.q1|0|bio_membranes_1|Cell membranes misunderstanding 1|Cell membranes selectively regulate movement of substances into and out of cells. Compare concentration gradients when considering passive transport.
+bio.membranes.q2|3|bio_membranes_2|Cell membranes misunderstanding 2|Cell membranes selectively regulate movement of substances into and out of cells. Compare concentration gradients when considering passive transport.
+bio.membranes.q3|3|bio_membranes_3|Cell membranes misunderstanding 3|Cell membranes selectively regulate movement of substances into and out of cells. Compare concentration gradients when considering passive transport.
+bio.metabolism.q1|2|bio_metabolism_1|Metabolism misunderstanding 1|Metabolism includes the chemical reactions occurring within living organisms. Distinguish reactions that build molecules from those that break them down.
+bio.metabolism.q2|0|bio_metabolism_2|Metabolism misunderstanding 2|Metabolism includes the chemical reactions occurring within living organisms. Distinguish reactions that build molecules from those that break them down.
+bio.metabolism.q3|3|bio_metabolism_3|Metabolism misunderstanding 3|Metabolism includes the chemical reactions occurring within living organisms. Distinguish reactions that build molecules from those that break them down.
+bio.dna.q1|0|bio_dna_1|DNA misunderstanding 1|DNA stores hereditary information in sequences of nucleotides. Identify nucleotide sequences as carriers of genetic information.
+bio.dna.q2|3|bio_dna_2|DNA misunderstanding 2|DNA stores hereditary information in sequences of nucleotides. Identify nucleotide sequences as carriers of genetic information.
+bio.dna.q3|3|bio_dna_3|DNA misunderstanding 3|DNA stores hereditary information in sequences of nucleotides. Identify nucleotide sequences as carriers of genetic information.
+bio.inheritance.q1|3|bio_inheritance_1|Inheritance misunderstanding 1|Inheritance transfers genetic information from parents to offspring. Distinguish genotype from observable phenotype.
+bio.inheritance.q2|0|bio_inheritance_2|Inheritance misunderstanding 2|Inheritance transfers genetic information from parents to offspring. Distinguish genotype from observable phenotype.
+bio.inheritance.q3|1|bio_inheritance_3|Inheritance misunderstanding 3|Inheritance transfers genetic information from parents to offspring. Distinguish genotype from observable phenotype.
+bio.evolution.q1|3|bio_evolution_1|Evolution misunderstanding 1|Biological evolution involves changes in inherited characteristics of populations across generations. Analyze variation and differential reproductive success in populations.
+bio.evolution.q2|1|bio_evolution_2|Evolution misunderstanding 2|Biological evolution involves changes in inherited characteristics of populations across generations. Analyze variation and differential reproductive success in populations.
+bio.evolution.q3|2|bio_evolution_3|Evolution misunderstanding 3|Biological evolution involves changes in inherited characteristics of populations across generations. Analyze variation and differential reproductive success in populations.
+bio.ecology.q1|1|bio_ecology_1|Ecology misunderstanding 1|Ecology studies interactions among organisms and their environments. Include nonliving environmental factors when analyzing ecosystems.
+bio.ecology.q2|1|bio_ecology_2|Ecology misunderstanding 2|Ecology studies interactions among organisms and their environments. Include nonliving environmental factors when analyzing ecosystems.
+bio.ecology.q3|0|bio_ecology_3|Ecology misunderstanding 3|Ecology studies interactions among organisms and their environments. Include nonliving environmental factors when analyzing ecosystems.
+bio.homeostasis.q1|1|bio_homeostasis_1|Homeostasis misunderstanding 1|Homeostasis regulates internal conditions within functional ranges. Identify feedback mechanisms that counter disturbances.
+bio.homeostasis.q2|2|bio_homeostasis_2|Homeostasis misunderstanding 2|Homeostasis regulates internal conditions within functional ranges. Identify feedback mechanisms that counter disturbances.
+bio.homeostasis.q3|0|bio_homeostasis_3|Homeostasis misunderstanding 3|Homeostasis regulates internal conditions within functional ranges. Identify feedback mechanisms that counter disturbances.
+ai.basics.q1|1|ai_basics_1|Artificial intelligence misunderstanding 1|AI systems perform tasks associated with intelligent behavior using computational methods. Define the task and evaluate observable system behavior.
+ai.basics.q2|2|ai_basics_2|Artificial intelligence misunderstanding 2|AI systems perform tasks associated with intelligent behavior using computational methods. Define the task and evaluate observable system behavior.
+ai.basics.q3|2|ai_basics_3|Artificial intelligence misunderstanding 3|AI systems perform tasks associated with intelligent behavior using computational methods. Define the task and evaluate observable system behavior.
+ai.rules.q1|1|ai_rules_1|Rule-based systems misunderstanding 1|Rule-based systems use explicitly specified conditions and actions. Trace which rules produce a decision.
+ai.rules.q2|2|ai_rules_2|Rule-based systems misunderstanding 2|Rule-based systems use explicitly specified conditions and actions. Trace which rules produce a decision.
+ai.rules.q3|2|ai_rules_3|Rule-based systems misunderstanding 3|Rule-based systems use explicitly specified conditions and actions. Trace which rules produce a decision.
+ai.learning.q1|3|ai_learning_1|Learning from data misunderstanding 1|Machine learning fits models using examples or experience. Evaluate a learned model using independent examples.
+ai.learning.q2|0|ai_learning_2|Learning from data misunderstanding 2|Machine learning fits models using examples or experience. Evaluate a learned model using independent examples.
+ai.learning.q3|1|ai_learning_3|Learning from data misunderstanding 3|Machine learning fits models using examples or experience. Evaluate a learned model using independent examples.
+ai.search.q1|3|ai_search_1|Search and planning misunderstanding 1|Search explores possible states or actions to find a solution. Specify goals and constraints before selecting a search strategy.
+ai.search.q2|0|ai_search_2|Search and planning misunderstanding 2|Search explores possible states or actions to find a solution. Specify goals and constraints before selecting a search strategy.
+ai.search.q3|1|ai_search_3|Search and planning misunderstanding 3|Search explores possible states or actions to find a solution. Specify goals and constraints before selecting a search strategy.
+ai.nlp.q1|3|ai_nlp_1|Natural language processing misunderstanding 1|Natural language processing concerns computational analysis and generation of human language. Check generated language against reliable evidence.
+ai.nlp.q2|3|ai_nlp_2|Natural language processing misunderstanding 2|Natural language processing concerns computational analysis and generation of human language. Check generated language against reliable evidence.
+ai.nlp.q3|3|ai_nlp_3|Natural language processing misunderstanding 3|Natural language processing concerns computational analysis and generation of human language. Check generated language against reliable evidence.
+ai.vision.q1|2|ai_vision_1|Computer vision misunderstanding 1|Computer vision extracts information from images or video. Evaluate visual predictions on representative images.
+ai.vision.q2|2|ai_vision_2|Computer vision misunderstanding 2|Computer vision extracts information from images or video. Evaluate visual predictions on representative images.
+ai.vision.q3|1|ai_vision_3|Computer vision misunderstanding 3|Computer vision extracts information from images or video. Evaluate visual predictions on representative images.
+ai.generative.q1|1|ai_generative_1|Generative AI misunderstanding 1|Generative models produce new outputs based on learned patterns or specified distributions. Verify generated claims before relying on them.
+ai.generative.q2|3|ai_generative_2|Generative AI misunderstanding 2|Generative models produce new outputs based on learned patterns or specified distributions. Verify generated claims before relying on them.
+ai.generative.q3|2|ai_generative_3|Generative AI misunderstanding 3|Generative models produce new outputs based on learned patterns or specified distributions. Verify generated claims before relying on them.
+ai.responsibility.q1|1|ai_responsibility_1|Responsible AI misunderstanding 1|Responsible AI considers reliability, fairness, privacy and human oversight. Assess risks and limitations before deploying an AI system.
+ai.responsibility.q2|1|ai_responsibility_2|Responsible AI misunderstanding 2|Responsible AI considers reliability, fairness, privacy and human oversight. Assess risks and limitations before deploying an AI system.
+ai.responsibility.q3|2|ai_responsibility_3|Responsible AI misunderstanding 3|Responsible AI considers reliability, fairness, privacy and human oversight. Assess risks and limitations before deploying an AI system.
+ml.features.q1|1|ml_features_1|Features and labels misunderstanding 1|Features are model inputs while labels are target values in supervised learning. Separate available input information from the target.
+ml.features.q2|1|ml_features_2|Features and labels misunderstanding 2|Features are model inputs while labels are target values in supervised learning. Separate available input information from the target.
+ml.features.q3|0|ml_features_3|Features and labels misunderstanding 3|Features are model inputs while labels are target values in supervised learning. Separate available input information from the target.
+ml.supervised.q1|1|ml_supervised_1|Supervised learning misunderstanding 1|Supervised learning fits a model using examples with known targets. Choose a target and suitable loss for a supervised task.
+ml.supervised.q2|0|ml_supervised_2|Supervised learning misunderstanding 2|Supervised learning fits a model using examples with known targets. Choose a target and suitable loss for a supervised task.
+ml.supervised.q3|3|ml_supervised_3|Supervised learning misunderstanding 3|Supervised learning fits a model using examples with known targets. Choose a target and suitable loss for a supervised task.
+ml.unsupervised.q1|1|ml_unsupervised_1|Unsupervised learning misunderstanding 1|Unsupervised learning seeks patterns without supplied target labels. Interpret discovered groups rather than assuming they are ground truth.
+ml.unsupervised.q2|0|ml_unsupervised_2|Unsupervised learning misunderstanding 2|Unsupervised learning seeks patterns without supplied target labels. Interpret discovered groups rather than assuming they are ground truth.
+ml.unsupervised.q3|0|ml_unsupervised_3|Unsupervised learning misunderstanding 3|Unsupervised learning seeks patterns without supplied target labels. Interpret discovered groups rather than assuming they are ground truth.
+ml.regression.q1|2|ml_regression_1|Regression misunderstanding 1|Regression predicts numeric target values. Measure numeric prediction errors using appropriate metrics.
+ml.regression.q2|1|ml_regression_2|Regression misunderstanding 2|Regression predicts numeric target values. Measure numeric prediction errors using appropriate metrics.
+ml.regression.q3|1|ml_regression_3|Regression misunderstanding 3|Regression predicts numeric target values. Measure numeric prediction errors using appropriate metrics.
+ml.classification.q1|1|ml_classification_1|Classification misunderstanding 1|Classification predicts membership in defined categories. Compare predicted categories against known labels.
+ml.classification.q2|3|ml_classification_2|Classification misunderstanding 2|Classification predicts membership in defined categories. Compare predicted categories against known labels.
+ml.classification.q3|3|ml_classification_3|Classification misunderstanding 3|Classification predicts membership in defined categories. Compare predicted categories against known labels.
+ml.validation.q1|2|ml_validation_1|Model validation misunderstanding 1|Model validation estimates performance on data not used to fit the model. Keep evaluation data separate from training and preprocessing fits.
+ml.validation.q2|3|ml_validation_2|Model validation misunderstanding 2|Model validation estimates performance on data not used to fit the model. Keep evaluation data separate from training and preprocessing fits.
+ml.validation.q3|0|ml_validation_3|Model validation misunderstanding 3|Model validation estimates performance on data not used to fit the model. Keep evaluation data separate from training and preprocessing fits.
+ml.overfitting.q1|0|ml_overfitting_1|Overfitting misunderstanding 1|Overfitting occurs when a model fits training-specific patterns that generalize poorly. Compare training and validation performance to detect generalization gaps.
+ml.overfitting.q2|3|ml_overfitting_2|Overfitting misunderstanding 2|Overfitting occurs when a model fits training-specific patterns that generalize poorly. Compare training and validation performance to detect generalization gaps.
+ml.overfitting.q3|3|ml_overfitting_3|Overfitting misunderstanding 3|Overfitting occurs when a model fits training-specific patterns that generalize poorly. Compare training and validation performance to detect generalization gaps.
+ml.metrics.q1|1|ml_metrics_1|Evaluation metrics misunderstanding 1|Evaluation metrics quantify model performance for a specified task. Select metrics that reflect the costs of different errors.
+ml.metrics.q2|2|ml_metrics_2|Evaluation metrics misunderstanding 2|Evaluation metrics quantify model performance for a specified task. Select metrics that reflect the costs of different errors.
+ml.metrics.q3|1|ml_metrics_3|Evaluation metrics misunderstanding 3|Evaluation metrics quantify model performance for a specified task. Select metrics that reflect the costs of different errors.

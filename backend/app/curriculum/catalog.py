@@ -68,6 +68,43 @@ TOPICS += (
 )
 
 
+TOPICS += (
+    Topic(id="physics", title="Physics", description="Beginner foundations of Physics"),
+)
+
+
+TOPICS += (
+    Topic(
+        id="chemistry",
+        title="Chemistry",
+        description="Beginner foundations of Chemistry",
+    ),
+)
+
+
+TOPICS += (
+    Topic(id="biology", title="Biology", description="Beginner foundations of Biology"),
+)
+
+
+TOPICS += (
+    Topic(
+        id="ai-fundamentals",
+        title="AI Fundamentals",
+        description="Beginner foundations of AI Fundamentals",
+    ),
+)
+
+
+TOPICS += (
+    Topic(
+        id="machine-learning",
+        title="Machine Learning",
+        description="Beginner foundations of Machine Learning",
+    ),
+)
+
+
 def list_topics() -> list[Topic]:
     return list(TOPICS)
 
