@@ -468,3 +468,96 @@
     transform: none;
   }
 }
+
+/* Learning workspace entry points */
+
+.selection-panel {
+  align-items: flex-start;
+  padding: 26px;
+  gap: 24px;
+}
+
+.selection-panel > div:first-child {
+  flex: 1 1 320px;
+}
+
+.selection-actions {
+  flex: 0 1 440px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: center;
+}
+
+.selection-actions > button {
+  min-height: 48px;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+}
+
+.selection-actions > button:first-child {
+  grid-column: 1 / -1;
+  justify-self: end;
+  min-height: 36px;
+  padding: 6px 12px;
+  background: transparent;
+  border-color: transparent;
+  font-size: 12px;
+}
+
+.selection-actions > button:first-child:hover {
+  background: var(--accent-soft);
+}
+
+.learn-entry-button {
+  background: #e5ddf1;
+  color: #594477;
+  border: 1px solid #b9a9cb;
+  font-weight: 650;
+  font-size: 14px;
+}
+
+.learn-entry-button:hover {
+  background: #d8cce9;
+  border-color: #725a9c;
+}
+
+.selection-actions .primary-button {
+  background: #302b38;
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.selection-actions .primary-button:hover {
+  background: #514365;
+}
+
+@media (max-width: 850px) {
+  .selection-panel {
+    flex-direction: column;
+  }
+
+  .selection-panel > div:first-child {
+    flex: auto;
+  }
+
+  .selection-actions {
+    flex: auto;
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .selection-panel {
+    padding: 18px;
+  }
+
+  .selection-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .selection-actions > button {
+    width: 100%;
+  }
+}

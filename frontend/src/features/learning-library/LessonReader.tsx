@@ -1,3 +1,6 @@
+import { ConceptDiagram } from './ConceptDiagram'
+import { loadStudyState, saveStudyState } from './study-storage'
+
 import { useEffect, useRef, useState } from 'react'
 import {
   ArrowLeft,
@@ -20,11 +23,42 @@ interface LessonReaderProps {
 export function LessonReader({ topicId, onExit, onAssessment }: LessonReaderProps) {
   const lessons = getLessons(topicId)
 
-  const [index, setIndex] = useState(0)
-  const [completed, setCompleted] = useState<string[]>([])
-  const [notes, setNotes] = useState<Record<string, string>>({})
-  const [responses, setResponses] = useState<Record<string, string>>({})
-  const [hints, setHints] = useState<Record<string, boolean>>({})
+  const [initialStudy] = useState(() =>
+    loadStudyState(
+      topicId,
+      lessons.map((lesson) => lesson.concept_id),
+    ),
+  )
+  const [index, setIndex] = useState(initialStudy.index)
+  const [completed, setCompleted] = useState<string[]>(initialStudy.completed)
+  const [notes, setNotes] = useState<Record<string, string>>(initialStudy.notes)
+  const [responses, setResponses] = useState<Record<string, string>>(initialStudy.responses)
+  const [hints, setHints] = useState<Record<string, boolean>>(initialStudy.hints)
+
+  const [storageAvailable, setStorageAvailable] = useState(true)
+
+  useEffect(() => {
+    const saved = saveStudyState(topicId, {
+      version: 1,
+      index,
+      completed,
+      notes,
+      responses,
+      hints,
+    })
+
+    let active = true
+
+    queueMicrotask(() => {
+      if (active) {
+        setStorageAvailable(saved)
+      }
+    })
+
+    return () => {
+      active = false
+    }
+  }, [topicId, index, completed, notes, responses, hints])
 
   const headingRef = useRef<HTMLHeadingElement>(null)
 
@@ -62,6 +96,11 @@ export function LessonReader({ topicId, onExit, onAssessment }: LessonReaderProp
 
   return (
     <section className="lesson-workspace" aria-label="Learning workspace">
+      <p className="study-storage-status" aria-live="polite">
+        {storageAvailable
+          ? 'Study progress is saved on this device.'
+          : 'Local storage is unavailable. Progress may be lost when you leave.'}
+      </p>
       <header className="lesson-header">
         <button className="lesson-back" onClick={onExit}>
           <ArrowLeft size={17} aria-hidden="true" />
@@ -146,6 +185,8 @@ export function LessonReader({ topicId, onExit, onAssessment }: LessonReaderProp
             <p className="lesson-introduction">{lesson.explanation}</p>
           </div>
 
+          <ConceptDiagram conceptId={lesson.concept_id} />
+
           <section className="lesson-points">
             <h3>What you need to understand</h3>
 
@@ -229,7 +270,7 @@ export function LessonReader({ topicId, onExit, onAssessment }: LessonReaderProp
             />
 
             <small>
-              Notes and study progress are retained while this learning workspace remains open.
+              Notes and study progress are saved locally when browser storage is available.
             </small>
           </section>
 

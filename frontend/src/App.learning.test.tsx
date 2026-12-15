@@ -1,0 +1,113 @@
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { describe, expect, it } from 'vitest'
+import App from './App'
+
+async function openLearning(domain: RegExp = /linux fundamentals/i) {
+  const user = userEvent.setup()
+
+  render(<App />)
+
+  await user.click(screen.getByRole('button', { name: domain }))
+
+  await user.click(
+    screen.getByRole('button', {
+      name: 'Learn from scratch',
+    }),
+  )
+
+  return user
+}
+
+describe('Integrated learning workspace', () => {
+  it('opens the Linux curriculum from the homepage', async () => {
+    await openLearning()
+
+    expect(
+      screen.getByRole('region', {
+        name: 'Learning workspace',
+      }),
+    ).toBeInTheDocument()
+
+    expect(
+      screen.getByRole('heading', {
+        name: 'Operating System Basics',
+      }),
+    ).toBeInTheDocument()
+  })
+
+  it('opens the networking curriculum', async () => {
+    await openLearning(/networking fundamentals/i)
+
+    expect(
+      screen.getByRole('heading', {
+        name: 'Networking fundamentals',
+        level: 1,
+      }),
+    ).toBeInTheDocument()
+
+    expect(
+      screen
+        .getByRole('navigation', {
+          name: 'Course lessons',
+        })
+        .querySelectorAll('button'),
+    ).toHaveLength(8)
+  })
+
+  it('navigates between curriculum concepts', async () => {
+    const user = await openLearning()
+
+    await user.click(
+      screen.getByRole('button', {
+        name: 'Next concept',
+      }),
+    )
+
+    expect(
+      screen.getByRole('heading', {
+        name: 'Shell Basics',
+      }),
+    ).toBeInTheDocument()
+  })
+
+  it('transitions from lessons into the diagnostic assessment', async () => {
+    const user = await openLearning()
+
+    await user.click(
+      screen.getByRole('button', {
+        name: 'Check my understanding',
+      }),
+    )
+
+    expect(
+      screen.getByRole('region', {
+        name: 'Diagnostic assessment',
+      }),
+    ).toBeInTheDocument()
+
+    expect(screen.getByText('What is the purpose of the Linux root directory?')).toBeInTheDocument()
+  })
+
+  it('returns home and restores the learning button focus', async () => {
+    const user = await openLearning()
+
+    await user.click(
+      screen.getByRole('button', {
+        name: 'Return to workspace',
+      }),
+    )
+
+    expect(
+      screen.getByRole('heading', {
+        name: /knowledge,\s*connected/i,
+      }),
+    ).toBeInTheDocument()
+
+    expect(
+      screen.getByRole('button', {
+        name: 'Learn from scratch',
+      }),
+    ).toHaveFocus()
+  })
+})

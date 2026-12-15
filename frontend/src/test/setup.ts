@@ -50,3 +50,9 @@ Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', {
     },
   }),
 })
+
+import { afterEach as afterStorageTest } from 'vitest'
+
+afterStorageTest(() => {
+  localStorage.clear()
+})

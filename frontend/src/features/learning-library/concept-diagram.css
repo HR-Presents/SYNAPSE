@@ -1,0 +1,133 @@
+.concept-diagram {
+  margin: 28px 0;
+  padding: 26px;
+  border: 1px solid #ded8e4;
+  border-radius: 18px;
+  background: #fbf9f5;
+}
+
+.concept-diagram-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #79649d;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.concept-diagram h3 {
+  margin: 14px 0 24px;
+  color: #302b38;
+  font-size: 24px;
+  letter-spacing: -0.035em;
+}
+
+.diagram-nodes,
+.diagram-branch {
+  display: grid;
+  gap: 6px;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.diagram-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.diagram-node {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 60px;
+  padding: 14px;
+  border: 1px solid #51436520;
+  border-radius: 10px;
+  background: #e5ddf1;
+  color: #302b38;
+  text-align: center;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.diagram-tone-0 {
+  background: #e5ddf1;
+}
+
+.diagram-tone-1 {
+  background: #f1e7ce;
+}
+
+.diagram-tone-2 {
+  background: #dfe9dc;
+}
+
+.diagram-tone-3 {
+  background: #dde5ef;
+}
+
+.diagram-number {
+  font-size: 11px;
+  font-weight: 700;
+  color: #655478;
+}
+
+.diagram-arrow {
+  display: block;
+  margin: 0 auto;
+  color: #79649d;
+}
+
+.diagram-comparison,
+.diagram-children {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.diagram-comparison .diagram-step {
+  height: 100%;
+}
+
+.diagram-comparison .diagram-node {
+  flex: 1;
+}
+
+.diagram-children .diagram-node {
+  background: #dfe9dc;
+}
+
+.concept-diagram figcaption {
+  margin-top: 24px;
+  padding: 16px;
+  border-left: 3px solid #79649d;
+  border-radius: 0 10px 10px 0;
+  background: #eee8f5;
+  color: #40364e;
+}
+
+.concept-diagram figcaption strong {
+  font-size: 13px;
+}
+
+.concept-diagram figcaption p {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+@media (max-width: 520px) {
+  .concept-diagram {
+    padding: 16px;
+  }
+
+  .diagram-comparison,
+  .diagram-children {
+    grid-template-columns: 1fr;
+  }
+}
