@@ -8,8 +8,8 @@ linux.filesystem|What represents the root directory?|~|.|/|..|2|The slash repres
 linux.filesystem|Which path is absolute?|docs/file|./file|../file|/home/user/file|3|An absolute Linux path starts at the root directory.
 linux.filesystem|What does .. represent in a path?|Parent directory|Current directory|Root directory|Home directory|0|Two dots refer to the parent directory.
 linux.commands|Which command prints the current directory?|ls|pwd|mkdir|whoami|1|pwd prints the working directory.
-linux.commands|Which command creates a directory?|cat|cd|mkdir|pwd|2|mkdir creates directories.
-linux.commands|Which command lists directory contents?|pwd|touch|whoami|ls|3|ls lists directory entries.
+linux.commands|Which command creates a directory?|cat|cd|mkdir|pwd|2|The mkdir command creates a directory at the specified path.
+linux.commands|Which command lists directory contents?|pwd|touch|whoami|ls|3|The ls command lists entries in a directory.
 linux.users|What identifies a Linux user numerically?|UID|PID|Port|IP address|0|A UID is a numeric user identifier.
 linux.users|What is the usual UID of root?|1|0|1000|65535|1|The root account has UID zero.
 linux.users|Which command displays user and group identities?|pwd|mkdir|id|cat|2|id reports user and group identifiers.
@@ -17,14 +17,14 @@ linux.permissions|What does r represent in permissions?|Rename|Remove|Restart|Re
 linux.permissions|What numeric value represents execute permission?|1|2|4|7|0|Execute permission has numeric value one.
 linux.permissions|What does chmod 750 grant the group?|Read and write|Read and execute|Write and execute|All permissions|1|Five combines read and execute permissions.
 linux.processes|What identifies a running process?|UID|GID|PID|DNS|2|A PID identifies a process.
-linux.processes|Which command displays running processes?|mkdir|chmod|pwd|ps|3|ps reports process information.
-linux.processes|What does SIGTERM normally request?|Graceful termination|File creation|User creation|Network restart|0|SIGTERM requests process termination.
+linux.processes|Which command displays running processes?|mkdir|chmod|pwd|ps|3|The ps command displays a snapshot of selected processes.
+linux.processes|What does SIGTERM normally request?|Graceful termination|File creation|User creation|Network restart|0|SIGTERM requests termination and allows a process to handle the signal.
 linux.administration|Which command runs permitted commands with elevated privileges?|pwd|sudo|ls|cat|1|sudo executes commands according to privilege policy.
 linux.administration|Which command reports filesystem disk usage?|ps|id|df|whoami|2|df reports filesystem space usage.
 linux.administration|What should be checked before changing a critical configuration?|Wallpaper|Browser history|Screen resolution|Backup and rollback plan|3|Backups and rollback plans reduce operational risk.
 net.basics|What is a computer network?|Connected communicating devices|Single text file|CPU instruction|Local folder|0|A network connects devices for communication.
 net.basics|What is a LAN?|Long Address Number|Local Area Network|Logical Access Node|Linux Application Name|1|A LAN connects devices within a local area.
-net.basics|What defines communication rules?|File extension|Password|Protocol|Screen resolution|2|Protocols define communication rules.
+net.basics|What defines communication rules?|File extension|Password|Protocol|Screen resolution|2|A protocol defines the rules and formats used for communication.
 net.ip|How many bits are in an IPv4 address?|16|64|128|32|3|IPv4 addresses contain 32 bits.
 net.ip|How many bits are in an IPv6 address?|128|32|48|64|0|IPv6 addresses contain 128 bits.
 net.ip|Which is an IPv4 loopback address?|8.8.8.8|127.0.0.1|192.168.1.1|1.1.1.1|1|127.0.0.1 is the conventional IPv4 loopback address.
@@ -44,7 +44,7 @@ net.routing|What forwards packets between networks?|Text editor|Compiler|Router|
 net.routing|What is a default gateway used for?|Changing passwords|Creating files|Resolving usernames|Reaching other networks|3|A default gateway forwards traffic when no more specific route matches.
 net.routing|Which matching route is normally preferred?|Longest prefix match|Shortest hostname|Largest port|Newest username|0|IP routing normally selects the most specific matching prefix.
 net.troubleshooting|Which command commonly tests ICMP reachability?|chmod|ping|mkdir|whoami|1|ping sends ICMP echo requests.
-net.troubleshooting|Which tool queries DNS records?|ps|df|nslookup|chmod|2|nslookup queries DNS information.
+net.troubleshooting|Which tool queries DNS records?|ps|df|nslookup|chmod|2|The nslookup utility queries DNS servers for name and address information.
 net.troubleshooting|Which Linux command displays network interfaces and addresses?|pwd|cat|mkdir|ip addr|3|ip addr displays interface address information.
 prog.basics|What is an algorithm?|A programming error|A storage device|A computer monitor|A sequence of steps for solving a problem|3|An algorithm specifies a procedure for solving a problem.
 prog.basics|What does a Python interpreter do?|Executes Python instructions|Creates network cables|Stores passwords automatically|Designs computer hardware|0|The interpreter executes Python code.
@@ -52,7 +52,7 @@ prog.basics|What is program output?|Information produced by a program|Only the s
 prog.variables|Which Python value is an integer?|'42'|42|True|4.2|1|42 is a whole-number integer literal.
 prog.variables|What does x = 7 do?|Creates a loop|Compares x with 7|Associates x with the value 7|Deletes x|2|A single equals sign performs assignment.
 prog.variables|Which value has Boolean type?|'0'|False|'False'|0.5|1|False is a Boolean literal.
-prog.operators|Which operator tests equality?|==|=|+=|**|0|Double equals compares values.
+prog.operators|Which operator tests equality?|==|=|+=|**|0|The == operator compares two values for equality, unlike assignment with =.
 prog.operators|What is the result of 10 % 3?|3|10|0|1|3|The remainder after dividing 10 by 3 is 1.
 prog.operators|What does True and False evaluate to?|An integer error|None|False|True|2|Logical and requires both operands to be true for Boolean inputs.
 prog.conditions|When does an if branch execute?|Only after a loop|When its condition is true|Whenever its condition is false|Always|1|An if branch is selected when its condition is truthy.
