@@ -475,7 +475,7 @@ def test_openapi_contract(client):
     ):
         assert name in components
 
-    assert len(schema["paths"]) == 16
+    assert len(schema["paths"]) == 18
 
 
 def test_verified_mastery_appears_in_knowledge_graph(client):

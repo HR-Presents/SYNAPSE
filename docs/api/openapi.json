@@ -663,6 +663,99 @@
           }
         }
       }
+    },
+    "/api/v1/topics/{topic_id}/lessons": {
+      "get": {
+        "tags": [
+          "Curriculum"
+        ],
+        "summary": "List Curriculum Lessons",
+        "operationId": "list_curriculum_lessons_api_v1_topics__topic_id__lessons_get",
+        "parameters": [
+          {
+            "name": "topic_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Topic Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CurriculumLessons"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/topics/{topic_id}/lessons/{concept_id}": {
+      "get": {
+        "tags": [
+          "Curriculum"
+        ],
+        "summary": "Read Curriculum Lesson",
+        "operationId": "read_curriculum_lesson_api_v1_topics__topic_id__lessons__concept_id__get",
+        "parameters": [
+          {
+            "name": "topic_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Topic Id"
+            }
+          },
+          {
+            "name": "concept_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Concept Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CurriculumLesson"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -876,6 +969,79 @@
           "weak_prerequisites"
         ],
         "title": "ConceptInsight"
+      },
+      "CurriculumLesson": {
+        "properties": {
+          "topic_id": {
+            "type": "string",
+            "title": "Topic Id"
+          },
+          "concept_id": {
+            "type": "string",
+            "title": "Concept Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "prerequisites": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Prerequisites"
+          },
+          "content": {
+            "$ref": "#/components/schemas/TutorContent"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "topic_id",
+          "concept_id",
+          "title",
+          "description",
+          "prerequisites",
+          "content"
+        ],
+        "title": "CurriculumLesson"
+      },
+      "CurriculumLessons": {
+        "properties": {
+          "topic_id": {
+            "type": "string",
+            "title": "Topic Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "total_lessons": {
+            "type": "integer",
+            "title": "Total Lessons"
+          },
+          "lessons": {
+            "items": {
+              "$ref": "#/components/schemas/CurriculumLesson"
+            },
+            "type": "array",
+            "title": "Lessons"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "topic_id",
+          "title",
+          "total_lessons",
+          "lessons"
+        ],
+        "title": "CurriculumLessons"
       },
       "DiagnosticAnswer": {
         "properties": {
