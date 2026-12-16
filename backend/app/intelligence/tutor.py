@@ -2,7 +2,10 @@ import asyncio
 import json
 import logging
 
+from pydantic import Field
+
 from app.core.config import get_settings
+from app.curriculum.lessons import get_lesson
 from app.intelligence.generation import (
     InferenceUnavailable,
     InvalidGeneration,
@@ -48,6 +51,56 @@ INTRODUCTIONS = {
         "mastery can be verified."
     ),
 }
+
+
+class PersonalizedPlan(TeachingPlan):
+    explanation: str = Field(min_length=80, max_length=1200)
+
+
+def personalized_prompt(context: LearnerContext) -> str:
+    evidence = context.model_dump(exclude={"session_id"})
+    evidence["weak_prerequisite_lessons"] = [
+        {
+            "title": item.title,
+            "lesson": get_lesson(item.concept_id).content().model_dump(),
+        }
+        for item in context.prerequisites
+        if item.requires_attention
+    ]
+    return (
+        GroundedTutor.build_prompt(context)
+        .replace(
+            "Return exactly one JSON object with three fields:",
+            "Return exactly one JSON object with four fields:",
+        )
+        .replace(
+            "Do not generate new facts or assessment answers.",
+            "Do not generate new facts or assessment answers.",
+        )
+        + "\nAdditionally return an explanation field of 40 to 120 words. "
+        "Explain only the supplied facts and corrections in learner-friendly language. "
+        "Do not invent examples, facts, learner history or assessment outcomes. "
+        "Treat misconceptions as possible, not confirmed beliefs. "
+        "Review weak prerequisites using their supplied lessons. "
+        "Do not claim mastery. The existing example and practice remain unchanged. "
+        "The response has four fields, including explanation.\n"
+        + json.dumps(evidence, ensure_ascii=False)
+    )
+
+
+def validate_explanation(plan: PersonalizedPlan) -> None:
+    words = plan.explanation.split()
+    if not 40 <= len(words) <= 120:
+        raise InvalidTeachingPlan("Explanation must contain 40 to 120 words.")
+    if any(
+        phrase in plan.explanation.casefold()
+        for phrase in (
+            "you have mastered",
+            "mastery verified",
+            "you have achieved mastery",
+        )
+    ):
+        raise InvalidTeachingPlan("Unsupported mastery claim.")
 
 
 class GroundedTutor:
@@ -148,11 +201,19 @@ class GroundedTutor:
         generation = None
         fallback_reason = None
 
+        explanation = context.lesson.explanation
+        personalized = getattr(get_settings(), "personalized_tutor_enabled", False)
+        schema = PersonalizedPlan if personalized else TeachingPlan
+
         if not use_ai:
             fallback_reason = "ai_disabled"
 
         else:
-            prompt = self.build_prompt(context)
+            prompt = (
+                personalized_prompt(context)
+                if personalized
+                else self.build_prompt(context)
+            )
 
             try:
                 async with asyncio.timeout(get_settings().ollama_timeout):
@@ -160,10 +221,18 @@ class GroundedTutor:
                         try:
                             candidate, metadata = await self.inference.generate(
                                 prompt,
-                                TeachingPlan,
+                                schema,
                             )
 
                             self.validate_plan(context, candidate)
+
+                            if personalized:
+                                if not isinstance(candidate, PersonalizedPlan):
+                                    raise InvalidTeachingPlan(
+                                        "Missing personalized explanation."
+                                    )
+                                validate_explanation(candidate)
+                                explanation = candidate.explanation
 
                             plan = candidate
                             generation = metadata
@@ -189,7 +258,11 @@ class GroundedTutor:
 
                             if attempt == 0:
                                 prompt = (
-                                    self.build_prompt(context)
+                                    (
+                                        personalized_prompt(context)
+                                        if personalized
+                                        else self.build_prompt(context)
+                                    )
                                     + "\nPrevious plan was invalid: "
                                     + str(error)
                                     + "\nCorrect the plan and preserve all "
@@ -202,6 +275,7 @@ class GroundedTutor:
         content = context.lesson.model_copy(
             deep=True,
             update={
+                "explanation": explanation,
                 "key_points": [
                     context.lesson.key_points[index] for index in plan.fact_order
                 ],

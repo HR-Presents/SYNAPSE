@@ -16,6 +16,7 @@ class Settings(BaseSettings):
     ollama_url: str = "http://127.0.0.1:11434"
     ollama_model: str = "qwen3.5:4b"
     ollama_timeout: float = 60.0
+    personalized_tutor_enabled: bool = False
 
     cors_origins: list[str] = [
         "http://localhost:5173",
