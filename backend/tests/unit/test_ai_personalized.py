@@ -44,3 +44,60 @@ async def test_personalized_content(context, monkeypatch, valid):  # noqa: F811
         explanation if valid else context.lesson.explanation
     )
     assert inference.calls == (1 if valid else 2)
+
+
+@pytest.mark.parametrize(
+    "claim",
+    [
+        "This learner has mastered the concept.",
+        "You have demonstrated strong mastery.",
+        "The teaching plan prioritizes the facts.",
+        "Fact-order remains unchanged.",
+        "The student scored perfectly.",
+        "You already fully understand this concept.",
+        "No further verification is needed.",
+        "The diagnostic score is perfect.",
+    ],
+)
+def test_reject_report_language(context, claim):  # noqa: F811
+    explanation = claim + " " + ("An operating system manages hardware resources. " * 7)
+    plan = PersonalizedPlan(
+        **GroundedTutor.default_plan(context).model_dump(),
+        explanation=explanation,
+    )
+    with pytest.raises(module.InvalidTeachingPlan):
+        module.validate_explanation(plan)
+
+
+@pytest.mark.asyncio
+async def test_quality_retry_recovers(context, monkeypatch):  # noqa: F811
+    monkeypatch.setattr(
+        module,
+        "get_settings",
+        lambda: SimpleNamespace(ollama_timeout=1, personalized_tutor_enabled=True),
+    )
+    base = GroundedTutor.default_plan(context).model_dump()
+    good = PersonalizedPlan(
+        **base,
+        explanation=(
+            "An operating system manages hardware resources. "
+            "The kernel manages system resources, including memory. "
+            "Applications use operating system services rather than "
+            "managing every shared resource themselves. "
+            "Think about how a text editor requests filesystem services "
+            "when working with files. "
+            "This allows multiple applications to share hardware "
+            "resources through common operating system services."
+        ),
+    )
+    bad = good.model_copy(
+        update={
+            "explanation": "The learner has mastered the concept. " + good.explanation
+        }
+    )
+    inference = FakeInference([bad, good])
+    result = await GroundedTutor(inference).teach(context)
+    assert inference.calls == 2
+    assert result.source == "local_ai"
+    assert result.content.explanation == good.explanation
+    assert result.mastery_verified is False

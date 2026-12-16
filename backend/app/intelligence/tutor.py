@@ -1,6 +1,8 @@
 import asyncio
 import json
 import logging
+import re
+import unicodedata
 
 from pydantic import Field
 
@@ -58,49 +60,74 @@ class PersonalizedPlan(TeachingPlan):
 
 
 def personalized_prompt(context: LearnerContext) -> str:
-    evidence = context.model_dump(exclude={"session_id"})
-    evidence["weak_prerequisite_lessons"] = [
-        {
-            "title": item.title,
-            "lesson": get_lesson(item.concept_id).content().model_dump(),
-        }
-        for item in context.prerequisites
-        if item.requires_attention
-    ]
+    default = GroundedTutor.default_plan(context)
+    evidence = {
+        "concept": context.title,
+        "reference_explanation": context.lesson.explanation,
+        "facts": context.lesson.key_points,
+        "corrections": context.corrections,
+        "weak_prerequisites": [
+            {
+                "title": item.title,
+                "facts": get_lesson(item.concept_id).content().key_points,
+            }
+            for item in context.prerequisites
+            if item.requires_attention
+        ],
+        "required_plan": default.model_dump(),
+    }
+    guidance = {
+        "relearn": "Explain the basic definition and how it works simply.",
+        "correct_misconception": "Explain the correct idea and contrast the error.",
+        "reinforce": "Connect the definition to its practical meaning.",
+        "verify": "Explain the concept and prepare the student to apply it.",
+    }
     return (
-        GroundedTutor.build_prompt(context)
-        .replace(
-            "Return exactly one JSON object with three fields:",
-            "Return exactly one JSON object with four fields:",
-        )
-        .replace(
-            "Do not generate new facts or assessment answers.",
-            "Do not generate new facts or assessment answers.",
-        )
-        + "\nAdditionally return an explanation field of 40 to 120 words. "
-        "Explain only the supplied facts and corrections in learner-friendly language. "
-        "Do not invent examples, facts, learner history or assessment outcomes. "
-        "Treat misconceptions as possible, not confirmed beliefs. "
-        "Review weak prerequisites using their supplied lessons. "
-        "Do not claim mastery. The existing example and practice remain unchanged. "
-        "The response has four fields, including explanation.\n"
+        "You are a teacher speaking directly to a student.\n"
+        "Write an actual mini-lesson, not a report about teaching.\n"
+        "Return exactly four JSON fields: approach, fact_order, "
+        "correction_order, explanation. Copy required_plan exactly for "
+        "the first three fields.\n"
+        "Start explanation with the concept itself. Use 55 to 85 words. "
+        "Explain how or why the supplied facts work. "
+        "Use only the reference explanation, facts and corrections. "
+        "If weak prerequisites exist, connect a supplied prerequisite fact "
+        "to the current concept. Address relevant corrections without "
+        "asserting that the student holds a particular belief. "
+        "Do not mention mastery, scores, confidence, learner profiles, "
+        "teaching plans, fact ordering, JSON or assessment outcomes. "
+        "Do not refer to the student in the third person. "
+        "Do not invent facts, examples or answers.\n"
+        + guidance[context.action]
+        + "\nReference material:\n"
         + json.dumps(evidence, ensure_ascii=False)
     )
 
 
 def validate_explanation(plan: PersonalizedPlan) -> None:
-    words = plan.explanation.split()
-    if not 40 <= len(words) <= 120:
+    if not 40 <= len(plan.explanation.split()) <= 120:
         raise InvalidTeachingPlan("Explanation must contain 40 to 120 words.")
-    if any(
-        phrase in plan.explanation.casefold()
-        for phrase in (
-            "you have mastered",
-            "mastery verified",
-            "you have achieved mastery",
-        )
+    normalized = unicodedata.normalize("NFKC", plan.explanation).casefold()
+    normalized = re.sub(r"[^\w]+", " ", normalized)
+    if re.search(r"\bmaster(?:y|ed|ing)\b", normalized):
+        raise InvalidTeachingPlan("Avoid mastery language in lesson prose.")
+    if re.search(
+        r"\b(?:the|this) (?:learner|student)\b|"
+        r"\b(?:teaching|learning) (?:plan|order|strategy)\b|"
+        r"\b(?:fact|correction) (?:order|indices|list)\b|"
+        r"\b(?:diagnostic|perfect|assessment) (?:score|performance)\b|"
+        r"\b(?:supplied facts|required plan|json|learner profile)\b",
+        normalized,
     ):
-        raise InvalidTeachingPlan("Unsupported mastery claim.")
+        raise InvalidTeachingPlan("Teach the concept directly, not the plan.")
+    if re.search(
+        r"\byou (?:have |already )?(?:fully |perfectly )?"
+        r"(?:understand|understood|passed|completed|know everything)\b|"
+        r"\b(?:no|without) (?:further |additional )?"
+        r"(?:prerequisite review|verification|assessment)\b",
+        normalized,
+    ):
+        raise InvalidTeachingPlan("Avoid unsupported learning outcome claims.")
 
 
 class GroundedTutor:
