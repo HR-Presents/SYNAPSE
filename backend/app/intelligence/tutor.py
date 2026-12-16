@@ -1,6 +1,8 @@
+import asyncio
 import json
 import logging
 
+from app.core.config import get_settings
 from app.intelligence.generation import (
     InferenceUnavailable,
     InvalidGeneration,
@@ -98,12 +100,12 @@ class GroundedTutor:
             "You are the SYNAPSE educational teaching planner.\n"
             "Select the most useful teaching order for this learner.\n"
             "Return exactly one JSON object with three fields: "
-            "approach, fact_order, correction_order.\\n"
-            "Copy the approach from valid_response_example.\\n"
-            "Use the example as a valid baseline.\\n"
-            "Only reorder the supplied integer indices.\\n"
-            "Never add, omit, duplicate or invent an index.\\n"
-            "When uncertain, return valid_response_example unchanged.\\n"
+            "approach, fact_order, correction_order.\n"
+            "Copy the approach from valid_response_example.\n"
+            "Use the example as a valid baseline.\n"
+            "Only reorder the supplied integer indices.\n"
+            "Never add, omit, duplicate or invent an index.\n"
+            "When uncertain, return valid_response_example unchanged.\n"
             "Use the required_approach exactly.\n"
             "fact_order must contain every fact index exactly once.\n"
             "correction_order must contain every correction index "
@@ -150,34 +152,52 @@ class GroundedTutor:
             fallback_reason = "ai_disabled"
 
         else:
+            prompt = self.build_prompt(context)
+
             try:
-                candidate, metadata = await self.inference.generate(
-                    self.build_prompt(context),
-                    TeachingPlan,
-                )
+                async with asyncio.timeout(get_settings().ollama_timeout):
+                    for attempt in range(2):
+                        try:
+                            candidate, metadata = await self.inference.generate(
+                                prompt,
+                                TeachingPlan,
+                            )
 
-                self.validate_plan(
-                    context,
-                    candidate,
-                )
+                            self.validate_plan(context, candidate)
 
-                plan = candidate
-                generation = metadata
-                source = "local_ai"
+                            plan = candidate
+                            generation = metadata
+                            source = "local_ai"
+                            fallback_reason = None
+                            break
 
-            except InferenceUnavailable:
+                        except InferenceUnavailable:
+                            fallback_reason = "inference_unavailable"
+                            break
+
+                        except InvalidGeneration:
+                            fallback_reason = "invalid_generation"
+                            break
+
+                        except InvalidTeachingPlan as error:
+                            logger.warning(
+                                "Teaching plan rejected for concept %s: %s",
+                                context.concept_id,
+                                error,
+                            )
+                            fallback_reason = "invalid_plan"
+
+                            if attempt == 0:
+                                prompt = (
+                                    self.build_prompt(context)
+                                    + "\nPrevious plan was invalid: "
+                                    + str(error)
+                                    + "\nCorrect the plan and preserve all "
+                                    "required indices exactly once."
+                                )
+
+            except TimeoutError:
                 fallback_reason = "inference_unavailable"
-
-            except InvalidGeneration:
-                fallback_reason = "invalid_generation"
-
-            except InvalidTeachingPlan as error:
-                logger.warning(
-                    "Teaching plan rejected for concept %s: %s",
-                    context.concept_id,
-                    error,
-                )
-                fallback_reason = "invalid_plan"
 
         content = context.lesson.model_copy(
             deep=True,

@@ -1,3 +1,4 @@
+import asyncio
 import time
 from typing import TypeVar
 
@@ -62,20 +63,21 @@ class StructuredInferenceClient:
         started = time.perf_counter()
 
         try:
-            async with httpx.AsyncClient(
-                timeout=self.timeout,
-                transport=self.transport,
-                follow_redirects=False,
-                trust_env=False,
-            ) as client:
-                response = await client.post(
-                    f"{self.base_url}/api/generate",
-                    json=payload,
-                )
+            async with asyncio.timeout(self.timeout):
+                async with httpx.AsyncClient(
+                    timeout=self.timeout,
+                    transport=self.transport,
+                    follow_redirects=False,
+                    trust_env=False,
+                ) as client:
+                    response = await client.post(
+                        f"{self.base_url}/api/generate",
+                        json=payload,
+                    )
 
-                response.raise_for_status()
+                    response.raise_for_status()
 
-        except httpx.HTTPError as error:
+        except (httpx.HTTPError, TimeoutError) as error:
             raise InferenceUnavailable(
                 "Local inference service unavailable."
             ) from error
