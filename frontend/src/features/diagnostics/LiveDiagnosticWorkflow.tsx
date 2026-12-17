@@ -1,9 +1,21 @@
+import { useDiagnosticRequest } from './useDiagnosticRequest'
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { learningApi } from '../../services/api/learning'
 import { IntelligenceErrorBoundary } from '../intelligence/IntelligenceErrorBoundary'
 import { getLesson, resolveCurriculumTopic } from '../learning-library/curriculum'
 import { DiagnosticAssessment } from './DiagnosticAssessment'
 import type { DiagnosticAnswer } from './types'
+import {
+  archiveAssessment,
+  loadAssessmentHistory,
+  summarizeAssessmentHistory,
+} from './assessment-history'
+import { removeAssessmentDraft } from './assessment-storage'
+import {
+  loadAssessmentDraft,
+  saveAssessmentDraft,
+  type AssessmentDraft,
+} from './assessment-storage'
 import type {
   DiagnosticAssessment as Assessment,
   DiagnosticResult,
@@ -25,8 +37,9 @@ interface Props {
 
 type State =
   | { stage: 'ready' }
+  | { stage: 'recovery'; draft: AssessmentDraft }
   | { stage: 'loading' }
-  | { stage: 'assessment'; data: Assessment }
+  | { stage: 'assessment'; data: Assessment; draft: AssessmentDraft }
   | { stage: 'submitting'; answered: number; total: number }
   | { stage: 'results'; data: DiagnosticResult }
   | { stage: 'error'; message: string }
@@ -47,11 +60,148 @@ export function LiveDiagnosticWorkflow({
   onExit,
   motionEnabled = true,
 }: Props) {
-  const [state, setState] = useState<State>({
-    stage: 'ready',
+  const [state, setState] = useState<State>(() => {
+    const canonicalId = resolveCurriculumTopic(topicId)
+
+    if (canonicalId) {
+      const saved = loadAssessmentDraft(canonicalId)
+
+      if (saved.status === 'ready' && saved.draft.phase === 'answering') {
+        return {
+          stage: 'assessment',
+          data: saved.draft.assessment,
+          draft: saved.draft,
+        }
+      }
+
+      if (saved.status === 'ready') {
+        return {
+          stage: 'recovery',
+          draft: saved.draft,
+        }
+      }
+
+      if (saved.status === 'invalid') {
+        return {
+          stage: 'error',
+          message: 'Your saved assessment could not be validated.',
+        }
+      }
+    }
+
+    return { stage: 'ready' }
   })
 
+  const { acquireRequest, releaseRequest, hasActiveRequest } = useDiagnosticRequest()
+
   const [showIntelligence, setShowIntelligence] = useState(false)
+  const [historyRevision, setHistoryRevision] = useState(0)
+  const [historyError, setHistoryError] = useState<string | null>(null)
+
+  const historyTopic = resolveCurriculumTopic(topicId)
+  const history = historyTopic ? loadAssessmentHistory(historyTopic) : null
+
+  const attempts = history?.status === 'ready' ? history.attempts : []
+  const historySummary = summarizeAssessmentHistory(attempts)
+
+  function preserveResult(draft: AssessmentDraft, result: DiagnosticResult) {
+    const completedDraft: AssessmentDraft = {
+      ...draft,
+      phase: 'completed',
+    }
+
+    const archived = archiveAssessment({
+      version: 1,
+      completedAt: new Date().toISOString(),
+      draft: completedDraft,
+      result,
+    })
+
+    const active = loadAssessmentDraft(draft.topicId)
+
+    if (
+      active.status === 'ready' &&
+      active.draft.assessment.session_id === draft.assessment.session_id
+    ) {
+      saveAssessmentDraft(completedDraft)
+    }
+
+    if (!archived) {
+      setHistoryError('Your result is available, but assessment history could not be saved safely.')
+    } else {
+      setHistoryError(null)
+      setHistoryRevision((value) => value + 1)
+    }
+
+    return archived
+  }
+
+  async function restoreResult(draft: AssessmentDraft) {
+    const controller = acquireRequest()
+    if (!controller) return
+
+    setState({ stage: 'loading' })
+
+    try {
+      const result = await learningApi.getResults(draft.assessment.session_id, controller.signal)
+
+      if (controller.signal.aborted) return
+
+      if (
+        result.session_id !== draft.assessment.session_id ||
+        !result.completed ||
+        result.answered !== draft.assessment.total_questions ||
+        result.total_questions !== draft.assessment.total_questions
+      ) {
+        throw new Error('Saved assessment results could not be verified.')
+      }
+
+      preserveResult(draft, result)
+      setState({ stage: 'results', data: result })
+    } catch {
+      if (!controller.signal.aborted) {
+        setHistoryError('Results are not available yet. Your saved responses have been preserved.')
+        setState({ stage: 'recovery', draft })
+      }
+    } finally {
+      releaseRequest(controller)
+    }
+  }
+
+  function retakeAssessment() {
+    if (hasActiveRequest() || !historyTopic) return
+
+    const active = loadAssessmentDraft(historyTopic)
+    const savedHistory = loadAssessmentHistory(historyTopic)
+
+    if (savedHistory.status !== 'ready') {
+      setHistoryError('Assessment history is unavailable. Previous work is protected.')
+      return
+    }
+
+    if (active.status === 'ready') {
+      const archived = savedHistory.attempts.some(
+        (attempt) => attempt.result.session_id === active.draft.assessment.session_id,
+      )
+
+      if (active.draft.phase !== 'completed' || !archived) {
+        setHistoryError('Recover your existing assessment before starting another.')
+        return
+      }
+
+      if (!removeAssessmentDraft(historyTopic, active.draft.assessment.session_id)) {
+        setHistoryError('Unable to prepare a new assessment safely.')
+        return
+      }
+    } else if (active.status !== 'missing') {
+      setHistoryError('Saved progress could not be accessed safely.')
+      return
+    }
+
+    setHistoryError(null)
+    setShowIntelligence(false)
+    setState({ stage: 'ready' })
+  }
 
   const intelligenceEntryRef = useRef<HTMLButtonElement>(null)
   const intelligenceContainerRef = useRef<HTMLDivElement>(null)
@@ -66,14 +216,8 @@ export function LiveDiagnosticWorkflow({
     }
   }, [showIntelligence])
 
-  const requestRef = useRef<AbortController | null>(null)
-
-  useEffect(() => {
-    return () => requestRef.current?.abort()
-  }, [])
-
   async function start() {
-    if (requestRef.current) return
+    if (hasActiveRequest()) return
 
     const canonicalId = resolveCurriculumTopic(topicId)
 
@@ -85,8 +229,19 @@ export function LiveDiagnosticWorkflow({
       return
     }
 
-    const controller = new AbortController()
-    requestRef.current = controller
+    const existing = loadAssessmentDraft(canonicalId)
+
+    if (existing.status !== 'missing') {
+      setState({
+        stage: 'error',
+        message:
+          'An existing assessment is preserved. Recovery is required before starting another.',
+      })
+      return
+    }
+
+    const controller = acquireRequest()
+    if (!controller) return
 
     setState({ stage: 'loading' })
 
@@ -110,9 +265,22 @@ export function LiveDiagnosticWorkflow({
       }
 
       if (!controller.signal.aborted) {
+        const draft: AssessmentDraft = {
+          version: 1,
+          topicId: canonicalId,
+          assessment,
+          phase: 'answering',
+          index: 0,
+          reviewing: false,
+          answers: {},
+        }
+
+        saveAssessmentDraft(draft)
+
         setState({
           stage: 'assessment',
           data: assessment,
+          draft,
         })
       }
     } catch (error) {
@@ -123,17 +291,17 @@ export function LiveDiagnosticWorkflow({
         })
       }
     } finally {
-      if (requestRef.current === controller) {
-        requestRef.current = null
-      }
+      releaseRequest(controller)
     }
   }
 
-  async function submit(assessment: Assessment, answers: DiagnosticAnswer[]) {
-    if (requestRef.current) return
-
-    const controller = new AbortController()
-    requestRef.current = controller
+  async function submit(
+    assessment: Assessment,
+    answers: DiagnosticAnswer[],
+    draft: AssessmentDraft,
+  ) {
+    const controller = acquireRequest()
+    if (!controller) return
 
     const total = assessment.total_questions
 
@@ -161,6 +329,19 @@ export function LiveDiagnosticWorkflow({
         ) {
           throw new Error('Invalid assessment response.')
         }
+      }
+
+      const submissionDraft: AssessmentDraft = {
+        ...draft,
+        phase: 'submitting',
+        reviewing: true,
+        answers: Object.fromEntries(answers.map((answer) => [answer.questionId, answer])),
+      }
+
+      if (!saveAssessmentDraft(submissionDraft)) {
+        throw new Error(
+          'Your responses could not be saved safely. Free browser storage before submitting.',
+        )
       }
 
       let answered = 0
@@ -212,6 +393,8 @@ export function LiveDiagnosticWorkflow({
       }
 
       if (!controller.signal.aborted) {
+        preserveResult(submissionDraft, result)
+
         setState({ stage: 'results', data: result })
       }
     } catch (error) {
@@ -222,9 +405,7 @@ export function LiveDiagnosticWorkflow({
         })
       }
     } finally {
-      if (requestRef.current === controller) {
-        requestRef.current = null
-      }
+      releaseRequest(controller)
     }
   }
 
@@ -278,8 +459,9 @@ export function LiveDiagnosticWorkflow({
         topicTitle={topicTitle}
         questions={state.data.questions}
         mode="live"
+        savedDraft={state.draft}
         onComplete={(answers) => {
-          void submit(state.data, answers)
+          void submit(state.data, answers, state.draft)
         }}
         onExit={onExit}
       />
@@ -309,6 +491,26 @@ export function LiveDiagnosticWorkflow({
         </>
       )}
 
+      {historyError && (
+        <p role="alert" className="live-error">
+          {historyError}
+        </p>
+      )}
+
+      {state.stage === 'recovery' && (
+        <section className="live-history">
+          <h2>Continue your learning journey</h2>
+          <p>Your previous assessment responses are preserved.</p>
+          <button
+            type="button"
+            className="live-primary"
+            onClick={() => void restoreResult(state.draft)}
+          >
+            Recover saved assessment
+          </button>
+        </section>
+      )}
+
       {state.stage === 'loading' && (
         <div role="status">Preparing your diagnostic assessment...</div>
       )}
@@ -331,21 +533,91 @@ export function LiveDiagnosticWorkflow({
         <div role="alert" className="live-error">
           <h2>Assessment interrupted</h2>
           <p>{state.message}</p>
-          <p>
-            Some responses may already have been saved. Starting again creates a new assessment
-            session.
-          </p>
+          <p>Saved responses are protected from accidental replacement.</p>
           <button className="live-primary" onClick={() => void start()}>
-            Start new assessment
+            Retry assessment
           </button>
         </div>
       )}
+
+      {(state.stage === 'ready' || state.stage === 'results' || state.stage === 'recovery') &&
+        historySummary && (
+          <section
+            className="live-history"
+            aria-label="Assessment history"
+            data-revision={historyRevision}
+          >
+            <p className="live-eyebrow">YOUR LEARNING JOURNEY</p>
+            <h2>Assessment progress</h2>
+            <p>Compare your understanding across completed assessments.</p>
+
+            {historySummary.attemptCount > 1 ? (
+              <div className="history-metrics">
+                <article>
+                  <span>First score</span>
+                  <strong>{Math.round(historySummary.firstScore * 100)}%</strong>
+                </article>
+                <article>
+                  <span>Latest score</span>
+                  <strong>{Math.round(historySummary.latestScore * 100)}%</strong>
+                </article>
+                <article>
+                  <span>Best score</span>
+                  <strong>{Math.round(historySummary.bestScore * 100)}%</strong>
+                </article>
+                <article>
+                  <span>Score change</span>
+                  <strong>
+                    {historySummary.improvementPercentagePoints > 0 ? '+' : ''}
+                    {Math.round(historySummary.improvementPercentagePoints)} pp
+                  </strong>
+                </article>
+              </div>
+            ) : (
+              <p>
+                Your baseline assessment is saved. Complete another assessment after practising to
+                compare your progress.
+              </p>
+            )}
+
+            <div className="history-attempts">
+              {[...attempts].reverse().map((attempt, index) => (
+                <article className="history-attempt" key={attempt.result.session_id}>
+                  <div>
+                    <strong>Attempt {attempts.length - index}</strong>
+                    <p>{new Date(attempt.completedAt).toLocaleString()}</p>
+                    <small>
+                      {attempt.result.correct}/{attempt.result.total_questions} correct
+                    </small>
+                  </div>
+                  <strong>{Math.round(attempt.result.score * 100)}%</strong>
+                  <button
+                    type="button"
+                    className="live-secondary"
+                    onClick={() => void restoreResult(attempt.draft)}
+                  >
+                    View results
+                  </button>
+                </article>
+              ))}
+            </div>
+
+            <small>
+              Saved assessment scores are diagnostic evidence, not verified mastery. Reopened
+              results are checked against the backend.
+            </small>
+          </section>
+        )}
 
       {state.stage === 'results' && (
         <>
           <p className="live-verified">BACKEND-VERIFIED RESULTS</p>
 
           <h2>Your understanding, measured.</h2>
+
+          <button type="button" className="live-secondary" onClick={retakeAssessment}>
+            Retake assessment
+          </button>
 
           <div className="live-intelligence-entry">
             <div>
@@ -369,7 +641,7 @@ export function LiveDiagnosticWorkflow({
             </button>
           </div>
 
-          <div className="live-metrics">
+          <div className="live-metrics" role="region" aria-label="Diagnostic result summary">
             <article>
               <span>Diagnostic score</span>
               <strong>{Math.round(state.data.score * 100)}%</strong>

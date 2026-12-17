@@ -1,4 +1,5 @@
-import { render, screen } from '@testing-library/react'
+import { cleanup, render, screen, within } from '@testing-library/react'
+import { loadAssessmentDraft } from './assessment-storage'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { LiveDiagnosticWorkflow } from './LiveDiagnosticWorkflow'
@@ -195,7 +196,13 @@ describe('Live diagnostic workflow', () => {
       expect.any(AbortSignal),
     )
 
-    expect(screen.getByText('100%', { selector: 'strong' })).toBeInTheDocument()
+    expect(
+      within(
+        screen.getByRole('region', {
+          name: 'Diagnostic result summary',
+        }),
+      ).getByText('100%', { selector: 'strong' }),
+    ).toBeInTheDocument()
   })
 
   it('handles unavailable backend connections', async () => {
@@ -327,7 +334,13 @@ describe('Live diagnostic workflow', () => {
 
     expect(await screen.findByText('BACKEND-VERIFIED RESULTS')).toBeInTheDocument()
 
-    expect(screen.getByText('100%', { selector: 'strong' })).toBeInTheDocument()
+    expect(
+      within(
+        screen.getByRole('region', {
+          name: 'Diagnostic result summary',
+        }),
+      ).getByText('100%', { selector: 'strong' }),
+    ).toBeInTheDocument()
 
     expect(
       screen.getByRole('button', {
@@ -338,6 +351,41 @@ describe('Live diagnostic workflow', () => {
     expect(learningApi.createSession).toHaveBeenCalledOnce()
     expect(learningApi.submitAnswer).toHaveBeenCalledOnce()
     expect(learningApi.getResults).toHaveBeenCalledOnce()
+  })
+
+  it('restores unfinished responses after reopening the workspace', async () => {
+    const { user } = setup()
+
+    await begin(user)
+
+    await user.click(screen.getByRole('radio', { name: 'Operating system' }))
+
+    await user.click(screen.getByRole('radio', { name: /^Confident/ }))
+
+    expect(loadAssessmentDraft('linux-fundamentals')).toMatchObject({
+      status: 'ready',
+      draft: {
+        phase: 'answering',
+        answers: {
+          'linux.os.q1': {
+            questionId: 'linux.os.q1',
+            selectedOption: 0,
+            confidence: 'high',
+          },
+        },
+      },
+    })
+
+    cleanup()
+
+    setup()
+
+    expect(screen.getByRole('radio', { name: 'Operating system' })).toBeChecked()
+
+    expect(screen.getByRole('radio', { name: /^Confident/ })).toBeChecked()
+
+    expect(learningApi.createSession).toHaveBeenCalledOnce()
+    expect(learningApi.submitAnswer).not.toHaveBeenCalled()
   })
 
   it('returns to the learning workspace', async () => {

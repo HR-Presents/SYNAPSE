@@ -15,6 +15,7 @@ import type { ValidatedKnowledgeGraph, MisconceptionReport } from '../../schemas
 import { validateIntelligenceEvidence } from './validate-intelligence'
 import './IntelligenceWorkspace.css'
 import './intelligence-redesign.css'
+import './intelligence-shell.css'
 
 interface IntelligenceWorkspaceProps {
   sessionId: string
@@ -169,62 +170,64 @@ function SessionIntelligenceWorkspace({
             </div>
           </div>
 
-          <IntelligenceNavigation value={view} onChange={setView} />
+          <div className="intelligence-shell">
+            <IntelligenceNavigation value={view} onChange={setView} />
 
-          <div className="intelligence-view">
-            {view === 'overview' && (
-              <>
-                <UnderstandingAnalytics
-                  graph={state.graph}
-                  report={state.report}
-                  selectedId={selectedId}
-                  onSelect={(id) => {
-                    setSelectedId(id)
-                    setView('graph')
-                  }}
-                />
+            <div className="intelligence-view">
+              {view === 'overview' && (
+                <>
+                  <UnderstandingAnalytics
+                    graph={state.graph}
+                    report={state.report}
+                    selectedId={selectedId}
+                    onSelect={(id) => {
+                      setSelectedId(id)
+                      setView('graph')
+                    }}
+                  />
 
-                <button
-                  type="button"
-                  className="intelligence-next"
-                  onClick={() => setView('answers')}
-                >
-                  Review my answers
-                </button>
-              </>
-            )}
+                  <button
+                    type="button"
+                    className="intelligence-next"
+                    onClick={() => setView('answers')}
+                  >
+                    Review my answers
+                  </button>
+                </>
+              )}
 
-            {view === 'answers' && (
-              <>
-                <AnswerReview report={state.report} />
+              {view === 'answers' && (
+                <>
+                  <AnswerReview report={state.report} />
 
-                <button
-                  type="button"
-                  className="intelligence-next"
-                  onClick={() => setView('graph')}
-                >
-                  Explore my knowledge gaps
-                </button>
-              </>
-            )}
+                  <button
+                    type="button"
+                    className="intelligence-next"
+                    onClick={() => setView('graph')}
+                  >
+                    Explore my knowledge gaps
+                  </button>
+                </>
+              )}
 
-            {view === 'graph' && (
-              <div className="intelligence-graph-view">
-                <KnowledgeGraph
-                  graph={state.graph}
-                  selectedId={selectedId}
-                  onSelect={setSelectedId}
-                  motionEnabled={motionEnabled}
-                />
+              {view === 'graph' && (
+                <div className="intelligence-graph-view">
+                  <KnowledgeGraph
+                    graph={state.graph}
+                    selectedId={selectedId}
+                    onSelect={setSelectedId}
+                    motionEnabled={motionEnabled}
+                  />
 
-                <ConceptInspector
-                  graph={state.graph}
-                  report={state.report}
-                  selectedId={selectedId}
-                  onSelect={setSelectedId}
-                />
-              </div>
-            )}
+                  <ConceptInspector
+                    graph={state.graph}
+                    report={state.report}
+                    selectedId={selectedId}
+                    onSelect={setSelectedId}
+                  />
+                </div>
+              )}
+            </div>
           </div>
 
           <p className="intelligence-disclaimer">

@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { within, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { learningApi } from './services/api/learning'
@@ -199,7 +199,13 @@ describe('SYNAPSE application integration', () => {
       expect.any(AbortSignal),
     )
 
-    expect(screen.getByText('100%', { selector: 'strong' })).toBeInTheDocument()
+    expect(
+      within(
+        screen.getByRole('region', {
+          name: 'Diagnostic result summary',
+        }),
+      ).getByText('100%', { selector: 'strong' }),
+    ).toBeInTheDocument()
 
     await user.click(screen.getByRole('button', { name: 'Return to workspace' }))
 

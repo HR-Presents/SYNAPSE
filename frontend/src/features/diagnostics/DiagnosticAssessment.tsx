@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { saveAssessmentDraft } from './assessment-storage'
 import type { Confidence, DiagnosticAnswer, DiagnosticAssessmentProps } from './types'
 import './diagnostics.css'
 
@@ -26,14 +27,48 @@ const confidenceOptions: {
 
 export function DiagnosticAssessment({
   mode = 'preview',
+  savedDraft,
   topicTitle,
   questions,
   onComplete,
   onExit,
 }: DiagnosticAssessmentProps) {
-  const [index, setIndex] = useState(0)
-  const [answers, setAnswers] = useState<Record<string, Partial<DiagnosticAnswer>>>({})
-  const [reviewing, setReviewing] = useState(false)
+  const [index, setIndex] = useState(savedDraft?.index ?? 0)
+  const [answers, setAnswers] = useState<Record<string, Partial<DiagnosticAnswer>>>(
+    savedDraft?.answers ?? {},
+  )
+  const [reviewing, setReviewing] = useState(savedDraft?.reviewing ?? false)
+  const [storageAvailable, setStorageAvailable] = useState<boolean | null>(null)
+
+  useEffect(() => {
+    if (mode !== 'live' || !savedDraft) return
+
+    const entries = Object.entries(answers).map(([id, answer]) => [
+      id,
+      {
+        ...answer,
+        questionId: id,
+      },
+    ])
+
+    const saved = saveAssessmentDraft({
+      ...savedDraft,
+      phase: 'answering',
+      index,
+      reviewing,
+      answers: Object.fromEntries(entries),
+    })
+
+    let active = true
+
+    queueMicrotask(() => {
+      if (active) setStorageAvailable(saved)
+    })
+
+    return () => {
+      active = false
+    }
+  }, [mode, savedDraft, answers, index, reviewing])
   const [confirmExit, setConfirmExit] = useState(false)
 
   const question = questions[index]
@@ -114,16 +149,32 @@ export function DiagnosticAssessment({
 
       {confirmExit && (
         <section className="diagnostic-notice" aria-label="Confirm exit">
-          <p>Leaving will discard this assessment's responses.</p>
+          <p>
+            {savedDraft
+              ? storageAvailable
+                ? 'Your progress is saved. You can continue this assessment later.'
+                : 'Automatic saving is unavailable. Leaving may lose recent responses.'
+              : "Leaving will discard this assessment's responses."}
+          </p>
           <div className="diagnostic-actions">
             <button className="secondary-button" onClick={() => setConfirmExit(false)}>
               Continue assessment
             </button>
             <button className="diagnostic-primary" onClick={onExit}>
-              Discard and exit
+              {savedDraft && storageAvailable ? 'Save and exit' : 'Discard and exit'}
             </button>
           </div>
         </section>
+      )}
+
+      {savedDraft && (
+        <p className="development-note" role="status">
+          {storageAvailable === null
+            ? 'Preparing automatic saving...'
+            : storageAvailable
+              ? 'Your assessment progress is saved on this device.'
+              : 'Automatic saving is unavailable. Keep this assessment open.'}
+        </p>
       )}
 
       <div className="diagnostic-progress">
