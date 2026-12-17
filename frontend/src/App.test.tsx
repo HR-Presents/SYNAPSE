@@ -88,7 +88,7 @@ describe('SYNAPSE learning workspace', () => {
     render(<App />)
 
     expect(
-      screen.getByText(/Development preview\. Live diagnostic assessments available\./i),
+      screen.getByText('Discover your strengths and build deeper understanding.'),
     ).toBeInTheDocument()
   })
 })

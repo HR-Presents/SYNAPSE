@@ -179,6 +179,7 @@ function App() {
                 key={activeTopic.id}
                 topicId={activeTopic.id}
                 topicTitle={activeTopic.title}
+                motionEnabled={motionEnabled}
                 onExit={() => setActiveTopic(null)}
               />
             </Suspense>
@@ -205,7 +206,7 @@ function App() {
                 </a>
 
                 <p className="development-note">
-                  Development preview. Live diagnostic assessments available.
+                  Discover your strengths and build deeper understanding.
                 </p>
               </div>
 
@@ -349,10 +350,16 @@ function App() {
         )}
       </main>
 
-      <footer className="app-footer">
-        <span>SYNAPSE / HR-Presents</span>
-        <span>ConstructEd 2026</span>
-        <span>Development preview v0.1.0</span>
+      <footer className="synapse-product-footer">
+        <div className="spf-brand">
+          <strong>synapse.</strong>
+          <span>Beyond answers. Build understanding.</span>
+        </div>
+
+        <div className="spf-developer">
+          <span>Developed by</span>
+          <strong>HR-Presents</strong>
+        </div>
       </footer>
     </div>
   )

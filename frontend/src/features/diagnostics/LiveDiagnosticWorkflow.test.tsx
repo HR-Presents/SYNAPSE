@@ -13,6 +13,32 @@ vi.mock('../../services/api/learning', () => ({
   },
 }))
 
+vi.mock('../intelligence/IntelligenceWorkspace', () => ({
+  IntelligenceWorkspace: ({
+    sessionId,
+    topicId,
+    topicTitle,
+    motionEnabled,
+    onExit,
+  }: {
+    sessionId: string
+    topicId: string
+    topicTitle: string
+    motionEnabled?: boolean
+    onExit: () => void
+  }) => (
+    <section aria-label="Knowledge intelligence workspace">
+      <h2>{topicTitle}</h2>
+      <p>Session: {sessionId}</p>
+      <p>Subject: {topicId}</p>
+      <p>Motion: {String(motionEnabled)}</p>
+      <button type="button" onClick={onExit}>
+        Back to assessment results
+      </button>
+    </section>
+  ),
+}))
+
 const session = {
   id: 'session-1',
   topic_id: 'linux-fundamentals',
@@ -232,6 +258,86 @@ describe('Live diagnostic workflow', () => {
     await finish(user)
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Diagnostic results are incomplete.')
+  })
+
+  it('does not expose intelligence before verified results', async () => {
+    const { user } = setup()
+
+    expect(
+      screen.queryByRole('button', {
+        name: 'Explore my knowledge map',
+      }),
+    ).not.toBeInTheDocument()
+
+    await begin(user)
+
+    expect(
+      screen.queryByRole('button', {
+        name: 'Explore my knowledge map',
+      }),
+    ).not.toBeInTheDocument()
+  })
+
+  it('passes the verified session and canonical subject to intelligence', async () => {
+    const { user } = setup()
+
+    await begin(user)
+    await finish(user)
+
+    await user.click(
+      await screen.findByRole('button', {
+        name: 'Explore my knowledge map',
+      }),
+    )
+
+    expect(
+      await screen.findByRole('region', {
+        name: 'Knowledge intelligence workspace',
+      }),
+    ).toBeInTheDocument()
+
+    expect(screen.getByText('Session: session-1')).toBeInTheDocument()
+    expect(screen.getByText('Subject: linux-fundamentals')).toBeInTheDocument()
+    expect(screen.getByText('Motion: true')).toBeInTheDocument()
+
+    expect(learningApi.createSession).toHaveBeenCalledOnce()
+  })
+
+  it('preserves completed results and restores focus after intelligence navigation', async () => {
+    const { user } = setup()
+
+    await begin(user)
+    await finish(user)
+
+    await user.click(
+      await screen.findByRole('button', {
+        name: 'Explore my knowledge map',
+      }),
+    )
+
+    await screen.findByRole('region', {
+      name: 'Knowledge intelligence workspace',
+    })
+
+    await user.click(
+      screen.getByRole('button', {
+        name: 'Back to assessment results',
+      }),
+    )
+
+    expect(await screen.findByText('BACKEND-VERIFIED RESULTS')).toBeInTheDocument()
+
+    expect(screen.getByText('100%', { selector: 'strong' })).toBeInTheDocument()
+
+    expect(
+      screen.getByRole('button', {
+        name: 'Explore my knowledge map',
+      }),
+    ).toHaveFocus()
+
+    expect(learningApi.createSession).toHaveBeenCalledOnce()
+    expect(learningApi.submitAnswer).toHaveBeenCalledOnce()
+    expect(learningApi.getResults).toHaveBeenCalledOnce()
   })
 
   it('returns to the learning workspace', async () => {

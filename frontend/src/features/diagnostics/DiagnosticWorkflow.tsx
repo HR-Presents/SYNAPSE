@@ -51,7 +51,7 @@ export function DiagnosticWorkflow({ onExit, initialTopicId }: DiagnosticWorkflo
         </header>
 
         <div className="workflow-notice">
-          Development preview. Questions are local fixtures and responses are not graded.
+          Practice questions help you explore a subject. Responses are not graded.
         </div>
 
         <div className="workflow-topic-grid">

@@ -103,7 +103,7 @@ export function DiagnosticAssessment({
           <p className="development-note">
             {mode === 'live'
               ? 'Your responses will be evaluated by SYNAPSE.'
-              : 'Development preview - responses are not graded.'}
+              : 'Practice mode - responses are not graded.'}
           </p>
         </div>
 

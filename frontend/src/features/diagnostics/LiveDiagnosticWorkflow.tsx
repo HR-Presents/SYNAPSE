@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { learningApi } from '../../services/api/learning'
+import { IntelligenceErrorBoundary } from '../intelligence/IntelligenceErrorBoundary'
 import { getLesson, resolveCurriculumTopic } from '../learning-library/curriculum'
 import { DiagnosticAssessment } from './DiagnosticAssessment'
 import type { DiagnosticAnswer } from './types'
@@ -9,10 +10,17 @@ import type {
 } from '../../schemas/diagnostics'
 import './live-diagnostics.css'
 
+const LazyIntelligenceWorkspace = lazy(() =>
+  import('../intelligence/IntelligenceWorkspace').then((module) => ({
+    default: module.IntelligenceWorkspace,
+  })),
+)
+
 interface Props {
   topicId: string
   topicTitle: string
   onExit: () => void
+  motionEnabled?: boolean
 }
 
 type State =
@@ -33,10 +41,30 @@ function errorMessage(error: unknown) {
   return error instanceof Error ? error.message : 'An unexpected connection error occurred.'
 }
 
-export function LiveDiagnosticWorkflow({ topicId, topicTitle, onExit }: Props) {
+export function LiveDiagnosticWorkflow({
+  topicId,
+  topicTitle,
+  onExit,
+  motionEnabled = true,
+}: Props) {
   const [state, setState] = useState<State>({
     stage: 'ready',
   })
+
+  const [showIntelligence, setShowIntelligence] = useState(false)
+
+  const intelligenceEntryRef = useRef<HTMLButtonElement>(null)
+  const intelligenceContainerRef = useRef<HTMLDivElement>(null)
+  const restoreIntelligenceFocus = useRef(false)
+
+  useEffect(() => {
+    if (showIntelligence) {
+      intelligenceContainerRef.current?.focus()
+    } else if (restoreIntelligenceFocus.current) {
+      intelligenceEntryRef.current?.focus()
+      restoreIntelligenceFocus.current = false
+    }
+  }, [showIntelligence])
 
   const requestRef = useRef<AbortController | null>(null)
 
@@ -200,6 +228,49 @@ export function LiveDiagnosticWorkflow({ topicId, topicTitle, onExit }: Props) {
     }
   }
 
+  if (state.stage === 'results' && showIntelligence) {
+    const canonicalTopic = resolveCurriculumTopic(topicId)
+
+    function returnToResults() {
+      restoreIntelligenceFocus.current = true
+      setShowIntelligence(false)
+    }
+
+    if (canonicalTopic) {
+      return (
+        <div ref={intelligenceContainerRef} tabIndex={-1} className="live-intelligence-container">
+          <IntelligenceErrorBoundary onReturn={returnToResults}>
+            <Suspense
+              fallback={
+                <section
+                  className="live-intelligence-loading"
+                  aria-label="Loading knowledge intelligence"
+                >
+                  <div role="status">
+                    <h2>Preparing your intelligence workspace.</h2>
+                    <p>Your assessment results are preserved.</p>
+                  </div>
+
+                  <button type="button" className="live-secondary" onClick={returnToResults}>
+                    Back to assessment results
+                  </button>
+                </section>
+              }
+            >
+              <LazyIntelligenceWorkspace
+                sessionId={state.data.session_id}
+                topicId={canonicalTopic}
+                topicTitle={topicTitle}
+                motionEnabled={motionEnabled}
+                onExit={returnToResults}
+              />
+            </Suspense>
+          </IntelligenceErrorBoundary>
+        </div>
+      )
+    }
+  }
+
   if (state.stage === 'assessment') {
     return (
       <DiagnosticAssessment
@@ -275,6 +346,28 @@ export function LiveDiagnosticWorkflow({ topicId, topicTitle, onExit }: Props) {
           <p className="live-verified">BACKEND-VERIFIED RESULTS</p>
 
           <h2>Your understanding, measured.</h2>
+
+          <div className="live-intelligence-entry">
+            <div>
+              <p className="live-intelligence-label">YOUR KNOWLEDGE INTELLIGENCE</p>
+
+              <strong>See how your understanding connects.</strong>
+
+              <p>
+                Explore concept relationships, identify weak foundations, and examine the evidence
+                behind suspected misconceptions.
+              </p>
+            </div>
+
+            <button
+              ref={intelligenceEntryRef}
+              type="button"
+              className="live-intelligence-action"
+              onClick={() => setShowIntelligence(true)}
+            >
+              Explore my knowledge map
+            </button>
+          </div>
 
           <div className="live-metrics">
             <article>
