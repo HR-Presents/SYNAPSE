@@ -7,7 +7,10 @@ import unicodedata
 from pydantic import Field
 
 from app.core.config import get_settings
-from app.curriculum.lessons import get_lesson
+from app.intelligence.grounding import (
+    GroundingViolation,
+    validate_grounding,
+)
 from app.intelligence.generation import (
     InferenceUnavailable,
     InvalidGeneration,
@@ -66,14 +69,6 @@ def personalized_prompt(context: LearnerContext) -> str:
         "reference_explanation": context.lesson.explanation,
         "facts": context.lesson.key_points,
         "corrections": context.corrections,
-        "weak_prerequisites": [
-            {
-                "title": item.title,
-                "facts": get_lesson(item.concept_id).content().key_points,
-            }
-            for item in context.prerequisites
-            if item.requires_attention
-        ],
         "required_plan": default.model_dump(),
     }
     guidance = {
@@ -91,9 +86,10 @@ def personalized_prompt(context: LearnerContext) -> str:
         "Start explanation with the concept itself. Use 55 to 85 words. "
         "Explain how or why the supplied facts work. "
         "Use only the reference explanation, facts and corrections. "
-        "If weak prerequisites exist, connect a supplied prerequisite fact "
-        "to the current concept. Address relevant corrections without "
-        "asserting that the student holds a particular belief. "
+        "Focus exclusively on the current concept. "
+        "Prerequisite reviews are presented separately. "
+        "Address relevant corrections without asserting that the student "
+        "holds a particular belief. "
         "Do not mention mastery, scores, confidence, learner profiles, "
         "teaching plans, fact ordering, JSON or assessment outcomes. "
         "Do not refer to the student in the third person. "
@@ -275,6 +271,14 @@ class GroundedTutor:
                                         "Missing personalized explanation."
                                     )
                                 validate_explanation(candidate)
+                                try:
+                                    validate_grounding(
+                                        context, candidate.explanation
+                                    )
+                                except GroundingViolation as error:
+                                    raise InvalidTeachingPlan(
+                                        str(error)
+                                    ) from error
                                 explanation = candidate.explanation
 
                             plan = candidate
