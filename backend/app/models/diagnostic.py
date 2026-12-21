@@ -1,6 +1,7 @@
 from datetime import UTC, datetime
 
 from sqlalchemy import (
+    JSON,
     CheckConstraint,
     DateTime,
     Float,
@@ -52,4 +53,21 @@ class DiagnosticResponse(Base):
         DateTime,
         nullable=False,
         default=lambda: datetime.now(UTC).replace(tzinfo=None),
+    )
+
+
+class DiagnosticOptionOrder(Base):
+    """Persistent display ordering for a diagnostic session."""
+
+    __tablename__ = "diagnostic_option_orders"
+
+    session_id: Mapped[str] = mapped_column(
+        String(36),
+        ForeignKey("learning_sessions.id", ondelete="CASCADE"),
+        primary_key=True,
+    )
+
+    option_orders: Mapped[dict] = mapped_column(
+        JSON,
+        nullable=False,
     )

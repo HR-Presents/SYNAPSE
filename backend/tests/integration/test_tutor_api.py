@@ -67,9 +67,9 @@ def complete_diagnostics(
             json={
                 "session_id": session_id,
                 "question_id": question.id,
-                "selected_index": overrides.get(
-                    question.id,
-                    question.correct_index,
+                "selected_index": displayed_index(
+                    client, session_id, question.id,
+                    overrides.get(question.id, question.correct_index),
                 ),
                 "confidence": confidence,
             },
@@ -488,3 +488,32 @@ def test_tutor_releases_transaction_before_inference(client, monkeypatch):
     sid = create_session(client)
     complete_diagnostics(client, sid)
     assert explain(client, sid).status_code == 200
+
+
+def displayed_index(client, session_id, question_id, canonical_index):
+    from app.curriculum.questions import get_questions
+
+    session = client.get(f"{BASE}/sessions/{session_id}")
+    assert session.status_code == 200
+
+    topic = session.json()["topic_id"]
+
+    original = next(
+        question for question in get_questions(topic)
+        if question.id == question_id
+    )
+
+    response = client.post(
+        f"{BASE}/diagnostics/start",
+        json={"session_id": session_id},
+    )
+    assert response.status_code == 200
+
+    displayed = next(
+        question for question in response.json()["questions"]
+        if question["id"] == question_id
+    )
+
+    return displayed["options"].index(
+        original.options[canonical_index]
+    )

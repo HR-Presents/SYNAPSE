@@ -50,7 +50,11 @@ async def create_session(db, complete=True):
         if complete:
             diagnostics = DiagnosticService(connection)
 
-            await diagnostics.start(session_id)
+            diagnostic_assessment = await diagnostics.start(session_id)
+            displayed_questions = {
+                question.id: question
+                for question in diagnostic_assessment.questions
+            }
 
             engine = DiagnosticEngine(TOPIC)
 
@@ -59,7 +63,9 @@ async def create_session(db, complete=True):
                     DiagnosticAnswer(
                         session_id=session_id,
                         question_id=question.id,
-                        selected_index=question.correct_index,
+                        selected_index=displayed_questions[question.id].options.index(
+                            question.options[question.correct_index]
+                        ),
                         confidence=0.95,
                     )
                 )

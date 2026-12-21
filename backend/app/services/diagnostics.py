@@ -1,9 +1,12 @@
+from secrets import SystemRandom
+
 from fastapi import HTTPException
 from sqlalchemy import update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.engines.diagnostics.scoring import DiagnosticEngine
+from app.models.diagnostic import DiagnosticOptionOrder
 from app.models.session import LearningSession
 from app.repositories.diagnostics import DiagnosticRepository
 from app.schemas.diagnostics import (
@@ -40,7 +43,7 @@ class DiagnosticService:
         self,
         session_id: str,
     ) -> DiagnosticAssessment:
-        await self.database.execute(
+        transition = await self.database.execute(
             update(LearningSession)
             .where(
                 LearningSession.id == session_id,
@@ -60,6 +63,37 @@ class DiagnosticService:
         engine = DiagnosticEngine(session.topic_id)
 
         assessment = engine.start(session_id)
+
+        ordering = await self.database.get(
+            DiagnosticOptionOrder,
+            session_id,
+        )
+
+        if ordering is None and transition.rowcount == 1:
+            randomizer = SystemRandom()
+            orders = {}
+
+            for question in assessment.questions:
+                indices = list(range(len(question.options)))
+                randomizer.shuffle(indices)
+                orders[question.id] = indices
+
+            ordering = DiagnosticOptionOrder(
+                session_id=session_id,
+                option_orders=orders,
+            )
+            self.database.add(ordering)
+
+        if ordering is not None:
+            for question in assessment.questions:
+                indices = ordering.option_orders[question.id]
+
+                if sorted(indices) != list(range(len(question.options))):
+                    raise RuntimeError("Invalid diagnostic option ordering.")
+
+                question.options = [
+                    question.options[index] for index in indices
+                ]
 
         await self.database.commit()
 
@@ -88,6 +122,26 @@ class DiagnosticService:
         engine = DiagnosticEngine(session.topic_id)
 
         try:
+            if answer.question_id not in engine.questions:
+                raise ValueError("Unknown diagnostic question.")
+
+            ordering = await self.database.get(
+                DiagnosticOptionOrder,
+                answer.session_id,
+            )
+
+            if ordering is not None:
+                indices = ordering.option_orders[answer.question_id]
+
+                if sorted(indices) != [0, 1, 2, 3]:
+                    raise RuntimeError("Invalid diagnostic option ordering.")
+
+                answer = answer.model_copy(
+                    update={
+                        "selected_index": indices[answer.selected_index]
+                    }
+                )
+
             engine.evaluate(answer)
         except ValueError as exc:
             raise HTTPException(

@@ -78,7 +78,9 @@ def submit(client, session_id, question):
         json={
             "session_id": session_id,
             "question_id": question.id,
-            "selected_index": question.correct_index,
+            "selected_index": displayed_index(
+                client, session_id, question.id, question.correct_index
+            ),
             "confidence": 0.8,
         },
     )
@@ -128,3 +130,30 @@ def test_concurrent_distinct_submissions(client):
     assert result.status_code == 200
     assert result.json()["correct"] == 24
     assert result.json()["completed"]
+
+
+def displayed_index(client, session_id, question_id, canonical_index):
+    from app.curriculum.questions import get_questions
+
+    session = client.get(f"{BASE}/sessions/{session_id}")
+    assert session.status_code == 200
+
+    topic = session.json()["topic_id"]
+
+    original = next(
+        question for question in get_questions(topic) if question.id == question_id
+    )
+
+    response = client.post(
+        f"{BASE}/diagnostics/start",
+        json={"session_id": session_id},
+    )
+    assert response.status_code == 200
+
+    displayed = next(
+        question
+        for question in response.json()["questions"]
+        if question["id"] == question_id
+    )
+
+    return displayed["options"].index(original.options[canonical_index])

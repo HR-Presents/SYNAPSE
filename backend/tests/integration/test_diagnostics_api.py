@@ -38,14 +38,43 @@ def start(client, session_id):
 
 
 def submit(client, session_id, question, correct=True):
+    canonical = (
+        question.correct_index
+        if correct
+        else (question.correct_index + 1) % 4
+    )
+
+    selected = canonical
+
+    session = client.get(f"{BASE}/sessions/{session_id}")
+
+    if (
+        session.status_code == 200
+        and session.json()["status"] == "diagnosing"
+    ):
+        assessment = start(client, session_id)
+        assert assessment.status_code == 200
+
+        displayed = next(
+            (
+                item
+                for item in assessment.json()["questions"]
+                if item["id"] == question.id
+            ),
+            None,
+        )
+
+        if displayed is not None:
+            selected = displayed["options"].index(
+                question.options[canonical]
+            )
+
     return client.post(
         f"{BASE}/diagnostics/answer",
         json={
             "session_id": session_id,
             "question_id": question.id,
-            "selected_index": (
-                question.correct_index if correct else (question.correct_index + 1) % 4
-            ),
+            "selected_index": selected,
             "confidence": 0.8,
         },
     )
@@ -299,3 +328,68 @@ def test_invalid_answer_validation(client):
     )
 
     assert response.status_code == 422
+
+
+
+def test_randomized_options_preserve_content(client):
+    bank = {
+        question.id: question
+        for question in get_questions(TOPIC)
+    }
+
+    orders = []
+
+    for _ in range(4):
+        session_id = create_session(client)
+        response = start(client, session_id)
+
+        assert response.status_code == 200
+
+        questions = response.json()["questions"]
+
+        for question in questions:
+            original = bank[question["id"]]
+
+            assert sorted(question["options"]) == sorted(
+                original.options
+            )
+
+        orders.append(
+            tuple(
+                tuple(question["options"])
+                for question in questions
+            )
+        )
+
+    assert len(set(orders)) > 1
+
+
+def test_randomized_options_survive_restart(database_url):
+    with TestClient(create_app(database_url)) as client:
+        session_id = create_session(client)
+        original = start(client, session_id).json()
+
+        assert submit(
+            client,
+            session_id,
+            get_questions(TOPIC)[0],
+        ).status_code == 200
+
+    with TestClient(create_app(database_url)) as client:
+        restored = start(client, session_id)
+
+        assert restored.status_code == 200
+        assert restored.json() == original
+
+        for question in get_questions(TOPIC)[1:]:
+            assert submit(
+                client,
+                session_id,
+                question,
+            ).status_code == 200
+
+        result = results(client, session_id)
+
+        assert result.status_code == 200
+        assert result.json()["correct"] == 24
+        assert result.json()["score"] == 1.0
