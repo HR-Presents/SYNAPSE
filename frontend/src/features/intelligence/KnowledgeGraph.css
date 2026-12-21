@@ -1,0 +1,345 @@
+.synapse-knowledge-graph {
+  --graph-surface: #18151f;
+  --graph-border: #3b3348;
+  --graph-text: #f1ebf8;
+  --graph-muted: #b7aec6;
+
+  display: grid;
+  gap: 22px;
+  min-width: 0;
+  padding: 28px;
+  border: 1px solid var(--graph-border);
+  border-radius: 26px;
+  background: var(--graph-surface);
+  color: var(--graph-text);
+  color-scheme: dark;
+}
+
+.knowledge-graph-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.graph-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  color: #c5afe9;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.knowledge-graph-header h2 {
+  margin: 0;
+  color: var(--graph-text);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.graph-description {
+  max-width: 520px;
+  margin: 12px 0 0;
+  color: var(--graph-muted);
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+.graph-counts {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.graph-counts strong {
+  color: #e0cffb;
+  font-size: 1.35rem;
+}
+
+.graph-counts span {
+  color: var(--graph-muted);
+  font-size: 0.78rem;
+}
+
+.graph-toolbar,
+.graph-toolbar-actions,
+.graph-layout-switch {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.graph-toolbar {
+  justify-content: space-between;
+}
+
+.graph-layout-switch {
+  padding: 4px;
+  border: 1px solid var(--graph-border);
+  border-radius: 12px;
+  background: #100e17;
+}
+
+.graph-toolbar button,
+.graph-filter select,
+.graph-concept-selector select {
+  min-height: 40px;
+  border: 1px solid var(--graph-border);
+  border-radius: 9px;
+  background: #24202e;
+  color: var(--graph-text);
+  font: inherit;
+  font-size: 0.76rem;
+}
+
+.graph-toolbar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.graph-layout-switch button {
+  border-color: transparent;
+  background: transparent;
+}
+
+.graph-toolbar button:hover {
+  background: #393047;
+}
+
+.graph-toolbar button[aria-pressed='true'] {
+  border-color: #806ba2;
+  background: #423450;
+  color: #f0e5ff;
+}
+
+.graph-filter,
+.graph-concept-selector label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: var(--graph-muted);
+  font-size: 0.78rem;
+}
+
+.graph-filter select,
+.graph-concept-selector select {
+  max-width: 100%;
+  padding: 8px 12px;
+}
+
+.knowledge-graph-canvas {
+  position: relative;
+  width: 100%;
+  height: clamp(420px, 68vh, 760px);
+  overflow: hidden;
+  border: 1px solid var(--graph-border);
+  border-radius: 18px;
+  background: #100e17;
+}
+
+.synapse-concept-node {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 224px;
+  height: 120px;
+  padding: 14px;
+  border: 1px solid #625477;
+  border-radius: 15px;
+  background: #25202f;
+  color: #f1ebf8;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 18%);
+  transition:
+    opacity 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.concept-status-gap {
+  border-color: #a76965;
+}
+
+.concept-status-mastered {
+  border-color: #5b9a7c;
+}
+
+.concept-status-unknown {
+  border-color: #6b6b7b;
+}
+
+.concept-active {
+  border-color: #e0caff;
+  box-shadow:
+    0 0 0 3px rgb(187 160 236 / 22%),
+    0 8px 28px rgb(0 0 0 / 25%);
+}
+
+.concept-dimmed {
+  opacity: 0.24;
+}
+
+.concept-node-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.concept-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #c6bdcf;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.concept-status-dot {
+  flex: 0 0 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.concept-score {
+  color: #e5d5fa;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.concept-node-label {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 1.4;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.concept-node-track {
+  height: 4px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #42394e;
+}
+
+.concept-node-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.synapse-concept-node .react-flow__handle {
+  width: 7px;
+  height: 7px;
+  border-color: #b49bd7;
+  background: #74618e;
+}
+
+.knowledge-graph-canvas .react-flow__controls {
+  overflow: hidden;
+  border: 1px solid #51445f;
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+.knowledge-graph-canvas .react-flow__controls-button {
+  width: 34px;
+  height: 34px;
+  border-color: #51445f;
+  background: #25202f;
+  color: #e5d5fa;
+  fill: #e5d5fa;
+}
+
+.knowledge-graph-canvas .react-flow__minimap {
+  overflow: hidden;
+  border: 1px solid #51445f;
+  border-radius: 10px;
+  background: #201a29;
+}
+
+.graph-footer {
+  display: grid;
+  gap: 12px;
+}
+
+.graph-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+}
+
+.graph-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--graph-muted);
+  font-size: 0.72rem;
+}
+
+.graph-legend i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.graph-footer p {
+  margin: 0;
+  color: var(--graph-muted);
+  font-size: 0.73rem;
+  line-height: 1.6;
+}
+
+.synapse-knowledge-graph :focus-visible {
+  outline: 2px solid #dfc9ff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+  .synapse-knowledge-graph {
+    gap: 16px;
+    padding: 16px;
+    border-radius: 18px;
+  }
+
+  .knowledge-graph-canvas {
+    height: 480px;
+  }
+
+  .knowledge-graph-canvas .react-flow__minimap {
+    width: 110px;
+    height: 80px;
+  }
+
+  .graph-layout-switch {
+    width: 100%;
+  }
+
+  .graph-layout-switch button {
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .synapse-concept-node {
+    transition: none;
+  }
+
+  .knowledge-graph-canvas .react-flow__edge-path {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,45 @@
+@import '@fontsource/instrument-serif/400.css';
+@import '@fontsource/instrument-serif/400-italic.css';
+/* Feature-level theme adapters only. Layout lives in App.css. */
+.diagnostic-shell label:has(input:checked) {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+.diagnostic-shell input[type='radio'],
+.diagnostic-shell progress {
+  accent-color: var(--accent);
+}
+.diagnostic-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.diagnostic-shell {
+  max-width: 960px;
+  margin: 24px auto 36px;
+  box-shadow: 0 12px 36px #2925360a;
+}
+.diagnostic-header h2 {
+  font-size: clamp(28px, 3vw, 38px);
+  line-height: 1.15;
+}
+.diagnostic-shell fieldset legend {
+  font-size: clamp(19px, 2vw, 25px);
+  line-height: 1.4;
+}
+.diagnostic-shell label {
+  line-height: 1.55;
+}
+.diagnostic-shell label:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.diagnostic-shell progress {
+  height: 9px;
+}
+.diagnostic-shell .diagnostic-notice {
+  border-left: 4px solid var(--accent);
+}
+.diagnostic-shell .diagnostic-review-item {
+  line-height: 1.65;
+}
