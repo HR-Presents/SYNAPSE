@@ -55,6 +55,9 @@ class StructuredInferenceClient:
             "keep_alive": "5m",
             "options": {
                 "temperature": 0,
+                "presence_penalty": 0,
+                "top_k": 20,
+                "top_p": 0.9,
                 "num_ctx": 4096,
                 "num_predict": 768,
             },
