@@ -256,7 +256,9 @@ function App() {
   const verifiedSessions = records
     .filter(
       (record, index, all) =>
-        all.findIndex((item) => item.canonical === record.canonical) === index,
+        all.findIndex(
+          (item) => item.attempt.result.session_id === record.attempt.result.session_id,
+        ) === index,
     )
     .map((record) => ({
       sessionId: record.attempt.result.session_id,

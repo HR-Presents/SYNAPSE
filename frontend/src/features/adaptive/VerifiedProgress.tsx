@@ -77,15 +77,43 @@ export function VerifiedProgress({ sessions, onResume }: Props) {
   const loading = loadedKey !== sessionKey
   const verified = loading ? [] : entries.filter((entry) => entry.progress)
 
-  const mastered = verified.reduce(
-    (total, entry) => total + (entry.progress?.mastered_count ?? 0),
+  const subjects = new Map<
+    string,
+    {
+      title: string
+      concepts: Set<string>
+      total: number
+      sessions: number
+    }
+  >()
+
+  for (const entry of verified) {
+    if (!entry.progress) continue
+
+    const existing = subjects.get(entry.session.topicId) ?? {
+      title: entry.session.title,
+      concepts: new Set<string>(),
+      total: 0,
+      sessions: 0,
+    }
+
+    for (const concept of entry.progress.mastered_concepts) {
+      existing.concepts.add(concept)
+    }
+
+    existing.total = Math.max(existing.total, entry.progress.total_concepts)
+
+    existing.sessions += 1
+
+    subjects.set(entry.session.topicId, existing)
+  }
+
+  const mastered = [...subjects.values()].reduce(
+    (total, subject) => total + subject.concepts.size,
     0,
   )
 
-  const concepts = verified.reduce(
-    (total, entry) => total + (entry.progress?.total_concepts ?? 0),
-    0,
-  )
+  const concepts = [...subjects.values()].reduce((total, subject) => total + subject.total, 0)
 
   const percentage = concepts > 0 ? Math.round((mastered / concepts) * 100) : 0
 
@@ -123,8 +151,8 @@ export function VerifiedProgress({ sessions, onResume }: Props) {
             <div className="verified-progress-summary">
               <strong className="student-score">{percentage}%</strong>
               <p>
-                {mastered} of {concepts} concepts mastered across {verified.length} latest available
-                subject sessions.
+                {mastered} of {concepts} unique concepts mastered across {subjects.size} subjects
+                and {verified.length} verified assessment sessions.
               </p>
               <progress value={percentage} max={100} aria-label="Verified concept mastery" />
             </div>
@@ -135,6 +163,50 @@ export function VerifiedProgress({ sessions, onResume }: Props) {
               Some sessions could not be verified. Unavailable progress is excluded from the total.
             </p>
           )}
+
+          {subjects.size > 0 && (
+            <section
+              className="verified-progress-summary"
+              aria-label="Consolidated subject mastery"
+            >
+              <h3>Lifetime verified mastery</h3>
+              <p>
+                Previously verified concepts remain visible after a new diagnostic. Each concept is
+                counted only once per subject.
+              </p>
+
+              {[...subjects.entries()].map(([topicId, subject]) => {
+                const percent =
+                  subject.total > 0 ? Math.round((subject.concepts.size / subject.total) * 100) : 0
+
+                return (
+                  <article className="verified-progress-row" key={topicId}>
+                    <div>
+                      <h3>{subject.title}</h3>
+                      <p>
+                        {subject.concepts.size}/{subject.total} unique concepts mastered
+                      </p>
+                      <progress
+                        value={percent}
+                        max={100}
+                        aria-label={`${subject.title} lifetime mastery`}
+                      />
+                      <small>
+                        {percent}% verified across {subject.sessions} sessions
+                      </small>
+                    </div>
+                  </article>
+                )
+              })}
+            </section>
+          )}
+
+          <div className="student-section-title">
+            <div>
+              <h3>Assessment session history</h3>
+              <p>Open an individual learning roadmap or recover an unfinished assessment.</p>
+            </div>
+          </div>
 
           {entries.map(({ session, progress, error }) => {
             const active = progress?.attempts.find(
@@ -159,7 +231,7 @@ export function VerifiedProgress({ sessions, onResume }: Props) {
                         aria-label={`${session.title} verified mastery`}
                       />
 
-                      <small>{progress.mastery_percentage}% verified</small>
+                      <small>{progress.mastery_percentage}% verified in this session</small>
 
                       {active && <p>Unfinished mastery assessment available.</p>}
                     </>
