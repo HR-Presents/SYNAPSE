@@ -1,7 +1,79 @@
 import { test, expect } from '@playwright/test'
 
-const session = '9e9680d5-fca1-4aa2-8aa4-403138337c45'
-const concept = 'linux.filesystem'
+let session: string
+let concept: string
+
+test.beforeAll(async ({ browser }) => {
+  const context = await browser.newContext()
+
+  try {
+    const page = await context.newPage()
+
+    await page.goto('/')
+
+    const fixture = await page.evaluate(async () => {
+      const learningModule = '/src/services/api/learning.ts'
+      const engineModule = '/src/services/api/learning-engine.ts'
+
+      const { learningApi } = await import(learningModule)
+      const { learningEngineApi } = await import(engineModule)
+
+      const learner = await learningApi.createSession('linux-fundamentals')
+
+      const diagnostic = await learningApi.startDiagnostic(learner.id)
+
+      if (diagnostic.questions.length !== 24) {
+        throw new Error('Unexpected diagnostic question count')
+      }
+
+      for (const [index, question] of diagnostic.questions.entries()) {
+        const receipt = await learningApi.submitAnswer({
+          session_id: learner.id,
+          question_id: question.id,
+          selected_index: index % question.options.length,
+          confidence: index % 2 === 0 ? 0.3 : 0.8,
+        })
+
+        if (!receipt.accepted) {
+          throw new Error('Diagnostic answer rejected')
+        }
+      }
+
+      const result = await learningApi.getResults(learner.id)
+
+      if (!result.completed || result.answered !== 24) {
+        throw new Error('Diagnostic fixture incomplete')
+      }
+
+      const progress = await learningEngineApi.getProgress(learner.id)
+
+      const nextConcept = progress.next_concept_id
+
+      if (!nextConcept) {
+        throw new Error('No recommended concept')
+      }
+
+      const assessment = await learningEngineApi.startMastery(
+        learner.id,
+        nextConcept,
+      )
+
+      return {
+        session: learner.id,
+        concept: nextConcept,
+        attempt: assessment.attempt_id,
+        diagnosticScore: result.score,
+      }
+    })
+
+    session = fixture.session
+    concept = fixture.concept
+
+    console.log('Independent learner fixture:', fixture)
+  } finally {
+    await context.close()
+  }
+})
 
 test.describe('Live learning engine integration', () => {
   test.beforeEach(async ({ page }) => {
@@ -34,7 +106,9 @@ test.describe('Live learning engine integration', () => {
     expect(progress.session_id).toBe(session)
     expect(progress.diagnostic_completed).toBe(true)
     expect(progress.total_concepts).toBe(8)
-    expect(progress.mastered_count).toBeGreaterThanOrEqual(1)
+    expect(progress.mastered_count).toBe(0)
+    expect(progress.diagnostic_answered).toBe(24)
+    expect(progress.active_attempt_id).toBeTruthy()
 
     expect(progress.mastery_percentage).toBeCloseTo(
       (progress.mastered_count / progress.total_concepts) * 100,

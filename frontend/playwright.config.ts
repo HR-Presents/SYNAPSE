@@ -8,7 +8,7 @@ export default defineConfig({
   timeout: 90000,
   reporter: [['list'], ['html', { open: 'never' }]],
   use: {
-    baseURL: 'http://127.0.0.1:5175',
+    baseURL: process.env.SYNAPSE_E2E_FRONTEND_URL || 'http://127.0.0.1:5175',
     browserName: 'chromium',
     screenshot: 'only-on-failure',
     trace: 'retain-on-failure',

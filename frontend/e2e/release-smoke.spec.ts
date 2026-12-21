@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 
-const backend = 'http://127.0.0.1:8000/api/v1'
+const backend = process.env.SYNAPSE_E2E_API_URL || 'http://127.0.0.1:8000/api/v1'
 
 test('live backend health', async ({ request }) => {
   const response = await request.get(`${backend}/health`)
