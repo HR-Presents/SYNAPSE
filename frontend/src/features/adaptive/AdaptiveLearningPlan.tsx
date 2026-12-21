@@ -1,3 +1,4 @@
+import { MasteryWorkspace } from './MasteryWorkspace'
 import { PersonalizedTutor } from './PersonalizedTutor'
 import { useEffect, useState } from 'react'
 import { ArrowRight, BookOpen, CheckCircle2, Clock, Lock, Target } from 'lucide-react'
@@ -35,6 +36,7 @@ export function AdaptiveLearningPlan({
   } | null>(null)
 
   const [tutorConcept, setTutorConcept] = useState<string | null>(null)
+  const [masteryConcept, setMasteryConcept] = useState<string | null>(null)
   const [error, setError] = useState('')
   const [revision, setRevision] = useState(0)
 
@@ -90,6 +92,24 @@ export function AdaptiveLearningPlan({
       <section className="student-card adaptive-state" aria-busy="true">
         <p role="status">Preparing your personalized learning plan...</p>
       </section>
+    )
+  }
+
+  if (masteryConcept) {
+    return (
+      <MasteryWorkspace
+        key={`${sessionId}:${masteryConcept}`}
+        sessionId={sessionId}
+        conceptId={masteryConcept}
+        title={
+          data.path.steps.find((step) => step.concept_id === masteryConcept)?.title ??
+          'Mastery assessment'
+        }
+        onClose={() => {
+          setMasteryConcept(null)
+          refresh()
+        }}
+      />
     )
   }
 
@@ -163,6 +183,22 @@ export function AdaptiveLearningPlan({
           max={100}
           aria-label="Verified mastery progress"
         />
+
+        {progress.active_attempt_id && (
+          <button
+            className="primary-button"
+            onClick={() => {
+              const active = progress.attempts.find(
+                (attempt) =>
+                  attempt.attempt_id === progress.active_attempt_id && attempt.status === 'active',
+              )
+
+              if (active) setMasteryConcept(active.concept_id)
+            }}
+          >
+            Resume unfinished assessment
+          </button>
+        )}
 
         {next && !locked.has(next) && (
           <button className="primary-button" onClick={() => setTutorConcept(next)}>
@@ -261,6 +297,15 @@ export function AdaptiveLearningPlan({
               >
                 {complete ? 'Revise' : unavailable ? 'Locked' : 'Open concept'}
               </button>
+
+              {(!unavailable || complete) && (
+                <button
+                  className="secondary-button"
+                  onClick={() => setMasteryConcept(step.concept_id)}
+                >
+                  {complete ? 'View mastery result' : 'Verify mastery'}
+                </button>
+              )}
             </article>
           )
         })}

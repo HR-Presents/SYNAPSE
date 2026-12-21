@@ -1,4 +1,4 @@
-﻿import { z } from 'zod'
+import { z } from 'zod'
 import type { components } from '../../contracts/backend'
 import { apiRequest } from './client'
 
@@ -180,7 +180,7 @@ const progressSchema = z.object({
   diagnostic_completed: z.boolean(),
   diagnostic_answered: count,
   diagnostic_total: count,
-  diagnostic_score: ratio.nullable(),
+  diagnostic_score: ratio.nullish(),
   answered_question_ids: strings,
   total_concepts: count,
   mastered_count: count,
@@ -189,8 +189,8 @@ const progressSchema = z.object({
   mastered_concepts: strings,
   available_concepts: strings,
   locked_concepts: strings,
-  next_concept_id: z.string().nullable(),
-  estimated_remaining_minutes: count,
+  next_concept_id: z.string().nullish(),
+  estimated_remaining_minutes: count.nullish(),
   next_action: z.enum([
     'start_diagnostics',
     'continue_diagnostics',
@@ -199,7 +199,7 @@ const progressSchema = z.object({
     'review_concept',
     'completed',
   ]),
-  active_attempt_id: z.string().nullable(),
+  active_attempt_id: z.string().nullish(),
   total_attempts: count,
   passed_attempts: count,
   failed_attempts: count,
@@ -208,7 +208,7 @@ const progressSchema = z.object({
       attempt_id: identifier,
       concept_id: identifier,
       status: z.enum(['active', 'passed', 'failed']),
-      score: ratio.nullable(),
+      score: ratio.nullish(),
     }),
   ),
 })
