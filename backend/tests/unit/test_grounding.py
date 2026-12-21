@@ -2,12 +2,12 @@ from decimal import Decimal
 
 import pytest
 
+from app.intelligence.context import LearnerContextBuilder
 from app.intelligence.grounding import (
     GroundingViolation,
     numerical_literals,
     validate_grounding,
 )
-from app.intelligence.context import LearnerContextBuilder
 from app.intelligence.tutor import personalized_prompt
 from app.schemas.diagnostics import DiagnosticAnswer
 

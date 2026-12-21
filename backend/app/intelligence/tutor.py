@@ -7,14 +7,14 @@ import unicodedata
 from pydantic import Field
 
 from app.core.config import get_settings
-from app.intelligence.grounding import (
-    GroundingViolation,
-    validate_grounding,
-)
 from app.intelligence.generation import (
     InferenceUnavailable,
     InvalidGeneration,
     StructuredInferenceClient,
+)
+from app.intelligence.grounding import (
+    GroundingViolation,
+    validate_grounding,
 )
 from app.schemas.teaching import (
     TeachingApproach,

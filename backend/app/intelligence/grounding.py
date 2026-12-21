@@ -6,7 +6,6 @@ from decimal import Decimal
 
 from app.schemas.tutor import LearnerContext
 
-
 NUMBER_PATTERN = re.compile(
     r"(?<![\w.])\d+(?:\.\d+)?(?!\w|\.\d)"
 )

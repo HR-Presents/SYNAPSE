@@ -56,3 +56,9 @@ import { afterEach as afterStorageTest } from 'vitest'
 afterStorageTest(() => {
   localStorage.clear()
 })
+
+Object.defineProperty(window, 'scrollTo', {
+  configurable: true,
+  writable: true,
+  value: vi.fn(),
+})
