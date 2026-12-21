@@ -7,6 +7,7 @@ interface RequestOptions {
   method?: 'GET' | 'POST'
   body?: unknown
   signal?: AbortSignal
+  timeoutMs?: number
 }
 
 export async function apiRequest<T>(
@@ -18,7 +19,7 @@ export async function apiRequest<T>(
     throw new ApiRequestError('Invalid API endpoint.', 'INVALID_ENDPOINT')
   }
 
-  const timeout = AbortSignal.timeout(API_TIMEOUT_MS)
+  const timeout = AbortSignal.timeout(options.timeoutMs ?? API_TIMEOUT_MS)
 
   const signal = options.signal ? AbortSignal.any([options.signal, timeout]) : timeout
 
