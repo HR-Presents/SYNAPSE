@@ -109,18 +109,95 @@ function WorkspaceLoading({ onExit }: { onExit: () => void }) {
   )
 }
 
+const navigationStorageKey = 'synapse:workspace-navigation:v1'
+
+type SavedNavigation = {
+  page: Page
+  subjectId: string | null
+  sessionId: string | null
+  workspaceKind: 'assessment' | 'learning' | null
+  conceptId?: string
+}
+
+function loadNavigation(): SavedNavigation | null {
+  try {
+    const raw = localStorage.getItem(navigationStorageKey)
+    if (!raw) return null
+
+    const value = JSON.parse(raw) as SavedNavigation
+
+    const validPage = navigation.some((group) =>
+      group.items.some((item) => item.label === value.page),
+    )
+
+    if (!validPage) return null
+
+    if (value.subjectId !== null && !available.some((subject) => subject.id === value.subjectId)) {
+      return null
+    }
+
+    return {
+      page: value.page,
+      subjectId: value.subjectId,
+      sessionId: typeof value.sessionId === 'string' ? value.sessionId : null,
+      workspaceKind:
+        value.workspaceKind === 'assessment' || value.workspaceKind === 'learning'
+          ? value.workspaceKind
+          : null,
+      conceptId: typeof value.conceptId === 'string' ? value.conceptId : undefined,
+    }
+  } catch {
+    return null
+  }
+}
+
+function recoverWorkspace(saved: SavedNavigation | null): Workspace | null {
+  if (!saved?.subjectId) return null
+
+  const subject = available.find((item) => item.id === saved.subjectId)
+
+  if (!subject) return null
+
+  if (saved.workspaceKind === 'assessment') {
+    const canonical = resolveCurriculumTopic(subject.id) ?? subject.id
+    const draft = loadAssessmentDraft(canonical)
+
+    if (draft.status !== 'ready') return null
+
+    return {
+      kind: 'assessment',
+      subject,
+      newAttempt: false,
+    }
+  }
+
+  if (saved.workspaceKind === 'learning') {
+    return {
+      kind: 'learning',
+      subject,
+    }
+  }
+
+  return null
+}
+
 function App() {
-  const [page, setPage] = useState<Page>('Overview')
+  const [restored] = useState(loadNavigation)
+  const [page, setPage] = useState<Page>(restored?.page ?? 'Overview')
   const [query, setQuery] = useState('')
   const [domainFilter, setDomainFilter] = useState('all')
   const [menuOpen, setMenuOpen] = useState(false)
-  const [selectedTopic, setSelectedTopic] = useState<Subject | null>(null)
-  const [workspace, setWorkspace] = useState<Workspace | null>(null)
+  const [selectedTopic, setSelectedTopic] = useState<Subject | null>(
+    () => available.find((subject) => subject.id === restored?.subjectId) ?? null,
+  )
+  const [workspace, setWorkspace] = useState<Workspace | null>(() => recoverWorkspace(restored))
   const [busy, setBusy] = useState(false)
   const [saved, setSaved] = useState(true)
   const [pending, setPending] = useState<Destination | null>(null)
   const [notice, setNotice] = useState('')
-  const [selectedAttemptId, setSelectedAttemptId] = useState<string | null>(null)
+  const [selectedAttemptId, setSelectedAttemptId] = useState<string | null>(
+    restored?.sessionId ?? null,
+  )
   const [graphSelection, setGraphSelection] = useState<string | null>(null)
   const [motionEnabled, setMotionEnabled] = useState(
     () => !(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false),
@@ -149,6 +226,22 @@ function App() {
       selectionRef.current?.scrollIntoView?.({ behavior: 'auto', block: 'nearest' })
     }
   }, [selectedTopic, workspace])
+
+  useEffect(() => {
+    const navigationState: SavedNavigation = {
+      page,
+      subjectId: selectedTopic?.id ?? null,
+      sessionId: selectedAttemptId,
+      workspaceKind: workspace?.kind ?? null,
+      conceptId: workspace?.kind === 'learning' ? workspace.conceptId : undefined,
+    }
+
+    try {
+      localStorage.setItem(navigationStorageKey, JSON.stringify(navigationState))
+    } catch {
+      // Existing assessment and study storage remain independent.
+    }
+  }, [page, selectedTopic, selectedAttemptId, workspace])
 
   const progress = available.map(subjectProgress)
   const selected = progress.find((item) => item.subject.id === selectedTopic?.id)
