@@ -18,9 +18,17 @@ interface LessonReaderProps {
   topicId: CurriculumTopic
   onExit: () => void
   onAssessment: () => void
+  initialConceptId?: string
+  onSaveStatus?: (saved: boolean) => void
 }
 
-export function LessonReader({ topicId, onExit, onAssessment }: LessonReaderProps) {
+export function LessonReader({
+  topicId,
+  onExit,
+  onAssessment,
+  initialConceptId,
+  onSaveStatus,
+}: LessonReaderProps) {
   const lessons = getLessons(topicId)
 
   const [initialStudy] = useState(() =>
@@ -29,7 +37,10 @@ export function LessonReader({ topicId, onExit, onAssessment }: LessonReaderProp
       lessons.map((lesson) => lesson.concept_id),
     ),
   )
-  const [index, setIndex] = useState(initialStudy.index)
+  const [index, setIndex] = useState(() => {
+    const requestedIndex = lessons.findIndex((lesson) => lesson.concept_id === initialConceptId)
+    return requestedIndex >= 0 ? requestedIndex : initialStudy.index
+  })
   const [completed, setCompleted] = useState<string[]>(initialStudy.completed)
   const [notes, setNotes] = useState<Record<string, string>>(initialStudy.notes)
   const [responses, setResponses] = useState<Record<string, string>>(initialStudy.responses)
@@ -52,13 +63,14 @@ export function LessonReader({ topicId, onExit, onAssessment }: LessonReaderProp
     queueMicrotask(() => {
       if (active) {
         setStorageAvailable(saved)
+        onSaveStatus?.(saved)
       }
     })
 
     return () => {
       active = false
     }
-  }, [topicId, index, completed, notes, responses, hints])
+  }, [topicId, index, completed, notes, responses, hints, onSaveStatus])
 
   const headingRef = useRef<HTMLHeadingElement>(null)
 

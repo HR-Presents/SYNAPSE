@@ -1,15 +1,18 @@
 import { useState } from 'react'
 import type { MisconceptionReport } from '../../schemas/intelligence'
+import type { DiagnosticAssessment } from '../../schemas/diagnostics'
 import { getLesson } from '../learning-library/curriculum'
 
 interface Props {
   report: MisconceptionReport
+  questions?: DiagnosticAssessment['questions']
+  mistakesOnly?: boolean
 }
 
 type Filter = 'all' | 'incorrect' | 'correct'
 
-export function AnswerReview({ report }: Props) {
-  const [filter, setFilter] = useState<Filter>('all')
+export function AnswerReview({ report, questions = [], mistakesOnly = false }: Props) {
+  const [filter, setFilter] = useState<Filter>(mistakesOnly ? 'incorrect' : 'all')
 
   const correct = report.evidence.filter((answer) => answer.correct).length
   const incorrect = report.evidence.length - correct
@@ -59,6 +62,12 @@ export function AnswerReview({ report }: Props) {
                 {answer.correct ? 'Correct' : 'Incorrect'}
               </span>
             </header>
+
+            {questions.find((question) => question.id === answer.question_id) && (
+              <p className="review-question">
+                {questions.find((question) => question.id === answer.question_id)?.prompt}
+              </p>
+            )}
 
             <div className="review-answer-grid">
               <div className={answer.correct ? 'answer-good' : 'answer-wrong'}>

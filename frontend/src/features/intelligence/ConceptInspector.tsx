@@ -2,6 +2,9 @@ import { ArrowRight, BookOpen, CheckCircle2, CircleAlert, Lightbulb, Network } f
 
 import type { MisconceptionReport, ValidatedKnowledgeGraph } from '../../schemas/intelligence'
 
+import type { DiagnosticAssessment } from '../../schemas/diagnostics'
+import { getLesson } from '../learning-library/curriculum'
+
 import { getPrerequisites, getDependents } from './graph-layout'
 
 import './ConceptInspector.css'
@@ -11,9 +14,18 @@ interface Props {
   report: MisconceptionReport
   selectedId: string | null
   onSelect: (id: string) => void
+  questions?: DiagnosticAssessment['questions']
+  onStudyConcept?: (id: string) => void
 }
 
-export function ConceptInspector({ graph, report, selectedId, onSelect }: Props) {
+export function ConceptInspector({
+  graph,
+  report,
+  selectedId,
+  onSelect,
+  questions = [],
+  onStudyConcept,
+}: Props) {
   const concept = graph.nodes.find((node) => node.id === selectedId)
 
   if (!concept) {
@@ -69,9 +81,16 @@ export function ConceptInspector({ graph, report, selectedId, onSelect }: Props)
   return (
     <aside className="concept-breakdown" aria-label="Concept intelligence">
       <header className="cb-header">
-        <span>YOUR CONCEPT BREAKDOWN</span>
         <h2>{concept.label}</h2>
-        <p>Understand your performance and discover what to focus on next.</p>
+        {onStudyConcept && getLesson(concept.id) && (
+          <button
+            type="button"
+            className="primary-button cb-study"
+            onClick={() => onStudyConcept(concept.id)}
+          >
+            Study this concept <ArrowRight size={16} />
+          </button>
+        )}
       </header>
 
       <section className="cb-panel">
@@ -135,26 +154,6 @@ export function ConceptInspector({ graph, report, selectedId, onSelect }: Props)
             )}
           </div>
         </div>
-
-        <div className="cb-metrics">
-          <div className="cb-stat green">
-            <CheckCircle2 aria-hidden="true" />
-            <strong>{correct}</strong>
-            <span>Correct answers</span>
-          </div>
-
-          <div className="cb-stat red">
-            <CircleAlert aria-hidden="true" />
-            <strong>{incorrect}</strong>
-            <span>Answers to review</span>
-          </div>
-
-          <div className="cb-stat amber">
-            <Lightbulb aria-hidden="true" />
-            <strong>{confidentErrors}</strong>
-            <span>Confident mistakes</span>
-          </div>
-        </div>
       </section>
 
       <section className="cb-panel">
@@ -175,7 +174,10 @@ export function ConceptInspector({ graph, report, selectedId, onSelect }: Props)
                 <CircleAlert size={19} aria-hidden="true" />
               )}
 
-              <strong>Response {index + 1}</strong>
+              <strong>
+                {questions.find((question) => question.id === answer.question_id)?.prompt ??
+                  `Response ${index + 1}`}
+              </strong>
 
               <span>{answer.correct ? 'Correct' : 'Incorrect'}</span>
             </summary>

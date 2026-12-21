@@ -1,6 +1,7 @@
 import { useDiagnosticRequest } from './useDiagnosticRequest'
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { learningApi } from '../../services/api/learning'
+import { intelligenceApi } from '../../services/api/intelligence'
 import { IntelligenceErrorBoundary } from '../intelligence/IntelligenceErrorBoundary'
 import { getLesson, resolveCurriculumTopic } from '../learning-library/curriculum'
 import { DiagnosticAssessment } from './DiagnosticAssessment'
@@ -10,7 +11,6 @@ import {
   loadAssessmentHistory,
   summarizeAssessmentHistory,
 } from './assessment-history'
-import { removeAssessmentDraft } from './assessment-storage'
 import {
   loadAssessmentDraft,
   saveAssessmentDraft,
@@ -33,6 +33,10 @@ interface Props {
   topicTitle: string
   onExit: () => void
   motionEnabled?: boolean
+  newAttempt?: boolean
+  onBusyChange?: (busy: boolean) => void
+  onSaveStatus?: (saved: boolean) => void
+  onOpenIntelligence?: (sessionId: string) => void
 }
 
 type State =
@@ -59,6 +63,10 @@ export function LiveDiagnosticWorkflow({
   topicTitle,
   onExit,
   motionEnabled = true,
+  newAttempt = false,
+  onBusyChange,
+  onSaveStatus,
+  onOpenIntelligence,
 }: Props) {
   const [state, setState] = useState<State>(() => {
     const canonicalId = resolveCurriculumTopic(topicId)
@@ -75,6 +83,18 @@ export function LiveDiagnosticWorkflow({
       }
 
       if (saved.status === 'ready') {
+        const history = loadAssessmentHistory(canonicalId)
+        if (
+          newAttempt &&
+          saved.draft.phase === 'completed' &&
+          history.status === 'ready' &&
+          history.attempts.some(
+            (item) => item.result.session_id === saved.draft.assessment.session_id,
+          )
+        ) {
+          return { stage: 'ready' }
+        }
+
         return {
           stage: 'recovery',
           draft: saved.draft,
@@ -136,35 +156,140 @@ export function LiveDiagnosticWorkflow({
     return archived
   }
 
+  async function sendRemaining(
+    draft: AssessmentDraft,
+    controller: AbortController,
+    acceptedIds: ReadonlySet<string>,
+  ) {
+    const { assessment } = draft
+    const total = assessment.total_questions
+    let answered = acceptedIds.size
+
+    setState({ stage: 'submitting', answered, total })
+
+    for (const question of assessment.questions) {
+      if (acceptedIds.has(question.id)) continue
+      const answer = draft.answers[question.id]
+      if (answer?.selectedOption === undefined || answer.confidence === undefined) {
+        throw new Error('Saved assessment responses are incomplete.')
+      }
+
+      const receipt = await learningApi.submitAnswer(
+        {
+          session_id: assessment.session_id,
+          question_id: question.id,
+          selected_index: answer.selectedOption,
+          confidence: confidenceValues[answer.confidence],
+        },
+        controller.signal,
+      )
+      answered += 1
+      if (
+        !receipt.accepted ||
+        receipt.session_id !== assessment.session_id ||
+        receipt.question_id !== question.id ||
+        receipt.answered !== answered ||
+        receipt.total_questions !== total ||
+        receipt.completed !== (answered === total)
+      ) {
+        throw new Error('Backend answer verification failed.')
+      }
+      if (controller.signal.aborted) throw new Error('Assessment request cancelled.')
+      setState({ stage: 'submitting', answered, total })
+    }
+
+    const result = await learningApi.getResults(assessment.session_id, controller.signal)
+    if (
+      result.session_id !== assessment.session_id ||
+      !result.completed ||
+      result.answered !== total ||
+      result.total_questions !== total
+    ) {
+      throw new Error('Diagnostic results are incomplete.')
+    }
+    return result
+  }
+
   async function restoreResult(draft: AssessmentDraft) {
     const controller = acquireRequest()
     if (!controller) return
 
+    onBusyChange?.(true)
     setState({ stage: 'loading' })
 
     try {
-      const result = await learningApi.getResults(draft.assessment.session_id, controller.signal)
+      let result = await learningApi.getResults(draft.assessment.session_id, controller.signal)
 
       if (controller.signal.aborted) return
-
       if (
         result.session_id !== draft.assessment.session_id ||
-        !result.completed ||
-        result.answered !== draft.assessment.total_questions ||
         result.total_questions !== draft.assessment.total_questions
       ) {
         throw new Error('Saved assessment results could not be verified.')
       }
 
+      if (!result.completed) {
+        if (draft.phase !== 'submitting' || result.answered >= result.total_questions) {
+          throw new Error('The server has not confirmed a completed assessment.')
+        }
+
+        // Only resume answers that the server has not recorded. Verify any accepted
+        // responses against the saved question, answer and confidence before continuing.
+        const acceptedIds = new Set<string>()
+        if (result.answered > 0) {
+          const report = await intelligenceApi.getMisconceptions(
+            draft.assessment.session_id,
+            controller.signal,
+          )
+          if (
+            report.topic_id !== draft.topicId ||
+            report.session_id !== draft.assessment.session_id ||
+            report.evidence.length !== result.answered ||
+            report.evidence.filter((answer) => answer.correct).length !== result.correct
+          ) {
+            throw new Error('The server could not confirm the accepted responses.')
+          }
+          for (const evidence of report.evidence) {
+            const question = draft.assessment.questions.find(
+              (item) => item.id === evidence.question_id,
+            )
+            const answer = draft.answers[evidence.question_id]
+            if (
+              !question ||
+              answer?.selectedOption === undefined ||
+              answer.confidence === undefined ||
+              question.concept_id !== evidence.concept_id ||
+              question.options[answer.selectedOption] !== evidence.selected_answer ||
+              Math.abs(confidenceValues[answer.confidence] - evidence.confidence) > 0.0001 ||
+              acceptedIds.has(evidence.question_id)
+            ) {
+              throw new Error('Saved responses do not match the server evidence.')
+            }
+            acceptedIds.add(evidence.question_id)
+          }
+        }
+        if (controller.signal.aborted) return
+        result = await sendRemaining(draft, controller, acceptedIds)
+      }
+
+      if (
+        result.answered !== draft.assessment.total_questions ||
+        result.total_questions !== draft.assessment.total_questions ||
+        !result.completed
+      ) {
+        throw new Error('Saved assessment results could not be verified.')
+      }
+      if (controller.signal.aborted) return
       preserveResult(draft, result)
       setState({ stage: 'results', data: result })
-    } catch {
+    } catch (error) {
       if (!controller.signal.aborted) {
-        setHistoryError('Results are not available yet. Your saved responses have been preserved.')
+        setHistoryError(`${errorMessage(error)} Your saved responses have been preserved.`)
         setState({ stage: 'recovery', draft })
       }
     } finally {
       releaseRequest(controller)
+      if (!controller.signal.aborted) onBusyChange?.(false)
     }
   }
 
@@ -186,11 +311,6 @@ export function LiveDiagnosticWorkflow({
 
       if (active.draft.phase !== 'completed' || !archived) {
         setHistoryError('Recover your existing assessment before starting another.')
-        return
-      }
-
-      if (!removeAssessmentDraft(historyTopic, active.draft.assessment.session_id)) {
-        setHistoryError('Unable to prepare a new assessment safely.')
         return
       }
     } else if (active.status !== 'missing') {
@@ -231,11 +351,19 @@ export function LiveDiagnosticWorkflow({
 
     const existing = loadAssessmentDraft(canonicalId)
 
-    if (existing.status !== 'missing') {
+    const savedHistory = loadAssessmentHistory(canonicalId)
+    const archivedExisting =
+      existing.status === 'ready' &&
+      existing.draft.phase === 'completed' &&
+      savedHistory.status === 'ready' &&
+      savedHistory.attempts.some(
+        (item) => item.result.session_id === existing.draft.assessment.session_id,
+      )
+
+    if (existing.status !== 'missing' && !archivedExisting) {
       setState({
         stage: 'error',
-        message:
-          'An existing assessment is preserved. Recovery is required before starting another.',
+        message: 'An existing assessment is preserved. Recover it before starting another.',
       })
       return
     }
@@ -243,6 +371,7 @@ export function LiveDiagnosticWorkflow({
     const controller = acquireRequest()
     if (!controller) return
 
+    onBusyChange?.(true)
     setState({ stage: 'loading' })
 
     try {
@@ -250,6 +379,13 @@ export function LiveDiagnosticWorkflow({
 
       if (session.topic_id !== canonicalId) {
         throw new Error('Backend returned an unexpected subject.')
+      }
+
+      if (
+        savedHistory.status === 'ready' &&
+        savedHistory.attempts.some((item) => item.result.session_id === session.id)
+      ) {
+        throw new Error('The backend did not create a fresh assessment session.')
       }
 
       const assessment = await learningApi.startDiagnostic(session.id, controller.signal)
@@ -275,7 +411,11 @@ export function LiveDiagnosticWorkflow({
           answers: {},
         }
 
-        saveAssessmentDraft(draft)
+        if (!saveAssessmentDraft(draft)) {
+          throw new Error(
+            'Browser storage is unavailable. Your previous work has not been replaced.',
+          )
+        }
 
         setState({
           stage: 'assessment',
@@ -292,6 +432,7 @@ export function LiveDiagnosticWorkflow({
       }
     } finally {
       releaseRequest(controller)
+      if (!controller.signal.aborted) onBusyChange?.(false)
     }
   }
 
@@ -303,6 +444,7 @@ export function LiveDiagnosticWorkflow({
     const controller = acquireRequest()
     if (!controller) return
 
+    onBusyChange?.(true)
     const total = assessment.total_questions
 
     setState({
@@ -344,53 +486,7 @@ export function LiveDiagnosticWorkflow({
         )
       }
 
-      let answered = 0
-
-      for (const question of assessment.questions) {
-        const answer = answerMap.get(question.id)!
-
-        const receipt = await learningApi.submitAnswer(
-          {
-            session_id: assessment.session_id,
-            question_id: question.id,
-            selected_index: answer.selectedOption,
-            confidence: confidenceValues[answer.confidence],
-          },
-          controller.signal,
-        )
-
-        answered += 1
-
-        if (
-          !receipt.accepted ||
-          receipt.session_id !== assessment.session_id ||
-          receipt.question_id !== question.id ||
-          receipt.answered !== answered ||
-          receipt.total_questions !== total ||
-          receipt.completed !== (answered === total)
-        ) {
-          throw new Error('Backend answer verification failed.')
-        }
-
-        if (controller.signal.aborted) return
-
-        setState({
-          stage: 'submitting',
-          answered,
-          total,
-        })
-      }
-
-      const result = await learningApi.getResults(assessment.session_id, controller.signal)
-
-      if (
-        result.session_id !== assessment.session_id ||
-        !result.completed ||
-        result.answered !== total ||
-        result.total_questions !== total
-      ) {
-        throw new Error('Diagnostic results are incomplete.')
-      }
+      const result = await sendRemaining(submissionDraft, controller, new Set<string>())
 
       if (!controller.signal.aborted) {
         preserveResult(submissionDraft, result)
@@ -406,10 +502,27 @@ export function LiveDiagnosticWorkflow({
       }
     } finally {
       releaseRequest(controller)
+      if (!controller.signal.aborted) onBusyChange?.(false)
+    }
+  }
+
+  function retryInterrupted() {
+    const saved = historyTopic ? loadAssessmentDraft(historyTopic) : null
+    if (saved?.status === 'ready') {
+      if (saved.draft.phase === 'answering') {
+        setState({ stage: 'assessment', data: saved.draft.assessment, draft: saved.draft })
+      } else if (saved.draft.phase === 'completed' && newAttempt) {
+        void start()
+      } else {
+        setState({ stage: 'recovery', draft: saved.draft })
+      }
+    } else {
+      void start()
     }
   }
 
   if (state.stage === 'results' && showIntelligence) {
+    const resultSessionId = state.data.session_id
     const canonicalTopic = resolveCurriculumTopic(topicId)
 
     function returnToResults() {
@@ -443,6 +556,10 @@ export function LiveDiagnosticWorkflow({
                 topicId={canonicalTopic}
                 topicTitle={topicTitle}
                 motionEnabled={motionEnabled}
+                questions={
+                  attempts.find((attempt) => attempt.result.session_id === resultSessionId)?.draft
+                    .assessment.questions
+                }
                 onExit={returnToResults}
               />
             </Suspense>
@@ -452,6 +569,8 @@ export function LiveDiagnosticWorkflow({
     }
   }
 
+  const recoverySessionId = state.stage === 'recovery' ? state.draft.assessment.session_id : null
+
   if (state.stage === 'assessment') {
     return (
       <DiagnosticAssessment
@@ -460,6 +579,7 @@ export function LiveDiagnosticWorkflow({
         questions={state.data.questions}
         mode="live"
         savedDraft={state.draft}
+        onSaveStatus={onSaveStatus}
         onComplete={(answers) => {
           void submit(state.data, answers, state.draft)
         }}
@@ -499,8 +619,14 @@ export function LiveDiagnosticWorkflow({
 
       {state.stage === 'recovery' && (
         <section className="live-history">
-          <h2>Continue your learning journey</h2>
-          <p>Your previous assessment responses are preserved.</p>
+          <h2>
+            {state.draft.phase === 'completed' ? 'Your saved assessment' : 'Submission interrupted'}
+          </h2>
+          <p>
+            {state.draft.phase === 'completed'
+              ? 'View your previous results or begin a separate attempt. Your old score stays in history.'
+              : 'Your responses are saved. Check whether the server completed your submission before retrying.'}
+          </p>
           <button
             type="button"
             className="live-primary"
@@ -508,6 +634,12 @@ export function LiveDiagnosticWorkflow({
           >
             Recover saved assessment
           </button>
+          {state.draft.phase === 'completed' &&
+            attempts.some((item) => item.result.session_id === recoverySessionId) && (
+              <button type="button" className="live-secondary" onClick={retakeAssessment}>
+                Retake assessment
+              </button>
+            )}
         </section>
       )}
 
@@ -534,13 +666,15 @@ export function LiveDiagnosticWorkflow({
           <h2>Assessment interrupted</h2>
           <p>{state.message}</p>
           <p>Saved responses are protected from accidental replacement.</p>
-          <button className="live-primary" onClick={() => void start()}>
+          <button className="live-primary" onClick={retryInterrupted}>
             Retry assessment
           </button>
         </div>
       )}
 
-      {(state.stage === 'ready' || state.stage === 'results' || state.stage === 'recovery') &&
+      {(state.stage === 'ready' ||
+        state.stage === 'recovery' ||
+        (state.stage === 'results' && !onOpenIntelligence)) &&
         historySummary && (
           <section
             className="live-history"
@@ -635,7 +769,14 @@ export function LiveDiagnosticWorkflow({
               ref={intelligenceEntryRef}
               type="button"
               className="live-intelligence-action"
-              onClick={() => setShowIntelligence(true)}
+              onClick={() => {
+                if (
+                  onOpenIntelligence &&
+                  attempts.some((attempt) => attempt.result.session_id === state.data.session_id)
+                )
+                  onOpenIntelligence(state.data.session_id)
+                else setShowIntelligence(true)
+              }}
             >
               Explore my knowledge map
             </button>
@@ -675,7 +816,7 @@ export function LiveDiagnosticWorkflow({
 
                 <p>
                   {concept.correct}/{concept.total} correct
-                  {' · '}
+                  {' / '}
                   {Math.round(concept.score * 100)}%
                 </p>
 

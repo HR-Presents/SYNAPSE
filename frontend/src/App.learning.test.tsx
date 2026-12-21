@@ -2,11 +2,13 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import App from './App'
+import { emptyStudyState, saveStudyState } from './features/learning-library/study-storage'
 
 async function openLearning(domain: RegExp = /linux fundamentals/i) {
   const user = userEvent.setup()
 
   render(<App />)
+  await user.click(screen.getByRole('button', { name: 'My subjects' }))
 
   await user.click(screen.getByRole('button', { name: domain }))
 
@@ -100,7 +102,7 @@ describe('Integrated learning workspace', () => {
 
     expect(
       screen.getByRole('heading', {
-        name: /knowledge,\s*connected/i,
+        name: /my subjects/i,
       }),
     ).toBeInTheDocument()
 
@@ -109,5 +111,21 @@ describe('Integrated learning workspace', () => {
         name: 'Learn from scratch',
       }),
     ).toHaveFocus()
+  })
+  it('finds notebook entries saved under the canonical Linux subject', async () => {
+    expect(
+      saveStudyState('linux-fundamentals', {
+        ...emptyStudyState(),
+        notes: { 'linux.os': 'My saved Linux note' },
+      }),
+    ).toBe(true)
+    const user = userEvent.setup()
+    render(<App />)
+    await user.click(screen.getByRole('button', { name: 'My notebook' }))
+    expect(screen.getByText('My saved Linux note')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Open lesson' }))
+    expect(
+      await screen.findByRole('heading', { name: 'Operating System Basics' }),
+    ).toBeInTheDocument()
   })
 })

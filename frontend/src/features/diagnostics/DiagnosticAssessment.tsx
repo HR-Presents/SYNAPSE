@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { saveAssessmentDraft } from './assessment-storage'
 import type { Confidence, DiagnosticAnswer, DiagnosticAssessmentProps } from './types'
 import './diagnostics.css'
+import './assessment-product.css'
 
 const confidenceOptions: {
   value: Confidence
@@ -32,6 +33,7 @@ export function DiagnosticAssessment({
   questions,
   onComplete,
   onExit,
+  onSaveStatus,
 }: DiagnosticAssessmentProps) {
   const [index, setIndex] = useState(savedDraft?.index ?? 0)
   const [answers, setAnswers] = useState<Record<string, Partial<DiagnosticAnswer>>>(
@@ -62,13 +64,16 @@ export function DiagnosticAssessment({
     let active = true
 
     queueMicrotask(() => {
-      if (active) setStorageAvailable(saved)
+      if (active) {
+        setStorageAvailable(saved)
+        onSaveStatus?.(saved)
+      }
     })
 
     return () => {
       active = false
     }
-  }, [mode, savedDraft, answers, index, reviewing])
+  }, [mode, savedDraft, answers, index, reviewing, onSaveStatus])
   const [confirmExit, setConfirmExit] = useState(false)
 
   const question = questions[index]
@@ -130,7 +135,7 @@ export function DiagnosticAssessment({
   }
 
   return (
-    <section className="diagnostic-shell" aria-label="Diagnostic assessment">
+    <section className="diagnostic-shell assessment-product" aria-label="Diagnostic assessment">
       <header className="diagnostic-header">
         <div>
           <p className="eyebrow">KNOWLEDGE DIAGNOSTICS</p>
@@ -190,123 +195,187 @@ export function DiagnosticAssessment({
         <span className="development-note">{progress}% complete</span>
       </div>
 
-      {reviewing ? (
-        <div className="diagnostic-question">
-          <p className="eyebrow">RESPONSE REVIEW</p>
-          <h3>Review your responses</h3>
+      <div className="assessment-product-layout">
+        <aside className="assessment-navigator" aria-label="Question navigator">
+          <h3>Questions</h3>
+          <p>
+            {completedCount} of {questions.length} answered
+          </p>
 
-          {questions.map((item, position) => {
-            const answer = answers[item.id]
+          <div className="assessment-question-grid">
+            {questions.map((item, position) => {
+              const answer = answers[item.id]
+              const answered =
+                answer?.selectedOption !== undefined && answer.confidence !== undefined
+              const selected = !reviewing && position === index
 
-            return (
-              <article key={item.id} className="diagnostic-review-item">
-                <h4>
-                  {position + 1}. {item.prompt}
-                </h4>
-                <p>
-                  {answer?.selectedOption !== undefined
-                    ? item.options[answer.selectedOption]
-                    : 'Not answered'}
-                </p>
-                <p>Confidence: {answer?.confidence ?? 'Not selected'}</p>
-
+              return (
                 <button
-                  className="secondary-button"
+                  key={item.id}
+                  type="button"
+                  aria-label={`Go to question ${position + 1}, ${answered ? 'answered' : 'not answered'}`}
+                  aria-current={selected ? 'step' : undefined}
+                  data-answered={answered}
                   onClick={() => {
                     setIndex(position)
                     setReviewing(false)
                   }}
                 >
-                  Edit question {position + 1}
+                  {position + 1}
                 </button>
-              </article>
-            )
-          })}
-
-          <div className="diagnostic-actions">
-            <button className="secondary-button" onClick={() => setReviewing(false)}>
-              Back to questions
-            </button>
-
-            <button
-              className="diagnostic-primary"
-              disabled={completedCount !== questions.length}
-              onClick={completeAssessment}
-            >
-              Finish assessment
-            </button>
+              )
+            })}
           </div>
-        </div>
-      ) : (
-        <div className="diagnostic-question">
-          <p className="eyebrow">
-            QUESTION {index + 1} OF {questions.length}
-          </p>
 
-          <fieldset>
-            <legend>{question.prompt}</legend>
-
-            <div className="diagnostic-options">
-              {question.options.map((option, optionIndex) => (
-                <label className="diagnostic-option" key={optionIndex}>
-                  <input
-                    type="radio"
-                    name={`answer-${question.id}`}
-                    checked={current.selectedOption === optionIndex}
-                    onChange={() => updateAnswer({ selectedOption: optionIndex })}
-                  />
-                  <span>{option}</span>
-                </label>
-              ))}
-            </div>
-          </fieldset>
-
-          <fieldset className="confidence-section">
-            <legend>How confident are you?</legend>
-
-            <div className="confidence-grid">
-              {confidenceOptions.map((option) => (
-                <label className="confidence-option" key={option.value}>
-                  <input
-                    type="radio"
-                    name={`confidence-${question.id}`}
-                    checked={current.confidence === option.value}
-                    onChange={() => updateAnswer({ confidence: option.value })}
-                  />
-                  <span>
-                    <strong>{option.label}</strong>
-                    <small>{option.description}</small>
-                  </span>
-                </label>
-              ))}
-            </div>
-          </fieldset>
-
-          <div className="diagnostic-actions">
-            <button
-              className="secondary-button"
-              disabled={index === 0}
-              onClick={() => setIndex((value) => value - 1)}
-            >
-              Previous question
-            </button>
-
-            <button
-              className="diagnostic-primary"
-              disabled={!canContinue}
-              onClick={() => {
-                if (index === questions.length - 1) {
-                  setReviewing(true)
-                } else {
-                  setIndex((value) => value + 1)
-                }
-              }}
-            >
-              {index === questions.length - 1 ? 'Review responses' : 'Next question'}
-            </button>
+          <div className="assessment-navigator-legend">
+            <span>
+              <i data-state="answered" /> Answered
+            </span>
+            <span>
+              <i data-state="current" /> Current question
+            </span>
+            <span>
+              <i data-state="pending" /> Not answered
+            </span>
           </div>
-        </div>
-      )}
+
+          <button
+            type="button"
+            className="secondary-button assessment-review-entry"
+            disabled={completedCount !== questions.length}
+            onClick={() => setReviewing(true)}
+          >
+            Review all answers
+          </button>
+        </aside>
+
+        {reviewing ? (
+          <div className="diagnostic-question">
+            <p className="eyebrow">RESPONSE REVIEW</p>
+            <h3>Review your responses</h3>
+
+            {questions.map((item, position) => {
+              const answer = answers[item.id]
+
+              return (
+                <article key={item.id} className="diagnostic-review-item">
+                  <h4>
+                    {position + 1}. {item.prompt}
+                  </h4>
+                  <p>
+                    {answer?.selectedOption !== undefined
+                      ? item.options[answer.selectedOption]
+                      : 'Not answered'}
+                  </p>
+                  <p>Confidence: {answer?.confidence ?? 'Not selected'}</p>
+
+                  <button
+                    className="secondary-button"
+                    onClick={() => {
+                      setIndex(position)
+                      setReviewing(false)
+                    }}
+                  >
+                    Edit question {position + 1}
+                  </button>
+                </article>
+              )
+            })}
+
+            <div className="diagnostic-actions">
+              <button className="secondary-button" onClick={() => setReviewing(false)}>
+                Back to questions
+              </button>
+
+              <button
+                className="diagnostic-primary"
+                disabled={completedCount !== questions.length}
+                onClick={completeAssessment}
+              >
+                Finish assessment
+              </button>
+            </div>
+          </div>
+        ) : (
+          <div className="diagnostic-question">
+            <p className="eyebrow">
+              QUESTION {index + 1} OF {questions.length}
+            </p>
+
+            <fieldset>
+              <legend>{question.prompt}</legend>
+
+              <div className="diagnostic-options">
+                {question.options.map((option, optionIndex) => (
+                  <label className="diagnostic-option" key={optionIndex}>
+                    <input
+                      type="radio"
+                      name={`answer-${question.id}`}
+                      checked={current.selectedOption === optionIndex}
+                      onChange={() => updateAnswer({ selectedOption: optionIndex })}
+                    />
+                    <span>{option}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset className="confidence-section">
+              <legend>How confident are you?</legend>
+
+              <div className="confidence-grid">
+                {confidenceOptions.map((option) => (
+                  <label className="confidence-option" key={option.value}>
+                    <input
+                      type="radio"
+                      name={`confidence-${question.id}`}
+                      checked={current.confidence === option.value}
+                      onChange={() => updateAnswer({ confidence: option.value })}
+                    />
+                    <span>
+                      <strong>{option.label}</strong>
+                      <small>{option.description}</small>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <div className="diagnostic-actions">
+              <button
+                className="secondary-button"
+                disabled={index === 0}
+                onClick={() => setIndex((value) => value - 1)}
+              >
+                Previous question
+              </button>
+
+              <button
+                className="diagnostic-primary"
+                disabled={!canContinue}
+                onClick={() => {
+                  if (index === questions.length - 1) {
+                    const missing = questions.findIndex((item) => {
+                      const answer = answers[item.id]
+                      return answer?.selectedOption === undefined || answer.confidence === undefined
+                    })
+
+                    if (missing >= 0) {
+                      setIndex(missing)
+                    } else {
+                      setReviewing(true)
+                    }
+                  } else {
+                    setIndex((value) => value + 1)
+                  }
+                }}
+              >
+                {index === questions.length - 1 ? 'Review responses' : 'Next question'}
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
     </section>
   )
 }

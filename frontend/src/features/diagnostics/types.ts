@@ -16,4 +16,5 @@ export interface DiagnosticAssessmentProps {
   questions: Question[]
   onComplete: (answers: DiagnosticAnswer[]) => void
   onExit: () => void
+  onSaveStatus?: (saved: boolean) => void
 }

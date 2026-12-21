@@ -82,25 +82,13 @@ export function UnderstandingAnalytics({ graph, report, selectedId, onSelect }: 
       <section className="sr-panel">
         <div className="sr-summary">
           <div className="sr-score">
-            <svg viewBox="0 0 120 120" aria-hidden="true">
-              <circle cx="60" cy="60" r="49" fill="none" stroke="#e8edf4" strokeWidth="9" />
-              <circle
-                cx="60"
-                cy="60"
-                r="49"
-                fill="none"
-                stroke="#6856c5"
-                strokeWidth="9"
-                strokeLinecap="round"
-                pathLength="100"
-                strokeDasharray={`${(data.understanding ?? 0) * 100} 100`}
-                transform="rotate(-90 60 60)"
-              />
-            </svg>
-            <div>
-              <strong>{percent(data.understanding)}</strong>
-              <small>Accuracy</small>
-            </div>
+            <small>Answer accuracy</small>
+            <strong>{percent(data.understanding)}</strong>
+            <progress
+              value={data.understanding ?? 0}
+              max={1}
+              aria-label="Diagnostic answer accuracy"
+            />
           </div>
 
           <div>

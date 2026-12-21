@@ -9,13 +9,15 @@ describe('SYNAPSE learning workspace', () => {
 
     expect(
       screen.getByRole('heading', {
-        name: /knowledge,\s*connected/i,
+        name: /your learning journey/i,
       }),
     ).toBeInTheDocument()
   })
 
-  it('displays both initial learning domains', () => {
+  it('displays both initial learning domains', async () => {
+    const user = userEvent.setup()
     render(<App />)
+    await user.click(screen.getByRole('button', { name: 'My subjects' }))
 
     expect(
       screen.getByRole('button', {
@@ -34,6 +36,7 @@ describe('SYNAPSE learning workspace', () => {
     const user = userEvent.setup()
     render(<App />)
 
+    await user.click(screen.getByRole('button', { name: 'My subjects' }))
     const topic = screen.getByRole('button', {
       name: /linux fundamentals/i,
     })
@@ -53,6 +56,7 @@ describe('SYNAPSE learning workspace', () => {
     const user = userEvent.setup()
     render(<App />)
 
+    await user.click(screen.getByRole('button', { name: 'My subjects' }))
     await user.click(
       screen.getByRole('button', {
         name: /networking fundamentals/i,

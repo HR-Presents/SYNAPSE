@@ -10,6 +10,7 @@ import { KnowledgeGraph } from './KnowledgeGraph'
 import { ConceptInspector } from './ConceptInspector'
 import { intelligenceApi } from '../../services/api/intelligence'
 
+import type { DiagnosticAssessment } from '../../schemas/diagnostics'
 import type { ValidatedKnowledgeGraph, MisconceptionReport } from '../../schemas/intelligence'
 
 import { validateIntelligenceEvidence } from './validate-intelligence'
@@ -23,6 +24,11 @@ interface IntelligenceWorkspaceProps {
   topicTitle: string
   onExit: () => void
   motionEnabled?: boolean
+  dedicatedView?: IntelligenceView
+  questions?: DiagnosticAssessment['questions']
+  initialSelectedId?: string | null
+  onViewChange?: (view: IntelligenceView, conceptId?: string) => void
+  onStudyConcept?: (id: string) => void
 }
 
 type WorkspaceState =
@@ -43,15 +49,20 @@ function SessionIntelligenceWorkspace({
   topicTitle,
   onExit,
   motionEnabled = true,
+  dedicatedView,
+  questions,
+  initialSelectedId,
+  onViewChange,
+  onStudyConcept,
 }: IntelligenceWorkspaceProps) {
   const [state, setState] = useState<WorkspaceState>({
     status: 'loading',
   })
 
   const [attempt, setAttempt] = useState(0)
-  const [view, setView] = useState<IntelligenceView>('overview')
+  const [view, setView] = useState<IntelligenceView>(dedicatedView ?? 'overview')
 
-  const [selectedId, setSelectedId] = useState<string | null>(null)
+  const [selectedId, setSelectedId] = useState<string | null>(initialSelectedId ?? null)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -67,7 +78,11 @@ function SessionIntelligenceWorkspace({
 
         if (controller.signal.aborted) return
 
-        setSelectedId(null)
+        setSelectedId(
+          initialSelectedId && graph.nodes.some((node) => node.id === initialSelectedId)
+            ? initialSelectedId
+            : null,
+        )
 
         setState({
           status: 'ready',
@@ -88,7 +103,16 @@ function SessionIntelligenceWorkspace({
     void loadIntelligence()
 
     return () => controller.abort()
-  }, [sessionId, topicId, attempt])
+  }, [sessionId, topicId, attempt, initialSelectedId])
+
+  function changeView(next: IntelligenceView, conceptId?: string) {
+    if (dedicatedView && onViewChange) {
+      onViewChange(next, conceptId)
+    } else {
+      if (conceptId) setSelectedId(conceptId)
+      setView(next)
+    }
+  }
 
   function retry() {
     setState({ status: 'loading' })
@@ -96,11 +120,14 @@ function SessionIntelligenceWorkspace({
   }
 
   return (
-    <section className="intelligence-workspace" aria-label="Knowledge intelligence workspace">
+    <section
+      className={`intelligence-workspace ${dedicatedView ? 'dedicated-intelligence' : ''}`}
+      aria-label="Knowledge intelligence workspace"
+    >
       <header className="intelligence-workspace-header">
         <button type="button" className="intelligence-back" onClick={onExit}>
           <ArrowLeft size={17} aria-hidden="true" />
-          Back to assessment results
+          {dedicatedView ? 'Back to assessment history' : 'Back to assessment results'}
         </button>
 
         <div className="intelligence-heading">
@@ -171,7 +198,7 @@ function SessionIntelligenceWorkspace({
           </div>
 
           <div className="intelligence-shell">
-            <IntelligenceNavigation value={view} onChange={setView} />
+            {!dedicatedView && <IntelligenceNavigation value={view} onChange={setView} />}
 
             <div className="intelligence-view">
               {view === 'overview' && (
@@ -180,16 +207,13 @@ function SessionIntelligenceWorkspace({
                     graph={state.graph}
                     report={state.report}
                     selectedId={selectedId}
-                    onSelect={(id) => {
-                      setSelectedId(id)
-                      setView('graph')
-                    }}
+                    onSelect={(id) => changeView('graph', id)}
                   />
 
                   <button
                     type="button"
                     className="intelligence-next"
-                    onClick={() => setView('answers')}
+                    onClick={() => changeView('answers')}
                   >
                     Review my answers
                   </button>
@@ -198,12 +222,16 @@ function SessionIntelligenceWorkspace({
 
               {view === 'answers' && (
                 <>
-                  <AnswerReview report={state.report} />
+                  <AnswerReview
+                    report={state.report}
+                    questions={questions}
+                    mistakesOnly={dedicatedView === 'answers'}
+                  />
 
                   <button
                     type="button"
                     className="intelligence-next"
-                    onClick={() => setView('graph')}
+                    onClick={() => changeView('graph')}
                   >
                     Explore my knowledge gaps
                   </button>
@@ -223,6 +251,8 @@ function SessionIntelligenceWorkspace({
                     graph={state.graph}
                     report={state.report}
                     selectedId={selectedId}
+                    questions={questions}
+                    onStudyConcept={onStudyConcept}
                     onSelect={setSelectedId}
                   />
                 </div>

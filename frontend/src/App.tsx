@@ -1,366 +1,1126 @@
-import { SynapseLogo } from './components/ui/SynapseLogo'
-import { WorkspaceErrorBoundary } from './components/ui/WorkspaceErrorBoundary'
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
-import { KnowledgeCore } from './components/ui/KnowledgeCore'
-import { WorkflowIllustration } from './components/ui/LearningIllustration'
-import { SubjectLibrary } from './features/topics/SubjectLibrary'
-import { getStudySummary } from './features/learning-library/study-summary'
-
 import {
-  curriculum,
+  ArrowRight,
+  BookOpen,
+  ChartNoAxesCombined,
+  ClipboardCheck,
+  History,
+  Layers,
+  LayoutDashboard,
+  LibraryBig,
+  Menu,
+  Network,
+  NotebookPen,
+  Target,
+} from 'lucide-react'
+import { SynapseLogo } from './components/ui/SynapseLogo'
+import { KnowledgeCore } from './components/ui/KnowledgeCore'
+import { WorkspaceErrorBoundary } from './components/ui/WorkspaceErrorBoundary'
+import { domains, searchDomains, subjects, type Subject } from './features/topics/catalog'
+import { loadAssessmentHistory } from './features/diagnostics/assessment-history'
+import { loadAssessmentDraft } from './features/diagnostics/assessment-storage'
+import { getStudySummary } from './features/learning-library/study-summary'
+import {
+  getLesson,
+  getLessons,
   resolveCurriculumTopic,
-  getAvailableCurriculumTopics,
 } from './features/learning-library/curriculum'
-import type { Topic } from './types/api'
+import { loadStudyState } from './features/learning-library/study-storage'
+import { IntelligenceErrorBoundary } from './features/intelligence/IntelligenceErrorBoundary'
+import type { IntelligenceView } from './features/intelligence/IntelligenceNavigation'
 import './App.css'
 import './styles/brand.css'
+import './styles/product-workspace.css'
+import './styles/unified-shell.css'
+import './styles/student-product.css'
 
 const LazyLessonReader = lazy(() =>
   import('./features/learning-library/LessonReader').then((module) => ({
     default: module.LessonReader,
   })),
 )
-
 const LazyLiveDiagnosticWorkflow = lazy(() =>
   import('./features/diagnostics/LiveDiagnosticWorkflow').then((module) => ({
     default: module.LiveDiagnosticWorkflow,
   })),
 )
+const LazyIntelligenceWorkspace = lazy(() =>
+  import('./features/intelligence/IntelligenceWorkspace').then((module) => ({
+    default: module.IntelligenceWorkspace,
+  })),
+)
 
-function WorkspaceLoading({
-  mode,
-  onExit,
-}: {
-  mode: 'learning' | 'assessment'
-  onExit: () => void
-}) {
+const navigation = [
+  {
+    title: 'Workspace',
+    items: [
+      { label: 'Overview', Icon: LayoutDashboard },
+      { label: 'My subjects', Icon: LibraryBig },
+      { label: 'My progress', Icon: ChartNoAxesCombined },
+    ],
+  },
+  {
+    title: 'Understand',
+    items: [
+      { label: 'Assessment', Icon: ClipboardCheck },
+      { label: 'Concept explorer', Icon: Layers },
+      { label: 'Knowledge map', Icon: Network },
+      { label: 'Mistake journal', Icon: BookOpen },
+      { label: 'Assessment history', Icon: History },
+    ],
+  },
+  {
+    title: 'Improve',
+    items: [
+      { label: 'Learning plan', Icon: Target },
+      { label: 'My notebook', Icon: NotebookPen },
+    ],
+  },
+] as const
+
+type Page = (typeof navigation)[number]['items'][number]['label']
+type Workspace =
+  | { kind: 'assessment'; subject: Subject; newAttempt: boolean }
+  | {
+      kind: 'learning'
+      subject: Subject
+      conceptId?: string
+    }
+type Destination = { page: Page; subject: Subject | null; workspace?: Workspace }
+
+const available = subjects.filter((subject) => subject.status === 'available')
+
+function subjectProgress(subject: Subject) {
+  const canonical = resolveCurriculumTopic(subject.id) ?? subject.id
+  return {
+    subject,
+    canonical,
+    study: getStudySummary(canonical),
+    draft: loadAssessmentDraft(canonical),
+    history: loadAssessmentHistory(canonical),
+  }
+}
+
+function WorkspaceLoading({ onExit }: { onExit: () => void }) {
   return (
-    <section className="workspace-loading" aria-label="Loading workspace">
-      <div role="status" aria-live="polite">
-        <span className="workspace-loading-indicator" aria-hidden="true" />
-
-        <p className="eyebrow">SYNAPSE LEARNING INTELLIGENCE</p>
-
-        <h2>{mode === 'learning' ? 'Preparing your lessons' : 'Preparing your assessment'}</h2>
-
-        <p>Loading your learning workspace.</p>
-      </div>
-
-      <button className="secondary-button" type="button" onClick={onExit}>
+    <section className="student-empty" aria-label="Loading workspace">
+      <p role="status">Preparing your workspace...</p>
+      <button className="secondary-button" onClick={onExit}>
         Return to workspace
       </button>
     </section>
   )
 }
 
-const stages = [
-  ['01', 'Diagnose', 'Discover gaps in your understanding.'],
-  ['02', 'Connect', 'Explore relationships between concepts.'],
-  ['03', 'Learn', 'Follow a personalized learning path.'],
-  ['04', 'Master', 'Demonstrate genuine mastery.'],
-]
-
 function App() {
-  const [selectedTopic, setSelectedTopic] = useState<Topic | null>(null)
-
-  const [activeTopic, setActiveTopic] = useState<Topic | null>(null)
-  const [learningTopic, setLearningTopic] = useState<Topic | null>(null)
-
-  const workspaceActive = Boolean(activeTopic || learningTopic)
-  const studySummary = selectedTopic ? getStudySummary(selectedTopic.id) : null
-
-  const learningCurriculumId = learningTopic ? resolveCurriculumTopic(learningTopic.id) : undefined
-
+  const [page, setPage] = useState<Page>('Overview')
+  const [query, setQuery] = useState('')
+  const [domainFilter, setDomainFilter] = useState('all')
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [selectedTopic, setSelectedTopic] = useState<Subject | null>(null)
+  const [workspace, setWorkspace] = useState<Workspace | null>(null)
+  const [busy, setBusy] = useState(false)
+  const [saved, setSaved] = useState(true)
+  const [pending, setPending] = useState<Destination | null>(null)
+  const [notice, setNotice] = useState('')
+  const [selectedAttemptId, setSelectedAttemptId] = useState<string | null>(null)
+  const [graphSelection, setGraphSelection] = useState<string | null>(null)
   const [motionEnabled, setMotionEnabled] = useState(
     () => !(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false),
   )
-
   const mainRef = useRef<HTMLElement>(null)
   const selectionRef = useRef<HTMLElement>(null)
   const startButtonRef = useRef<HTMLButtonElement>(null)
   const learnButtonRef = useRef<HTMLButtonElement>(null)
-  const previousWorkspace = useRef<'learning' | 'assessment' | null>(null)
+  const previousWorkspace = useRef<Workspace['kind'] | null>(null)
 
   useEffect(() => {
-    if (activeTopic) {
+    if (workspace?.kind === 'assessment') {
       previousWorkspace.current = 'assessment'
       mainRef.current?.focus()
-    } else if (learningTopic) {
+    } else if (workspace?.kind === 'learning') {
       previousWorkspace.current = 'learning'
     } else if (previousWorkspace.current) {
-      if (previousWorkspace.current === 'learning') {
-        learnButtonRef.current?.focus()
-      } else {
-        startButtonRef.current?.focus()
-      }
-
+      const target = previousWorkspace.current === 'learning' ? learnButtonRef : startButtonRef
+      target.current?.focus()
       previousWorkspace.current = null
     }
-  }, [activeTopic, learningTopic])
+  }, [workspace])
 
   useEffect(() => {
-    if (selectedTopic && !workspaceActive) {
-      selectionRef.current?.scrollIntoView?.({
-        behavior: 'auto',
-        block: 'nearest',
-      })
+    if (selectedTopic && !workspace) {
+      selectionRef.current?.scrollIntoView?.({ behavior: 'auto', block: 'nearest' })
     }
-  }, [selectedTopic, workspaceActive])
+  }, [selectedTopic, workspace])
+
+  const progress = available.map(subjectProgress)
+  const selected = progress.find((item) => item.subject.id === selectedTopic?.id)
+  const records = progress
+    .flatMap(({ subject, canonical, history }) =>
+      history.status === 'ready'
+        ? history.attempts.map((attempt) => ({ subject, canonical, attempt }))
+        : [],
+    )
+    .sort((a, b) => b.attempt.completedAt.localeCompare(a.attempt.completedAt))
+  const latestRecord = records[0]
+  const subjectRecords = records.filter((record) => record.subject.id === selectedTopic?.id)
+  const currentRecord =
+    subjectRecords.find((record) => record.attempt.result.session_id === selectedAttemptId) ??
+    subjectRecords[0]
+  const incomplete = progress.filter(
+    ({ draft }) => draft.status === 'ready' && draft.draft.phase !== 'completed',
+  )
+  const studied = progress.filter(({ study }) => study?.started)
+  const finishedLessons = progress.reduce((sum, item) => sum + (item.study?.completed ?? 0), 0)
+  const totalLessons = progress.reduce((sum, item) => sum + (item.study?.total ?? 0), 0)
+  const lessonPercent = totalLessons > 0 ? Math.round((finishedLessons / totalLessons) * 100) : 0
+  const activePage =
+    workspace?.kind === 'assessment'
+      ? 'Assessment'
+      : workspace?.kind === 'learning'
+        ? 'My subjects'
+        : page
+  const resumeDraft = selected?.draft.status === 'ready' ? selected.draft.draft : null
+  const canRetake =
+    resumeDraft?.phase === 'completed' &&
+    subjectRecords.some(
+      (record) => record.attempt.result.session_id === resumeDraft.assessment.session_id,
+    )
+
+  function applyDestination(destination: Destination) {
+    if (destination.subject?.id !== selectedTopic?.id) {
+      setSelectedAttemptId(null)
+      setGraphSelection(null)
+    }
+    setSelectedTopic(destination.subject)
+    setPage(destination.page)
+    setWorkspace(destination.workspace ?? null)
+    setBusy(false)
+    setSaved(true)
+    setPending(null)
+    setNotice('')
+    setMenuOpen(false)
+    window.scrollTo(0, 0)
+  }
+
+  function go(destination: Destination) {
+    if (busy) {
+      setNotice('Please wait for the assessment request to finish. Your responses are protected.')
+      return
+    }
+    if (workspace && !saved) {
+      setPending(destination)
+      return
+    }
+    applyDestination(destination)
+  }
+
+  function navigate(next: Page) {
+    go({ page: next, subject: selectedTopic })
+  }
+
+  function launchLearning(subject: Subject, conceptId?: string) {
+    go({ page, subject, workspace: { kind: 'learning', subject, conceptId } })
+  }
+
+  function launchAssessment(subject: Subject, newAttempt = false) {
+    go({ page, subject, workspace: { kind: 'assessment', subject, newAttempt } })
+  }
+
+  function closeWorkspace() {
+    go({ page, subject: selectedTopic })
+  }
+
+  function openEvidence(subject: Subject, sessionId: string, view: Page) {
+    setWorkspace(null)
+    setBusy(false)
+    setSaved(true)
+    setSelectedAttemptId(sessionId)
+    setGraphSelection(null)
+    setSelectedTopic(subject)
+    setPage(view)
+  }
+
+  function changeIntelligenceView(view: IntelligenceView, conceptId?: string) {
+    setGraphSelection(conceptId ?? null)
+    setPage(
+      view === 'graph'
+        ? 'Knowledge map'
+        : view === 'answers'
+          ? 'Mistake journal'
+          : 'Concept explorer',
+    )
+  }
+
+  const view =
+    page === 'Knowledge map' ? 'graph' : page === 'Mistake journal' ? 'answers' : 'overview'
+  const studySummary = selected?.study
 
   return (
-    <div className={`app-shell ${motionEnabled ? '' : 'motion-paused'}`}>
+    <div
+      className={`app-shell product-workspace unified-app ${motionEnabled ? '' : 'motion-paused'}`}
+    >
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-
-      <header className="app-header">
-        {workspaceActive ? (
-          <span className="brand">
-            <SynapseLogo />
-          </span>
-        ) : (
-          <a className="brand" href="#main" aria-label="SYNAPSE home">
-            <SynapseLogo />
-          </a>
-        )}
-
-        {workspaceActive ? (
-          <span className="workspace-mode">
-            {learningTopic ? 'Learning workspace' : 'Diagnostic workspace'}
-          </span>
-        ) : (
-          <nav aria-label="Main navigation">
-            <a href="#domains">Learning domains</a>
-            <a href="#workflow">How it works</a>
-          </nav>
-        )}
-
-        <button
-          className="motion-control"
-          type="button"
-          aria-pressed={motionEnabled}
-          onClick={() => setMotionEnabled((enabled) => !enabled)}
-        >
-          Motion: {motionEnabled ? 'on' : 'off'}
-        </button>
-      </header>
-
-      <main id="main" className="main-content" ref={mainRef} tabIndex={-1}>
-        {learningTopic && learningCurriculumId ? (
-          <WorkspaceErrorBoundary
-            key={`learning:${learningTopic.id}`}
-            mode="learning"
-            onExit={() => setLearningTopic(null)}
-          >
-            <Suspense
-              fallback={<WorkspaceLoading mode="learning" onExit={() => setLearningTopic(null)} />}
-            >
-              <LazyLessonReader
-                key={learningTopic.id}
-                topicId={learningCurriculumId}
-                onExit={() => setLearningTopic(null)}
-                onAssessment={() => {
-                  setActiveTopic(learningTopic)
-                  setLearningTopic(null)
-                }}
-              />
-            </Suspense>
-          </WorkspaceErrorBoundary>
-        ) : activeTopic ? (
-          <WorkspaceErrorBoundary
-            key={`assessment:${activeTopic.id}`}
-            mode="assessment"
-            onExit={() => setActiveTopic(null)}
-          >
-            <Suspense
-              fallback={<WorkspaceLoading mode="assessment" onExit={() => setActiveTopic(null)} />}
-            >
-              <LazyLiveDiagnosticWorkflow
-                key={activeTopic.id}
-                topicId={activeTopic.id}
-                topicTitle={activeTopic.title}
-                motionEnabled={motionEnabled}
-                onExit={() => setActiveTopic(null)}
-              />
-            </Suspense>
-          </WorkspaceErrorBoundary>
-        ) : (
-          <>
-            <section className="hero" aria-labelledby="hero-title">
-              <div className="hero-copy">
-                <p className="eyebrow">A MORE MEANINGFUL WAY TO LEARN</p>
-
-                <h1 id="hero-title">
-                  Knowledge,
-                  <span>connected.</span>
-                </h1>
-
-                <p className="hero-description">
-                  Discover what you know, understand what you are missing, and develop genuine
-                  mastery through adaptive learning.
-                </p>
-
-                <a className="primary-button" href="#domains">
-                  Explore learning domains
-                  <span aria-hidden="true"> &rarr;</span>
-                </a>
-
-                <p className="development-note">
-                  Discover your strengths and build deeper understanding.
-                </p>
-              </div>
-
-              <KnowledgeCore motionEnabled={motionEnabled} />
-            </section>
-
-            <section id="domains" className="section">
-              <p className="eyebrow">LEARNING WORKSPACE</p>
-
-              <h2>Your learning workspace</h2>
-
-              <p className="section-description">
-                Begin with a topic. SYNAPSE will adapt your learning experience to your
-                understanding.
-              </p>
-
-              <p className="development-note">
-                {curriculum.lessons.length} guided lessons across{' '}
-                {getAvailableCurriculumTopics().length} available subjects. Diagnostic assessments
-                are evaluated by the local backend.
-              </p>
-
-              {selectedTopic && (
-                <section
-                  className="selection-panel"
-                  ref={selectionRef}
-                  aria-label="Selected learning domain"
-                  aria-live="polite"
-                >
-                  <div>
-                    <p className="eyebrow">SELECTED DOMAIN</p>
-
-                    <h3>{selectedTopic.title}</h3>
-
-                    <p>
-                      Choose guided lessons or check your existing understanding through an
-                      assessment.
-                    </p>
-                  </div>
-
-                  {studySummary?.started && (
-                    <div className="returning-learner">
-                      <p className="eyebrow">YOUR SAVED PROGRESS</p>
-
-                      <div className="returning-learner-heading">
-                        <strong>
-                          {studySummary.finished
-                            ? 'Course completed'
-                            : 'Continue your learning journey'}
-                        </strong>
-
-                        <strong>{studySummary.percentage}%</strong>
-                      </div>
-
-                      <progress
-                        value={studySummary.completed}
-                        max={studySummary.total}
-                        aria-label="Saved subject progress"
-                      />
-
-                      <p>
-                        {studySummary.completed} of {studySummary.total} lessons completed
-                      </p>
-
-                      <p>Last opened: {studySummary.currentConcept}</p>
-
-                      <small>
-                        Study progress is saved on this device. Verified mastery is measured
-                        separately.
-                      </small>
-                    </div>
-                  )}
-
-                  <div className="selection-actions">
-                    <button
-                      className="secondary-button"
-                      type="button"
-                      onClick={() => setSelectedTopic(null)}
-                    >
-                      Clear selection
-                    </button>
-
-                    <button
-                      className="secondary-button learn-entry-button"
-                      type="button"
-                      ref={learnButtonRef}
-                      disabled={!resolveCurriculumTopic(selectedTopic.id)}
-                      onClick={() => {
-                        if (resolveCurriculumTopic(selectedTopic.id)) {
-                          setLearningTopic(selectedTopic)
-                        }
-                      }}
-                    >
-                      {studySummary?.finished
-                        ? 'Review lessons'
-                        : studySummary?.started
-                          ? 'Resume learning'
-                          : 'Learn from scratch'}
-                    </button>
-
-                    <button
-                      className="primary-button"
-                      type="button"
-                      ref={startButtonRef}
-                      onClick={() => setActiveTopic(selectedTopic)}
-                    >
-                      Start assessment
-                      <span aria-hidden="true">&rarr;</span>
-                    </button>
-                  </div>
-                </section>
-              )}
-              <SubjectLibrary
-                selectedId={selectedTopic?.id}
-                onSelect={(subject) =>
-                  setSelectedTopic({
-                    id: subject.id,
-                    title: subject.title,
-                    description: subject.description,
-                  })
-                }
-              />
-            </section>
-
-            <section id="workflow" className="section">
-              <p className="eyebrow">THE LEARNING LOOP</p>
-
-              <h2>Small steps. Deeper understanding.</h2>
-
-              <div className="workflow-grid">
-                {stages.map(([number, title, description]) => (
-                  <article className="workflow-card" key={number}>
-                    <WorkflowIllustration stage={number} />
-                    <h3>{title}</h3>
-                    <p>{description}</p>
-                  </article>
-                ))}
-              </div>
-            </section>
-          </>
-        )}
-      </main>
-
-      <footer className="synapse-product-footer">
-        <div className="spf-brand">
-          <strong>synapse.</strong>
-          <span>Beyond answers. Build understanding.</span>
+      <aside className="unified-sidebar" data-open={menuOpen}>
+        <div className="unified-brand">
+          <SynapseLogo />
         </div>
-
-        <div className="spf-developer">
-          <span>Developed by</span>
+        <nav aria-label="Main navigation">
+          {navigation.map((group) => (
+            <div className="unified-nav-group" key={group.title}>
+              <p>{group.title}</p>
+              {group.items.map(({ label, Icon }) => (
+                <button
+                  key={label}
+                  type="button"
+                  aria-current={activePage === label ? 'page' : undefined}
+                  onClick={() => navigate(label)}
+                >
+                  <Icon size={18} aria-hidden="true" />
+                  <span>{label}</span>
+                </button>
+              ))}
+            </div>
+          ))}
+        </nav>
+        <div className="unified-credit">
+          <span>Built by</span>
           <strong>HR-Presents</strong>
         </div>
-      </footer>
+      </aside>
+      <div className="unified-body">
+        <header className="app-header">
+          <button
+            type="button"
+            className="unified-menu"
+            aria-label="Toggle navigation"
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            <Menu size={20} />
+          </button>
+          <span className="workspace-mode">
+            Workspace <span aria-hidden="true">/</span>{' '}
+            {workspace?.kind === 'learning' ? 'Lessons' : activePage}
+          </span>
+          <select
+            aria-label="Current subject"
+            value={selectedTopic?.id ?? ''}
+            onChange={(event) =>
+              go({
+                page: workspace ? activePage : page,
+                subject: available.find((subject) => subject.id === event.target.value) ?? null,
+              })
+            }
+          >
+            <option value="">Choose subject</option>
+            {available.map((subject) => (
+              <option key={subject.id} value={subject.id}>
+                {subject.title}
+              </option>
+            ))}
+          </select>
+          <button
+            className="motion-control"
+            type="button"
+            aria-pressed={motionEnabled}
+            onClick={() => setMotionEnabled((enabled) => !enabled)}
+          >
+            Motion: {motionEnabled ? 'on' : 'off'}
+          </button>
+        </header>
+        <main id="main" className="main-content" ref={mainRef} tabIndex={-1}>
+          {notice && (
+            <p className="student-alert" role="status">
+              {notice}
+            </p>
+          )}
+          {pending && (
+            <section className="student-alert" role="alert" aria-label="Unsaved progress">
+              <strong>Recent changes could not be saved.</strong>
+              <p>
+                Stay here to protect your work, or leave knowing the latest changes might be lost.
+              </p>
+              <div className="student-actions">
+                <button className="primary-button" onClick={() => setPending(null)}>
+                  Stay here
+                </button>
+                <button className="secondary-button" onClick={() => applyDestination(pending)}>
+                  Leave anyway
+                </button>
+              </div>
+            </section>
+          )}
+          {workspace?.kind === 'learning' ? (
+            <WorkspaceErrorBoundary
+              key={`learning:${workspace.subject.id}`}
+              mode="learning"
+              onExit={closeWorkspace}
+            >
+              <Suspense fallback={<WorkspaceLoading onExit={closeWorkspace} />}>
+                <LazyLessonReader
+                  key={`${workspace.subject.id}:${workspace.conceptId ?? ''}`}
+                  topicId={resolveCurriculumTopic(workspace.subject.id) ?? workspace.subject.id}
+                  initialConceptId={workspace.conceptId}
+                  onSaveStatus={setSaved}
+                  onExit={closeWorkspace}
+                  onAssessment={() => launchAssessment(workspace.subject)}
+                />
+              </Suspense>
+            </WorkspaceErrorBoundary>
+          ) : workspace?.kind === 'assessment' ? (
+            <WorkspaceErrorBoundary
+              key={`assessment:${workspace.subject.id}`}
+              mode="assessment"
+              onExit={closeWorkspace}
+            >
+              <Suspense fallback={<WorkspaceLoading onExit={closeWorkspace} />}>
+                <LazyLiveDiagnosticWorkflow
+                  key={`${workspace.subject.id}:${workspace.newAttempt}`}
+                  topicId={workspace.subject.id}
+                  topicTitle={workspace.subject.title}
+                  motionEnabled={motionEnabled}
+                  newAttempt={workspace.newAttempt}
+                  onBusyChange={setBusy}
+                  onSaveStatus={setSaved}
+                  onOpenIntelligence={(sessionId) =>
+                    openEvidence(workspace.subject, sessionId, 'Knowledge map')
+                  }
+                  onExit={closeWorkspace}
+                />
+              </Suspense>
+            </WorkspaceErrorBoundary>
+          ) : (
+            <>
+              {page === 'Overview' && (
+                <>
+                  <div className="student-heading">
+                    <h1>Your learning journey</h1>
+                    <p>Pick up where you left off and make your next study session count.</p>
+                  </div>
+                  <section className="student-hero">
+                    <div className="student-hero-copy">
+                      <span className="student-kicker">Your next step</span>
+                      <h2>
+                        {incomplete[0]
+                          ? 'Finish what you started.'
+                          : studied[0]
+                            ? 'Keep building your knowledge.'
+                            : 'Build understanding, not just scores.'}
+                      </h2>
+                      <p>
+                        {incomplete[0]
+                          ? `Your ${incomplete[0].subject.title} assessment is saved.`
+                          : studied[0]
+                            ? `Continue ${studied[0].subject.title}: ${studied[0].study?.currentConcept}.`
+                            : 'Discover your strengths and build deeper understanding.'}
+                      </p>
+                      <button
+                        className="primary-button"
+                        onClick={() =>
+                          incomplete[0]
+                            ? launchAssessment(incomplete[0].subject)
+                            : studied[0]
+                              ? launchLearning(studied[0].subject)
+                              : navigate('My subjects')
+                        }
+                      >
+                        {incomplete[0]
+                          ? 'Resume assessment'
+                          : studied[0]
+                            ? 'Continue learning'
+                            : 'Explore subjects'}{' '}
+                        <ArrowRight size={18} />
+                      </button>
+                    </div>
+                    <div className="student-sphere">
+                      <KnowledgeCore motionEnabled={motionEnabled} />
+                    </div>
+                  </section>
+                  <div className="student-stats">
+                    <article>
+                      <BookOpen size={21} />
+                      <div>
+                        <span>Lessons completed</span>
+                        <strong>
+                          {finishedLessons}
+                          <small> / {totalLessons}</small>
+                        </strong>
+                      </div>
+                    </article>
+                    <article>
+                      <ClipboardCheck size={21} />
+                      <div>
+                        <span>Completed assessments</span>
+                        <strong>{records.length}</strong>
+                      </div>
+                    </article>
+                    <article>
+                      <Target size={21} />
+                      <div>
+                        <span>Subjects started</span>
+                        <strong>
+                          {studied.length}
+                          <small> / {available.length}</small>
+                        </strong>
+                      </div>
+                    </article>
+                  </div>
+                  <div className="student-overview-grid">
+                    <section className="student-card">
+                      <div className="student-section-title">
+                        <h2>Continue studying</h2>
+                        <button className="student-link" onClick={() => navigate('My progress')}>
+                          View progress <ArrowRight size={15} />
+                        </button>
+                      </div>
+                      {studied.length ? (
+                        studied.slice(0, 4).map(({ subject, study }) => (
+                          <div className="student-list-row" key={subject.id}>
+                            <div>
+                              <strong>{subject.title}</strong>
+                              <p>{study?.currentConcept}</p>
+                              <progress
+                                value={study?.percentage ?? 0}
+                                max={100}
+                                aria-label={`${subject.title} progress`}
+                              />
+                            </div>
+                            <button
+                              className="secondary-button"
+                              onClick={() => launchLearning(subject)}
+                            >
+                              Resume
+                            </button>
+                          </div>
+                        ))
+                      ) : (
+                        <p className="student-empty-copy">
+                          Your recently studied subjects will appear here.
+                        </p>
+                      )}
+                    </section>
+                    <section className="student-card student-focus">
+                      <h2>Understand your results</h2>
+                      {latestRecord ? (
+                        <>
+                          <div className="student-score">
+                            {Math.round(latestRecord.attempt.result.score * 100)}%
+                          </div>
+                          <strong>{latestRecord.subject.title}</strong>
+                          <p>Latest completed diagnostic</p>
+                          <button
+                            className="primary-button"
+                            onClick={() =>
+                              openEvidence(
+                                latestRecord.subject,
+                                latestRecord.attempt.result.session_id,
+                                'Learning plan',
+                              )
+                            }
+                          >
+                            Make a learning plan <ArrowRight size={16} />
+                          </button>
+                        </>
+                      ) : (
+                        <>
+                          <p>Take a short diagnostic to discover what to focus on first.</p>
+                          <button
+                            className="secondary-button"
+                            onClick={() => navigate('Assessment')}
+                          >
+                            Open assessment <ArrowRight size={16} />
+                          </button>
+                        </>
+                      )}
+                    </section>
+                  </div>
+                </>
+              )}
+              {page === 'My subjects' && (
+                <section className="student-page" id="domains">
+                  <div className="student-heading">
+                    <h1>My subjects</h1>
+                    <p>Choose a subject to view lessons and assess your understanding.</p>
+                  </div>
+                  {selectedTopic && (
+                    <section
+                      className="student-selection"
+                      ref={selectionRef}
+                      aria-label="Selected learning domain"
+                      aria-live="polite"
+                    >
+                      <div>
+                        <h2>{selectedTopic.title}</h2>
+                        <p>{selectedTopic.description}</p>
+                        {studySummary?.started && (
+                          <p>
+                            Continue with {studySummary.currentConcept} ({studySummary.percentage}%
+                            completed).
+                          </p>
+                        )}
+                      </div>
+                      <div className="selection-actions student-actions">
+                        <button
+                          className="primary-button learn-entry-button"
+                          type="button"
+                          ref={learnButtonRef}
+                          onClick={() => launchLearning(selectedTopic)}
+                        >
+                          {studySummary?.finished
+                            ? 'Review lessons'
+                            : studySummary?.started
+                              ? 'Resume learning'
+                              : 'Learn from scratch'}
+                        </button>
+                        <button
+                          className="secondary-button"
+                          ref={startButtonRef}
+                          onClick={() => launchAssessment(selectedTopic)}
+                        >
+                          {resumeDraft?.phase === 'answering'
+                            ? 'Resume assessment'
+                            : 'Start assessment'}
+                        </button>
+                        <button className="student-link" onClick={() => setSelectedTopic(null)}>
+                          Clear selection
+                        </button>
+                      </div>
+                    </section>
+                  )}
+                  <div className="student-toolbar">
+                    <input
+                      className="student-search"
+                      type="search"
+                      aria-label="Search subjects"
+                      placeholder="Search subjects..."
+                      value={query}
+                      onChange={(event) => setQuery(event.target.value)}
+                    />
+                    <select
+                      aria-label="Subject category"
+                      value={domainFilter}
+                      onChange={(event) => setDomainFilter(event.target.value)}
+                    >
+                      <option value="all">All categories</option>
+                      {domains.map((domain) => (
+                        <option key={domain.id} value={domain.id}>
+                          {domain.title}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  {searchDomains(query, domainFilter).map((domain) => (
+                    <section className="student-domain" key={domain.id}>
+                      <h2>{domain.title}</h2>
+                      <div className="student-grid">
+                        {domain.subjects
+                          .filter((subject) => subject.status === 'available')
+                          .map((subject) => (
+                            <button
+                              className="student-card student-subject"
+                              key={subject.id}
+                              aria-pressed={selectedTopic?.id === subject.id}
+                              onClick={() => {
+                                setSelectedTopic(subject)
+                                setSelectedAttemptId(null)
+                              }}
+                            >
+                              <span className={`student-subject-icon tone-${domain.color}`}>
+                                <domain.icon size={22} aria-hidden="true" />
+                              </span>
+                              <h3>{subject.title}</h3>
+                              <p>{subject.description}</p>
+                              <span className="student-subject-link">
+                                Open subject <ArrowRight size={15} />
+                              </span>
+                            </button>
+                          ))}
+                      </div>
+                    </section>
+                  ))}
+                  {!searchDomains(query, domainFilter).some((domain) =>
+                    domain.subjects.some((subject) => subject.status === 'available'),
+                  ) && <p className="student-empty">No subjects match your search.</p>}
+                </section>
+              )}
+              {page === 'Assessment' && (
+                <>
+                  <div className="student-heading">
+                    <h1>Assessment</h1>
+                    <p>
+                      Check your understanding, review mistakes and measure improvement through a
+                      new attempt.
+                    </p>
+                  </div>
+                  <div className="student-assessment-grid">
+                    <section className="student-card student-assessment-panel">
+                      <h2>Choose your subject</h2>
+                      <label htmlFor="assessment-subject">Assessment subject</label>
+                      <select
+                        id="assessment-subject"
+                        value={selectedTopic?.id ?? ''}
+                        onChange={(event) =>
+                          go({
+                            page,
+                            subject:
+                              available.find((subject) => subject.id === event.target.value) ??
+                              null,
+                          })
+                        }
+                      >
+                        <option value="">Select a subject</option>
+                        {available.map((subject) => (
+                          <option key={subject.id} value={subject.id}>
+                            {subject.title}
+                          </option>
+                        ))}
+                      </select>
+                      {selectedTopic && (
+                        <>
+                          <h3>{selectedTopic.title}</h3>
+                          {resumeDraft && resumeDraft.phase !== 'completed' ? (
+                            <p>
+                              {resumeDraft.phase === 'answering'
+                                ? 'Your unfinished answers are saved. Resume without starting over.'
+                                : 'Your submission is saved. Recover the existing attempt.'}
+                            </p>
+                          ) : (
+                            <p>
+                              Answer questions and rate your confidence. Your score measures
+                              performance, not mastery.
+                            </p>
+                          )}
+                          <div className="student-actions">
+                            {canRetake && (
+                              <button
+                                className="primary-button"
+                                onClick={() => launchAssessment(selectedTopic, true)}
+                              >
+                                Start new assessment <ArrowRight size={16} />
+                              </button>
+                            )}
+                            <button
+                              className={canRetake ? 'secondary-button' : 'primary-button'}
+                              ref={startButtonRef}
+                              onClick={() => launchAssessment(selectedTopic)}
+                            >
+                              {resumeDraft
+                                ? resumeDraft.phase === 'answering'
+                                  ? 'Resume assessment'
+                                  : 'Recover saved assessment'
+                                : 'Start assessment'}
+                            </button>
+                          </div>
+                        </>
+                      )}
+                    </section>
+                    <section className="student-card student-attempt-panel">
+                      <h2>Past performance</h2>
+                      {currentRecord ? (
+                        <>
+                          <span className="student-score">
+                            {Math.round(currentRecord.attempt.result.score * 100)}%
+                          </span>
+                          <p>
+                            {currentRecord.attempt.result.correct}/
+                            {currentRecord.attempt.result.total_questions} correct on a completed
+                            attempt.
+                          </p>
+                          <button
+                            className="secondary-button"
+                            onClick={() =>
+                              openEvidence(
+                                currentRecord.subject,
+                                currentRecord.attempt.result.session_id,
+                                'Concept explorer',
+                              )
+                            }
+                          >
+                            View assessment analysis
+                          </button>
+                        </>
+                      ) : (
+                        <p>Complete an assessment to see your first score.</p>
+                      )}
+                      <button
+                        className="student-link"
+                        onClick={() => navigate('Assessment history')}
+                      >
+                        Assessment history <ArrowRight size={15} />
+                      </button>
+                    </section>
+                  </div>
+                  {incomplete.length > 0 && (
+                    <section className="student-card student-resume-panel">
+                      <h2>Unfinished assessments</h2>
+                      {incomplete.map(
+                        ({ subject, draft }) =>
+                          draft.status === 'ready' && (
+                            <div className="student-list-row" key={subject.id}>
+                              <div>
+                                <strong>{subject.title}</strong>
+                                <p>
+                                  {draft.draft.phase === 'answering'
+                                    ? `${Object.values(draft.draft.answers).filter((answer) => answer.selectedOption !== undefined && answer.confidence !== undefined).length} of ${draft.draft.assessment.total_questions} answered`
+                                    : 'Awaiting result recovery'}
+                                </p>
+                              </div>
+                              <button
+                                className="secondary-button"
+                                onClick={() => launchAssessment(subject)}
+                              >
+                                Continue
+                              </button>
+                            </div>
+                          ),
+                      )}
+                    </section>
+                  )}
+                </>
+              )}
+              {page === 'My progress' && (
+                <>
+                  <div className="student-heading">
+                    <h1>My progress</h1>
+                    <p>Track completed lessons and assessment results separately.</p>
+                  </div>
+                  <section className="student-card student-progress-summary">
+                    <div>
+                      <h2>Curriculum progress</h2>
+                      <p>
+                        {finishedLessons} of {totalLessons} lessons completed across all subjects
+                      </p>
+                      <progress
+                        aria-label="Overall lesson completion"
+                        value={lessonPercent}
+                        max={100}
+                      />
+                    </div>
+                    <strong className="student-score">{lessonPercent}%</strong>
+                  </section>
+                  <section className="student-card student-table">
+                    <h2>Subject progress</h2>
+                    {[...progress]
+                      .sort(
+                        (a, b) =>
+                          Number(Boolean(b.study?.started)) - Number(Boolean(a.study?.started)),
+                      )
+                      .map(({ subject, study, history }) => {
+                        const attempts = history.status === 'ready' ? history.attempts : []
+                        const last = attempts[attempts.length - 1]
+                        const first = attempts[0]
+                        const delta =
+                          last && first && attempts.length > 1
+                            ? Math.round((last.result.score - first.result.score) * 100)
+                            : null
+                        return (
+                          <div className="student-progress-table-row" key={subject.id}>
+                            <div>
+                              <strong>{subject.title}</strong>
+                              <p>
+                                {study?.completed ?? 0}/{study?.total ?? 0} lessons
+                              </p>
+                            </div>
+                            <div>
+                              <progress
+                                value={study?.percentage ?? 0}
+                                max={100}
+                                aria-label={`${subject.title} progress`}
+                              />
+                              <small>{study?.percentage ?? 0}% complete</small>
+                            </div>
+                            <div>
+                              <strong>
+                                {last ? `${Math.round(last.result.score * 100)}%` : 'Not assessed'}
+                              </strong>
+                              <p>
+                                {delta === null
+                                  ? `${attempts.length} attempts`
+                                  : `${delta > 0 ? '+' : ''}${delta} percentage points`}
+                              </p>
+                            </div>
+                            <button
+                              className="secondary-button"
+                              onClick={() => launchLearning(subject)}
+                            >
+                              {study?.started ? 'Resume' : 'Begin'} lessons
+                            </button>
+                          </div>
+                        )
+                      })}
+                  </section>
+                </>
+              )}
+              {page === 'Assessment history' && (
+                <>
+                  <div className="student-heading">
+                    <h1>Assessment history</h1>
+                    <p>Revisit a specific completed attempt and compare your scores over time.</p>
+                  </div>
+                  <section className="student-card student-table">
+                    {!records.length && (
+                      <div className="student-empty">
+                        <History size={28} />
+                        <h2>No completed assessments yet</h2>
+                        <button className="primary-button" onClick={() => navigate('Assessment')}>
+                          Open assessment
+                        </button>
+                      </div>
+                    )}
+                    {records.map(({ subject, attempt }) => (
+                      <article
+                        className="student-history-row"
+                        key={`${subject.id}:${attempt.result.session_id}`}
+                      >
+                        <div>
+                          <h2>{subject.title}</h2>
+                          <p>
+                            {new Date(attempt.completedAt).toLocaleString()} /{' '}
+                            {attempt.result.correct} of {attempt.result.total_questions} correct
+                          </p>
+                        </div>
+                        <strong className="student-history-score">
+                          {Math.round(attempt.result.score * 100)}%
+                        </strong>
+                        <button
+                          className="secondary-button"
+                          onClick={() =>
+                            openEvidence(subject, attempt.result.session_id, 'Concept explorer')
+                          }
+                        >
+                          View this attempt <ArrowRight size={15} />
+                        </button>
+                      </article>
+                    ))}
+                  </section>
+                  {progress.some(({ history }) => history.status !== 'ready') && (
+                    <p role="alert" className="student-alert">
+                      Some saved assessment records could not be read. No records have been deleted.
+                    </p>
+                  )}
+                </>
+              )}
+              {(page === 'Concept explorer' ||
+                page === 'Knowledge map' ||
+                page === 'Mistake journal' ||
+                page === 'Learning plan') && (
+                <>
+                  <div className="student-heading">
+                    <h1>{page}</h1>
+                    <p>
+                      {page === 'Concept explorer'
+                        ? 'See what you understood and what needs more practice.'
+                        : page === 'Knowledge map'
+                          ? 'Explore how concepts connect and which foundations need work.'
+                          : page === 'Mistake journal'
+                            ? 'Review original questions, your responses and correct answers.'
+                            : 'Focus on the concepts your assessment shows need attention.'}
+                    </p>
+                  </div>
+                  {currentRecord && selectedTopic ? (
+                    <>
+                      <section className="student-evidence-header">
+                        <div>
+                          <strong>{selectedTopic.title}</strong>
+                          <p>
+                            Saved diagnostic: {Math.round(currentRecord.attempt.result.score * 100)}
+                            % / {currentRecord.attempt.result.correct} of{' '}
+                            {currentRecord.attempt.result.total_questions} correct
+                          </p>
+                        </div>
+                        <label>
+                          Assessment attempt{' '}
+                          <select
+                            aria-label="Assessment attempt"
+                            value={currentRecord.attempt.result.session_id}
+                            onChange={(event) => {
+                              setSelectedAttemptId(event.target.value)
+                              setGraphSelection(null)
+                            }}
+                          >
+                            {subjectRecords.map(({ attempt }) => (
+                              <option
+                                key={attempt.result.session_id}
+                                value={attempt.result.session_id}
+                              >
+                                {new Date(attempt.completedAt).toLocaleString()} /{' '}
+                                {Math.round(attempt.result.score * 100)}%
+                              </option>
+                            ))}
+                          </select>
+                        </label>
+                      </section>
+                      {page === 'Learning plan' ? (
+                        <section className="student-card student-plan">
+                          <h2>Your recommended practice</h2>
+                          <p>
+                            Based on your saved diagnostic, ordered by lowest accuracy. These are
+                            study suggestions, not a mastery score.
+                          </p>
+                          {currentRecord.attempt.result.concepts
+                            .filter(
+                              (concept) =>
+                                concept.answered > 0 && concept.correct < concept.answered,
+                            )
+                            .sort((a, b) => a.score - b.score)
+                            .map((concept) => (
+                              <article className="student-list-row" key={concept.concept_id}>
+                                <div>
+                                  <strong>
+                                    {getLesson(concept.concept_id)?.title ?? concept.concept_id}
+                                  </strong>
+                                  <p>
+                                    {concept.correct} of {concept.answered} correct. Revisit the
+                                    lesson and practise the related concept.
+                                  </p>
+                                  <progress
+                                    aria-label={`${concept.concept_id} diagnostic accuracy`}
+                                    value={concept.score}
+                                    max={1}
+                                  />
+                                </div>
+                                <button
+                                  className="secondary-button"
+                                  onClick={() => launchLearning(selectedTopic, concept.concept_id)}
+                                  disabled={!getLesson(concept.concept_id)}
+                                >
+                                  Open lesson
+                                </button>
+                              </article>
+                            ))}
+                          {!currentRecord.attempt.result.concepts.some(
+                            (concept) => concept.correct < concept.answered,
+                          ) && (
+                            <p>
+                              No incorrect answers were recorded among assessed concepts. Revisit
+                              lessons or take a new assessment to check retention.
+                            </p>
+                          )}
+                          <div className="student-actions">
+                            <button
+                              className="primary-button"
+                              onClick={() => navigate('Assessment')}
+                            >
+                              Go to assessment
+                            </button>
+                            <button
+                              className="secondary-button"
+                              onClick={() => navigate('Mistake journal')}
+                            >
+                              Review mistakes
+                            </button>
+                          </div>
+                        </section>
+                      ) : (
+                        <IntelligenceErrorBoundary onReturn={() => navigate('Assessment history')}>
+                          <Suspense
+                            fallback={
+                              <WorkspaceLoading onExit={() => navigate('Assessment history')} />
+                            }
+                          >
+                            <LazyIntelligenceWorkspace
+                              key={`${page}:${currentRecord.attempt.result.session_id}`}
+                              sessionId={currentRecord.attempt.result.session_id}
+                              topicId={currentRecord.canonical}
+                              topicTitle={selectedTopic.title}
+                              motionEnabled={motionEnabled}
+                              dedicatedView={view}
+                              questions={currentRecord.attempt.draft.assessment.questions}
+                              initialSelectedId={graphSelection}
+                              onViewChange={changeIntelligenceView}
+                              onStudyConcept={(id) => launchLearning(selectedTopic, id)}
+                              onExit={() => navigate('Assessment history')}
+                            />
+                          </Suspense>
+                        </IntelligenceErrorBoundary>
+                      )}
+                    </>
+                  ) : (
+                    <section className="student-empty">
+                      <Target size={30} />
+                      <h2>{selectedTopic ? 'Complete an assessment first' : 'Choose a subject'}</h2>
+                      <p>Results will appear here when your first completed diagnostic is saved.</p>
+                      <button className="primary-button" onClick={() => navigate('Assessment')}>
+                        Go to assessment
+                      </button>
+                      {latestRecord && (
+                        <button
+                          className="secondary-button"
+                          onClick={() =>
+                            openEvidence(
+                              latestRecord.subject,
+                              latestRecord.attempt.result.session_id,
+                              page,
+                            )
+                          }
+                        >
+                          Open latest completed attempt
+                        </button>
+                      )}
+                    </section>
+                  )}
+                </>
+              )}
+              {page === 'My notebook' && (
+                <>
+                  <div className="student-heading">
+                    <h1>My notebook</h1>
+                    <p>Your saved lesson notes, organised by subject.</p>
+                  </div>
+                  <div className="student-note-list">
+                    {progress.flatMap(({ subject, canonical }) => {
+                      const lessons = getLessons(canonical)
+                      const state = loadStudyState(
+                        canonical,
+                        lessons.map((lesson) => lesson.concept_id),
+                      )
+                      return lessons
+                        .filter((lesson) => state.notes[lesson.concept_id]?.trim())
+                        .map((lesson) => (
+                          <article className="student-card" key={lesson.concept_id}>
+                            <div className="student-section-title">
+                              <div>
+                                <small>{subject.title}</small>
+                                <h2>{lesson.title}</h2>
+                              </div>
+                              <button
+                                className="secondary-button"
+                                onClick={() => launchLearning(subject, lesson.concept_id)}
+                              >
+                                Open lesson
+                              </button>
+                            </div>
+                            <p className="student-note">{state.notes[lesson.concept_id]}</p>
+                          </article>
+                        ))
+                    })}
+                  </div>
+                  {!progress.some(({ canonical }) =>
+                    Object.values(
+                      loadStudyState(
+                        canonical,
+                        getLessons(canonical).map((lesson) => lesson.concept_id),
+                      ).notes,
+                    ).some((note) => note.trim()),
+                  ) && (
+                    <section className="student-empty">
+                      <NotebookPen size={28} />
+                      <h2>No notes yet</h2>
+                      <p>Write a note inside any guided lesson to find it here later.</p>
+                      <button className="primary-button" onClick={() => navigate('My subjects')}>
+                        Browse subjects
+                      </button>
+                    </section>
+                  )}
+                </>
+              )}
+            </>
+          )}
+        </main>
+      </div>
     </div>
   )
 }

@@ -1,9 +1,11 @@
 import { cleanup, render, screen, within } from '@testing-library/react'
-import { loadAssessmentDraft } from './assessment-storage'
+import { loadAssessmentHistory } from './assessment-history'
+import { loadAssessmentDraft, saveAssessmentDraft } from './assessment-storage'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { LiveDiagnosticWorkflow } from './LiveDiagnosticWorkflow'
 import { learningApi } from '../../services/api/learning'
+import { intelligenceApi } from '../../services/api/intelligence'
 
 vi.mock('../../services/api/learning', () => ({
   learningApi: {
@@ -12,6 +14,10 @@ vi.mock('../../services/api/learning', () => ({
     submitAnswer: vi.fn(),
     getResults: vi.fn(),
   },
+}))
+
+vi.mock('../../services/api/intelligence', () => ({
+  intelligenceApi: { getMisconceptions: vi.fn() },
 }))
 
 vi.mock('../intelligence/IntelligenceWorkspace', () => ({
@@ -398,5 +404,122 @@ describe('Live diagnostic workflow', () => {
     )
 
     expect(onExit).toHaveBeenCalledOnce()
+  })
+  it('offers a retake directly after reopening a completed assessment', async () => {
+    const { user } = setup()
+    await begin(user)
+    await finish(user)
+    await screen.findByText('BACKEND-VERIFIED RESULTS')
+    cleanup()
+
+    const reopened = setup()
+    await reopened.user.click(screen.getByRole('button', { name: 'Retake assessment' }))
+    expect(screen.getByRole('button', { name: 'Begin live assessment' })).toBeInTheDocument()
+    expect(learningApi.getResults).toHaveBeenCalledOnce()
+
+    vi.mocked(learningApi.createSession).mockRejectedValueOnce(new Error('Server unavailable'))
+    await reopened.user.click(screen.getByRole('button', { name: 'Begin live assessment' }))
+    expect(await screen.findByRole('alert')).toHaveTextContent('Server unavailable')
+    expect(loadAssessmentDraft('linux-fundamentals')).toMatchObject({
+      status: 'ready',
+      draft: { phase: 'completed', assessment: { session_id: 'session-1' } },
+    })
+    expect(loadAssessmentHistory('linux-fundamentals')).toMatchObject({
+      status: 'ready',
+      attempts: [{ result: { session_id: 'session-1' } }],
+    })
+  })
+
+  it('does not restart from zero after a submission error', async () => {
+    vi.mocked(learningApi.submitAnswer).mockRejectedValueOnce(new Error('Connection interrupted'))
+    const { user } = setup()
+    await begin(user)
+    await finish(user)
+    await screen.findByRole('alert')
+    await user.click(screen.getByRole('button', { name: 'Retry assessment' }))
+    expect(screen.getByRole('button', { name: 'Recover saved assessment' })).toBeInTheDocument()
+    expect(learningApi.createSession).toHaveBeenCalledOnce()
+    expect(loadAssessmentDraft('linux-fundamentals')).toMatchObject({
+      status: 'ready',
+      draft: { phase: 'submitting' },
+    })
+  })
+
+  it('resumes only unsubmitted responses after verifying accepted server evidence', async () => {
+    const second = { ...assessment.questions[0]!, id: 'linux.os.q2' }
+    expect(
+      saveAssessmentDraft({
+        version: 1,
+        topicId: 'linux-fundamentals',
+        phase: 'submitting',
+        index: 1,
+        reviewing: true,
+        assessment: {
+          ...assessment,
+          total_questions: 2,
+          questions: [assessment.questions[0]!, second],
+        },
+        answers: {
+          'linux.os.q1': { questionId: 'linux.os.q1', selectedOption: 0, confidence: 'high' },
+          'linux.os.q2': { questionId: 'linux.os.q2', selectedOption: 1, confidence: 'medium' },
+        },
+      }),
+    ).toBe(true)
+
+    vi.mocked(learningApi.getResults)
+      .mockResolvedValueOnce({ ...result, completed: false, total_questions: 2 })
+      .mockResolvedValueOnce({
+        ...result,
+        total_questions: 2,
+        answered: 2,
+        score: 0.5,
+        concepts: [{ ...result.concepts[0]!, answered: 2, total: 2, score: 0.5 }],
+      })
+    vi.mocked(intelligenceApi.getMisconceptions).mockResolvedValueOnce({
+      session_id: 'session-1',
+      topic_id: 'linux-fundamentals',
+      total_answers: 1,
+      findings: [],
+      concepts: [
+        {
+          concept_id: 'linux.os',
+          answered: 1,
+          correct: 1,
+          score: 1,
+          knowledge_gaps: 0,
+          suspected_misconceptions: 0,
+          fragile_understanding: 0,
+          weak_prerequisites: [],
+        },
+      ],
+      evidence: [
+        {
+          question_id: 'linux.os.q1',
+          concept_id: 'linux.os',
+          selected_answer: 'Operating system',
+          correct_answer: 'Operating system',
+          correct: true,
+          confidence: 0.9,
+          classification: 'strong_diagnostic_evidence',
+          correction: 'The operating system manages resources.',
+        },
+      ],
+    })
+    vi.mocked(learningApi.submitAnswer).mockResolvedValueOnce({
+      ...receipt,
+      question_id: 'linux.os.q2',
+      answered: 2,
+      total_questions: 2,
+    })
+
+    const { user } = setup()
+    await user.click(screen.getByRole('button', { name: 'Recover saved assessment' }))
+    expect(await screen.findByText('BACKEND-VERIFIED RESULTS')).toBeInTheDocument()
+    expect(learningApi.submitAnswer).toHaveBeenCalledOnce()
+    expect(learningApi.submitAnswer).toHaveBeenCalledWith(
+      { session_id: 'session-1', question_id: 'linux.os.q2', selected_index: 1, confidence: 0.6 },
+      expect.any(AbortSignal),
+    )
+    expect(learningApi.createSession).not.toHaveBeenCalled()
   })
 })
