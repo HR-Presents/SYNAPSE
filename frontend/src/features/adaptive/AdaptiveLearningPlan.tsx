@@ -23,6 +23,48 @@ const actionLabels = {
   verify: 'Verify understanding',
 } as const
 
+type AdaptiveNavigation = {
+  tutorConcept: string | null
+  masteryConcept: string | null
+}
+
+function adaptiveNavigationKey(sessionId: string, topicId: string) {
+  return `synapse:adaptive-navigation:v1:${topicId}:${sessionId}`
+}
+
+function loadAdaptiveNavigation(sessionId: string, topicId: string): AdaptiveNavigation {
+  const empty = {
+    tutorConcept: null,
+    masteryConcept: null,
+  }
+
+  try {
+    const raw = localStorage.getItem(adaptiveNavigationKey(sessionId, topicId))
+
+    if (!raw) return empty
+
+    const value = JSON.parse(raw)
+
+    if (typeof value.masteryConcept === 'string') {
+      return {
+        tutorConcept: null,
+        masteryConcept: value.masteryConcept,
+      }
+    }
+
+    if (typeof value.tutorConcept === 'string') {
+      return {
+        tutorConcept: value.tutorConcept,
+        masteryConcept: null,
+      }
+    }
+
+    return empty
+  } catch {
+    return empty
+  }
+}
+
 export function AdaptiveLearningPlan({
   sessionId,
   topicId,
@@ -35,8 +77,25 @@ export function AdaptiveLearningPlan({
     progress: Progress
   } | null>(null)
 
-  const [tutorConcept, setTutorConcept] = useState<string | null>(null)
-  const [masteryConcept, setMasteryConcept] = useState<string | null>(null)
+  const [restored] = useState(() => loadAdaptiveNavigation(sessionId, topicId))
+
+  const [tutorConcept, setTutorConcept] = useState<string | null>(restored.tutorConcept)
+
+  const [masteryConcept, setMasteryConcept] = useState<string | null>(restored.masteryConcept)
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(
+        adaptiveNavigationKey(sessionId, topicId),
+        JSON.stringify({
+          tutorConcept,
+          masteryConcept,
+        }),
+      )
+    } catch {
+      // Navigation storage must not alter verified learner records.
+    }
+  }, [sessionId, topicId, tutorConcept, masteryConcept])
   const [error, setError] = useState('')
   const [revision, setRevision] = useState(0)
 
@@ -53,6 +112,15 @@ export function AdaptiveLearningPlan({
         if (path.topic_id !== topicId || progress.topic_id !== topicId) {
           throw new Error('Learning session belongs to another subject.')
         }
+
+        const validConcepts = new Set([
+          ...path.steps.map((step) => step.concept_id),
+          ...progress.mastered_concepts,
+        ])
+
+        setTutorConcept((current) => (current && validConcepts.has(current) ? current : null))
+
+        setMasteryConcept((current) => (current && validConcepts.has(current) ? current : null))
 
         setData({ path, progress })
         setError('')
