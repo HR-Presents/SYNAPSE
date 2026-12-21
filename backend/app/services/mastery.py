@@ -93,10 +93,22 @@ class MasteryService:
                     existing,
                 ).public()
             else:
+                history = await self.repository.history(
+                    request.session_id,
+                )
+
+                seen_questions = {
+                    question_id
+                    for previous in history
+                    if previous.concept_id == request.concept_id
+                    for question_id in previous.option_orders
+                }
+
                 attempt = engine.prepare(
                     request.session_id,
                     request.concept_id,
                     mastered,
+                    seen_questions=seen_questions,
                 )
 
                 await self.repository.create(attempt)

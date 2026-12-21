@@ -5,6 +5,7 @@ from uuid import uuid4
 
 from app.curriculum.mastery import (
     MASTERY_BANK_VERSION,
+    QUESTIONS_PER_CONCEPT,
     MasteryQuestion,
     get_mastery_questions,
 )
@@ -104,6 +105,7 @@ class MasteryEngine:
         session_id: str,
         concept_id: str,
         mastered: set[str],
+        seen_questions: set[str] | None = None,
     ) -> PreparedAttempt:
         self.require_eligible(concept_id, mastered)
 
@@ -113,7 +115,17 @@ class MasteryEngine:
             concept_id,
         )
 
-        orders = {question.id: random.sample(range(4), 4) for question in questions}
+        seen = seen_questions or set()
+
+        unseen = [question for question in questions if question.id not in seen]
+        previously_seen = [question for question in questions if question.id in seen]
+
+        random.shuffle(unseen)
+        random.shuffle(previously_seen)
+
+        selected = (unseen + previously_seen)[:QUESTIONS_PER_CONCEPT]
+
+        orders = {question.id: random.sample(range(4), 4) for question in selected}
 
         return self.restore(
             attempt_id=str(uuid4()),
@@ -144,12 +156,17 @@ class MasteryEngine:
 
         expected = {question.id for question in questions}
 
-        if set(option_orders) != expected:
+        if len(option_orders) != QUESTIONS_PER_CONCEPT or not set(
+            option_orders
+        ).issubset(expected):
             raise MasteryError("Invalid assessment question set.")
 
         prepared = []
 
         for question in questions:
+            if question.id not in option_orders:
+                continue
+
             order = option_orders[question.id]
 
             if any(type(index) is not int for index in order) or sorted(order) != [

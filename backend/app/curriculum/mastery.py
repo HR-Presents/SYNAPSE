@@ -85,7 +85,7 @@ def load_mastery_bank(source: str) -> tuple[MasteryQuestion, ...]:
     if set(counters) != expected:
         raise ValueError("Incomplete mastery curriculum.")
 
-    if any(count != QUESTIONS_PER_CONCEPT for count in counters.values()):
+    if any(count < QUESTIONS_PER_CONCEPT for count in counters.values()):
         raise ValueError("Invalid mastery question count.")
 
     return tuple(questions)
