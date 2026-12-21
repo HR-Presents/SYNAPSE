@@ -242,3 +242,38 @@
     padding: 12px;
   }
 }
+
+.verified-progress {
+  display: grid;
+  gap: 18px;
+}
+
+.verified-progress-summary {
+  display: grid;
+  gap: 10px;
+}
+
+.verified-progress-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 0;
+  border-top: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.verified-progress-row > div {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.verified-progress progress {
+  width: 100%;
+}
+
+@media (max-width: 700px) {
+  .verified-progress-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

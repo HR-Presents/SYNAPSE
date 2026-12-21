@@ -1,3 +1,4 @@
+import { VerifiedProgress } from './features/adaptive/VerifiedProgress'
 import { AdaptiveLearningPlan } from './features/adaptive/AdaptiveLearningPlan'
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import {
@@ -252,6 +253,39 @@ function App() {
         : [],
     )
     .sort((a, b) => b.attempt.completedAt.localeCompare(a.attempt.completedAt))
+  const verifiedSessions = records
+    .filter(
+      (record, index, all) =>
+        all.findIndex((item) => item.canonical === record.canonical) === index,
+    )
+    .map((record) => ({
+      sessionId: record.attempt.result.session_id,
+      topicId: record.canonical,
+      title: record.subject.title,
+    }))
+
+  function resumeVerifiedSession(sessionId: string, conceptId?: string) {
+    const record = records.find((item) => item.attempt.result.session_id === sessionId)
+
+    if (!record) return
+
+    if (conceptId) {
+      try {
+        localStorage.setItem(
+          `synapse:adaptive-navigation:v1:${record.canonical}:${sessionId}`,
+          JSON.stringify({
+            tutorConcept: null,
+            masteryConcept: conceptId,
+          }),
+        )
+      } catch {
+        // The roadmap still exposes backend active-attempt recovery.
+      }
+    }
+
+    openEvidence(record.subject, sessionId, 'Learning plan')
+  }
+
   const latestRecord = records[0]
   const subjectRecords = records.filter((record) => record.subject.id === selectedTopic?.id)
   const currentRecord =
@@ -843,6 +877,7 @@ function App() {
                       </button>
                     </section>
                   </div>
+                  <VerifiedProgress sessions={verifiedSessions} onResume={resumeVerifiedSession} />
                   {incomplete.length > 0 && (
                     <section className="student-card student-resume-panel">
                       <h2>Unfinished assessments</h2>
@@ -877,6 +912,7 @@ function App() {
                     <h1>My progress</h1>
                     <p>Track completed lessons and assessment results separately.</p>
                   </div>
+                  <VerifiedProgress sessions={verifiedSessions} onResume={resumeVerifiedSession} />
                   <section className="student-card student-progress-summary">
                     <div>
                       <h2>Curriculum progress</h2>
