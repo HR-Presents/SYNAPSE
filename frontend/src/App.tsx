@@ -1,3 +1,4 @@
+import { AdaptiveLearningPlan } from './features/adaptive/AdaptiveLearningPlan'
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import {
   ArrowRight,
@@ -20,11 +21,7 @@ import { domains, searchDomains, subjects, type Subject } from './features/topic
 import { loadAssessmentHistory } from './features/diagnostics/assessment-history'
 import { loadAssessmentDraft } from './features/diagnostics/assessment-storage'
 import { getStudySummary } from './features/learning-library/study-summary'
-import {
-  getLesson,
-  getLessons,
-  resolveCurriculumTopic,
-} from './features/learning-library/curriculum'
+import { getLessons, resolveCurriculumTopic } from './features/learning-library/curriculum'
 import { loadStudyState } from './features/learning-library/study-storage'
 import { IntelligenceErrorBoundary } from './features/intelligence/IntelligenceErrorBoundary'
 import type { IntelligenceView } from './features/intelligence/IntelligenceNavigation'
@@ -954,66 +951,14 @@ function App() {
                         </label>
                       </section>
                       {page === 'Learning plan' ? (
-                        <section className="student-card student-plan">
-                          <h2>Your recommended practice</h2>
-                          <p>
-                            Based on your saved diagnostic, ordered by lowest accuracy. These are
-                            study suggestions, not a mastery score.
-                          </p>
-                          {currentRecord.attempt.result.concepts
-                            .filter(
-                              (concept) =>
-                                concept.answered > 0 && concept.correct < concept.answered,
-                            )
-                            .sort((a, b) => a.score - b.score)
-                            .map((concept) => (
-                              <article className="student-list-row" key={concept.concept_id}>
-                                <div>
-                                  <strong>
-                                    {getLesson(concept.concept_id)?.title ?? concept.concept_id}
-                                  </strong>
-                                  <p>
-                                    {concept.correct} of {concept.answered} correct. Revisit the
-                                    lesson and practise the related concept.
-                                  </p>
-                                  <progress
-                                    aria-label={`${concept.concept_id} diagnostic accuracy`}
-                                    value={concept.score}
-                                    max={1}
-                                  />
-                                </div>
-                                <button
-                                  className="secondary-button"
-                                  onClick={() => launchLearning(selectedTopic, concept.concept_id)}
-                                  disabled={!getLesson(concept.concept_id)}
-                                >
-                                  Open lesson
-                                </button>
-                              </article>
-                            ))}
-                          {!currentRecord.attempt.result.concepts.some(
-                            (concept) => concept.correct < concept.answered,
-                          ) && (
-                            <p>
-                              No incorrect answers were recorded among assessed concepts. Revisit
-                              lessons or take a new assessment to check retention.
-                            </p>
-                          )}
-                          <div className="student-actions">
-                            <button
-                              className="primary-button"
-                              onClick={() => navigate('Assessment')}
-                            >
-                              Go to assessment
-                            </button>
-                            <button
-                              className="secondary-button"
-                              onClick={() => navigate('Mistake journal')}
-                            >
-                              Review mistakes
-                            </button>
-                          </div>
-                        </section>
+                        <AdaptiveLearningPlan
+                          key={currentRecord.attempt.result.session_id}
+                          sessionId={currentRecord.attempt.result.session_id}
+                          topicId={currentRecord.canonical}
+                          onStudy={(id) => launchLearning(selectedTopic, id)}
+                          onAssessment={() => navigate('Assessment history')}
+                          onMistakes={() => navigate('Mistake journal')}
+                        />
                       ) : (
                         <IntelligenceErrorBoundary onReturn={() => navigate('Assessment history')}>
                           <Suspense
