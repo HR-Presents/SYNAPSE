@@ -3,6 +3,7 @@ import { PersonalizedTutor } from './PersonalizedTutor'
 import { useEffect, useState } from 'react'
 import { ArrowRight, BookOpen, CheckCircle2, Clock, Lock, Target } from 'lucide-react'
 import { learningEngineApi } from '../../services/api/learning-engine'
+import { getLessons } from '../learning-library/curriculum'
 import './AdaptiveLearningPlan.css'
 
 type LearningPath = Awaited<ReturnType<typeof learningEngineApi.getLearningPath>>
@@ -171,6 +172,7 @@ export function AdaptiveLearningPlan({
         conceptId={masteryConcept}
         title={
           data.path.steps.find((step) => step.concept_id === masteryConcept)?.title ??
+          getLessons(topicId).find((lesson) => lesson.concept_id === masteryConcept)?.title ??
           'Mastery assessment'
         }
         onClose={() => {
@@ -199,6 +201,10 @@ export function AdaptiveLearningPlan({
   const next = progress.next_concept_id
 
   const ordered = [...path.steps].sort((a, b) => a.position - b.position)
+  const lessons = getLessons(topicId)
+  const revisionConcepts = progress.mastered_concepts.filter(
+    (id) => !ordered.some((step) => step.concept_id === id),
+  )
 
   return (
     <div className="adaptive-workspace">
@@ -241,7 +247,11 @@ export function AdaptiveLearningPlan({
 
           <article>
             <Clock size={20} />
-            <strong>{progress.estimated_remaining_minutes} min</strong>
+            <strong>
+              {progress.estimated_remaining_minutes == null
+                ? 'Unavailable'
+                : `${progress.estimated_remaining_minutes} min`}
+            </strong>
             <span>Estimated remaining</span>
           </article>
         </div>
@@ -378,6 +388,41 @@ export function AdaptiveLearningPlan({
           )
         })}
       </section>
+
+      {revisionConcepts.length > 0 && (
+        <section className="student-card adaptive-roadmap" aria-label="Completed concept revision">
+          <div className="student-section-title">
+            <div>
+              <span className="student-kicker">Revision library</span>
+              <h2>Mastered concepts</h2>
+              <p>Revisit verified concepts without resetting your progress.</p>
+            </div>
+          </div>
+
+          {revisionConcepts.map((conceptId) => (
+            <article className="student-list-row" key={conceptId}>
+              <div>
+                <strong>
+                  {lessons.find((lesson) => lesson.concept_id === conceptId)?.title ?? conceptId}
+                </strong>
+                <p>Verified mastery</p>
+              </div>
+
+              <div className="student-actions">
+                <button className="secondary-button" onClick={() => onStudy(conceptId)}>
+                  Revise lesson
+                </button>
+                <button className="secondary-button" onClick={() => setTutorConcept(conceptId)}>
+                  Open tutor
+                </button>
+                <button className="secondary-button" onClick={() => setMasteryConcept(conceptId)}>
+                  View mastery result
+                </button>
+              </div>
+            </article>
+          ))}
+        </section>
+      )}
 
       <div className="student-actions">
         <button className="secondary-button" onClick={onAssessment}>

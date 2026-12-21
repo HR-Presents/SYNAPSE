@@ -59,7 +59,7 @@ const learningPathSchema = z.object({
   ),
 })
 
-const tutorSchema = z.object({
+export const tutorSchema = z.object({
   session_id: identifier,
   topic_id: identifier,
   concept_id: identifier,

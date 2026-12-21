@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { Brain, BookOpen, Sparkles } from 'lucide-react'
 import { learningEngineApi } from '../../services/api/learning-engine'
 
+import { loadTutorExplanation, saveTutorExplanation } from './tutor-storage'
+
 type Explanation = Awaited<ReturnType<typeof learningEngineApi.explain>>
 
 interface Props {
@@ -12,7 +14,13 @@ interface Props {
 }
 
 export function PersonalizedTutor({ sessionId, conceptId, onClose, onLesson }: Props) {
-  const [response, setResponse] = useState<Explanation | null>(null)
+  const [response, setResponse] = useState<Explanation | null>(() =>
+    loadTutorExplanation(sessionId, conceptId),
+  )
+  const [restored, setRestored] = useState(
+    () => loadTutorExplanation(sessionId, conceptId) !== null,
+  )
+  const [storageWarning, setStorageWarning] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [hintVisible, setHintVisible] = useState(false)
@@ -30,7 +38,6 @@ export function PersonalizedTutor({ sessionId, conceptId, onClose, onLesson }: P
 
     setBusy(true)
     setError('')
-    setResponse(null)
     setHintVisible(false)
 
     try {
@@ -45,6 +52,8 @@ export function PersonalizedTutor({ sessionId, conceptId, onClose, onLesson }: P
 
       if (!controller.signal.aborted) {
         setResponse(result)
+        setRestored(false)
+        setStorageWarning(!saveTutorExplanation(sessionId, conceptId, result))
       }
     } catch (reason: unknown) {
       if (!controller.signal.aborted) {
@@ -111,6 +120,20 @@ export function PersonalizedTutor({ sessionId, conceptId, onClose, onLesson }: P
           <p>{error}</p>
           <p>Try again or choose a curated explanation.</p>
         </div>
+      )}
+
+      {restored && response && (
+        <p role="status">
+          Your previously saved explanation has been restored. You can generate a new explanation
+          whenever needed.
+        </p>
+      )}
+
+      {storageWarning && (
+        <p className="student-alert" role="alert">
+          This explanation is available now, but browser storage could not save it for your next
+          visit.
+        </p>
       )}
 
       {response && (
