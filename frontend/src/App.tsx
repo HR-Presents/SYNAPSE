@@ -1042,9 +1042,9 @@ function App() {
                       {page === 'Concept explorer'
                         ? 'See what you understood and what needs more practice.'
                         : page === 'Knowledge map'
-                          ? 'Explore how concepts connect and which foundations need work.'
+                          ? 'See how topics connect and choose what to learn next.'
                           : page === 'Mistake journal'
-                            ? 'Review original questions, your responses and correct answers.'
+                            ? 'Learn from your answers and understand the correct reasoning.'
                             : 'Focus on the concepts your assessment shows need attention.'}
                     </p>
                   </div>
@@ -1054,8 +1054,9 @@ function App() {
                         <div>
                           <strong>{selectedTopic.title}</strong>
                           <p>
-                            Saved diagnostic: {Math.round(currentRecord.attempt.result.score * 100)}
-                            % / {currentRecord.attempt.result.correct} of{' '}
+                            Previous assessment:{' '}
+                            {Math.round(currentRecord.attempt.result.score * 100)}% /{' '}
+                            {currentRecord.attempt.result.correct} of{' '}
                             {currentRecord.attempt.result.total_questions} correct
                           </p>
                         </div>

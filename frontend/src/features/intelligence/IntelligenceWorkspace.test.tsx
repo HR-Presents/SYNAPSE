@@ -200,10 +200,10 @@ describe('Intelligence workspace controller', () => {
     await waitForOverview()
 
     for (const [label, value] of [
-      ['Mapped concepts', '2'],
+      ['Concepts to explore', '2'],
       ['Knowledge gaps', '1'],
-      ['Misconception findings', '0'],
-      ['Verified mastery', '0'],
+      ['Ideas to review', '0'],
+      ['Strong diagnostic results', '0'],
     ]) {
       expect(screen.getByText(label).parentElement).toHaveTextContent(value!)
     }

@@ -133,7 +133,7 @@ function SessionIntelligenceWorkspace({
         <div className="intelligence-heading">
           <p className="intelligence-eyebrow">
             <BrainCircuit size={16} aria-hidden="true" />
-            SYNAPSE LEARNING INTELLIGENCE
+            Your learning insights
           </p>
 
           <h1>{topicTitle}</h1>
@@ -151,7 +151,7 @@ function SessionIntelligenceWorkspace({
 
           <h2>Preparing your knowledge map.</h2>
 
-          <p>Retrieving and validating your diagnostic evidence.</p>
+          <p>Loading your assessment results.</p>
         </div>
       )}
 
@@ -175,7 +175,7 @@ function SessionIntelligenceWorkspace({
         <>
           <div className="intelligence-overview" aria-label="Knowledge overview">
             <div>
-              <span>Mapped concepts</span>
+              <span>Concepts to explore</span>
               <strong>{state.graph.nodes.length}</strong>
             </div>
 
@@ -185,12 +185,12 @@ function SessionIntelligenceWorkspace({
             </div>
 
             <div>
-              <span>Misconception findings</span>
+              <span>Ideas to review</span>
               <strong>{state.report.findings.length}</strong>
             </div>
 
             <div>
-              <span>Verified mastery</span>
+              <span>Strong diagnostic results</span>
               <strong>
                 {state.graph.nodes.filter((node) => node.status === 'mastered').length}
               </strong>
@@ -233,7 +233,7 @@ function SessionIntelligenceWorkspace({
                     className="intelligence-next"
                     onClick={() => changeView('graph')}
                   >
-                    Explore my knowledge gaps
+                    See what to learn next
                   </button>
                 </>
               )}
@@ -261,8 +261,7 @@ function SessionIntelligenceWorkspace({
           </div>
 
           <p className="intelligence-disclaimer">
-            Based on your backend-verified assessment. Diagnostic scores indicate current
-            understanding; verified mastery requires separate assessment evidence.
+            Your assessment helps identify what to practise. Mastery is checked separately.
           </p>
         </>
       )}

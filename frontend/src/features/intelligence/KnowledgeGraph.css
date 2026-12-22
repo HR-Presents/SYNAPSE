@@ -343,3 +343,46 @@
     animation: none !important;
   }
 }
+
+/* Knowledge map workspace alignment */
+
+.intelligence-workspace .intelligence-graph-view {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+}
+
+.intelligence-workspace .intelligence-graph-view > .cb-empty {
+  display: none;
+}
+
+.intelligence-workspace .intelligence-graph-view > * {
+  min-width: 0;
+}
+
+.intelligence-graph-view .knowledge-graph-header h2 {
+  font-size: 26px;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.intelligence-graph-view .knowledge-graph-canvas {
+  min-height: 620px;
+}
+
+.intelligence-graph-view .concept-breakdown {
+  width: 100%;
+  padding: 20px;
+  border-radius: 14px;
+}
+
+.intelligence-graph-view .cb-header h2 {
+  font-size: 24px;
+}
+
+@media (max-width: 700px) {
+  .intelligence-graph-view .knowledge-graph-canvas {
+    min-height: 440px;
+  }
+}

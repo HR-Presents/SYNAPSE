@@ -717,3 +717,94 @@
   border-radius: 13px;
   min-width: 0;
 }
+
+/* Shared workspace alignment and type scale. */
+.unified-app .main-content {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 24px clamp(20px, 2.2vw, 36px);
+}
+.unified-app .app-header {
+  padding-inline: clamp(20px, 2.2vw, 36px);
+  height: 64px;
+}
+.unified-app .student-heading {
+  margin-bottom: 20px;
+}
+.unified-app .student-heading h1 {
+  font-size: clamp(26px, 2.5vw, 34px);
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+.unified-app .student-heading p,
+.unified-app .student-card p {
+  font-size: 15px;
+  line-height: 1.65;
+}
+.unified-app .student-card,
+.unified-app .student-selection,
+.unified-app .student-evidence-header {
+  border-radius: 12px;
+  padding: 20px;
+}
+.unified-app .student-evidence-header {
+  padding: 12px 16px;
+  margin-bottom: 16px;
+}
+.unified-app .primary-button,
+.unified-app .secondary-button {
+  font-size: 14px;
+  min-height: 44px;
+}
+.unified-app .student-card h2 {
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+.unified-app .student-card h3 {
+  letter-spacing: -0.01em;
+}
+.unified-app .dedicated-intelligence .intelligence-workspace-header {
+  padding: 0;
+  gap: 0;
+}
+.unified-app .dedicated-intelligence {
+  gap: 16px;
+}
+.unified-app .intelligence-graph-view {
+  gap: 16px;
+  align-items: start;
+}
+.unified-app .concept-breakdown {
+  font-family: inherit;
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 20px;
+}
+.unified-app .cb-header h2 {
+  font-size: 23px;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+.unified-app .cb-header > span {
+  font-size: 13px;
+  letter-spacing: 0;
+}
+.unified-app .review-card {
+  background: var(--surface);
+  border-color: var(--border);
+  border-radius: 12px;
+}
+@media (max-width: 760px) {
+  .unified-app .main-content {
+    padding: 16px;
+  }
+  .unified-app .app-header {
+    height: auto;
+    padding: 12px 16px;
+  }
+  .unified-app .student-card,
+  .unified-app .concept-breakdown {
+    padding: 16px;
+  }
+}

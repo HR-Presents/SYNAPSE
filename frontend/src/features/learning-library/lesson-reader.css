@@ -41,7 +41,7 @@
 }
 
 .lesson-header h1 {
-  font-family: 'Instrument Serif', Georgia, serif;
+  font-family: var(--font-heading);
   font-size: clamp(42px, 5vw, 68px);
   font-weight: 400;
   line-height: 1.05;
@@ -173,7 +173,7 @@
 }
 
 .lesson-concept-heading h2 {
-  font-family: 'Instrument Serif', Georgia, serif;
+  font-family: var(--font-heading);
   font-size: clamp(34px, 4vw, 50px);
   line-height: 1.1;
   font-weight: 400;

@@ -78,23 +78,57 @@ export function ConceptInspector({
   const tone =
     accuracy === null ? 'neutral' : accuracy < 50 ? 'red' : accuracy < 80 ? 'amber' : 'green'
 
+  const lesson = getLesson(concept.id)
+  const corrections = [
+    ...new Set(
+      evidence
+        .filter((answer) => !answer.correct)
+        .map((answer) => answer.correction)
+        .filter(Boolean),
+    ),
+  ]
+
   return (
     <aside className="concept-breakdown" aria-label="Concept intelligence">
       <header className="cb-header">
+        <span>Selected concept</span>
         <h2>{concept.label}</h2>
-        {onStudyConcept && getLesson(concept.id) && (
+        {onStudyConcept && lesson && (
           <button
             type="button"
             className="primary-button cb-study"
             onClick={() => onStudyConcept(concept.id)}
           >
-            Study this concept <ArrowRight size={16} />
+            Start learning <ArrowRight size={16} />
           </button>
         )}
       </header>
 
-      <section className="cb-panel">
-        <h3>How well do you understand this?</h3>
+      <section className="cb-panel cb-learning-first">
+        <h3>{incorrect > 0 ? 'What to focus on' : 'Your next step'}</h3>
+        <p>
+          {evidence.length === 0
+            ? 'Explore the lesson to build your understanding.'
+            : incorrect > 0
+              ? 'Review these ideas, then practise them in the lesson.'
+              : 'Your answers were correct. Practise to confirm your understanding.'}
+        </p>
+        {corrections.length > 0 && (
+          <ul>
+            {corrections.map((correction) => (
+              <li key={correction}>{correction}</li>
+            ))}
+          </ul>
+        )}
+        <p className="cb-source">
+          {evidence.length
+            ? `${correct} of ${evidence.length} diagnostic answers correct`
+            : 'Not assessed yet'}
+        </p>
+      </section>
+
+      <details className="cb-panel cb-disclosure">
+        <summary>Assessment details</summary>
 
         <div className="cb-summary">
           <div>
@@ -154,10 +188,10 @@ export function ConceptInspector({
             )}
           </div>
         </div>
-      </section>
+      </details>
 
-      <section className="cb-panel">
-        <h3>Understand your answers</h3>
+      <details className="cb-panel cb-disclosure">
+        <summary>Review my answers ({evidence.length})</summary>
         <p>Open a response to compare your answer with the correct answer and its explanation.</p>
 
         {evidence.length === 0 && <p>No assessed responses are available.</p>}
@@ -204,11 +238,11 @@ export function ConceptInspector({
             </div>
           </details>
         ))}
-      </section>
+      </details>
 
       {findings.length > 0 && (
-        <section className="cb-panel">
-          <h3>Ideas you may have misunderstood</h3>
+        <details className="cb-panel cb-disclosure">
+          <summary>Possible misunderstandings ({findings.length})</summary>
           <p>
             These patterns were identified in your answers. Further assessment is needed to confirm
             them.
@@ -226,36 +260,36 @@ export function ConceptInspector({
               </ul>
             </article>
           ))}
+        </details>
+      )}
+
+      {foundations.length > 0 && (
+        <section className="cb-panel">
+          <h3>Learn these first</h3>
+          <p>These concepts support your understanding of {concept.label}.</p>
+
+          <div className="cb-relations">
+            {foundations.map((node) => (
+              <button key={node.id} type="button" onClick={() => onSelect(node.id)}>
+                <BookOpen size={21} aria-hidden="true" />
+
+                <div>
+                  <strong>{node.label}</strong>
+                  <span>
+                    {weakIds.has(node.id) ? 'Recommended for review' : 'Foundational concept'}
+                  </span>
+                </div>
+
+                <ArrowRight size={18} aria-hidden="true" />
+              </button>
+            ))}
+          </div>
         </section>
       )}
 
-      <section className="cb-panel">
-        <h3>Build your foundations</h3>
-        <p>These concepts support your understanding of {concept.label}.</p>
-
-        {foundations.length === 0 && <p>No prerequisite concepts are listed for this topic.</p>}
-
-        <div className="cb-relations">
-          {foundations.map((node) => (
-            <button key={node.id} type="button" onClick={() => onSelect(node.id)}>
-              <BookOpen size={21} aria-hidden="true" />
-
-              <div>
-                <strong>{node.label}</strong>
-                <span>
-                  {weakIds.has(node.id) ? 'Recommended for review' : 'Foundational concept'}
-                </span>
-              </div>
-
-              <ArrowRight size={18} aria-hidden="true" />
-            </button>
-          ))}
-        </div>
-      </section>
-
       {related.length > 0 && (
         <section className="cb-panel">
-          <h3>What this helps you learn next</h3>
+          <h3>Connected concepts</h3>
           <p>
             These concepts depend directly on
             {` ${concept.label}.`}
@@ -277,11 +311,6 @@ export function ConceptInspector({
           </div>
         </section>
       )}
-
-      <p className="cb-source">
-        Based on your verified assessment responses. Diagnostic accuracy is not proof of mastered
-        knowledge.
-      </p>
     </aside>
   )
 }

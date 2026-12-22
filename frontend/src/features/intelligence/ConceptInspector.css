@@ -387,3 +387,54 @@
 .cb-answer summary > svg {
   flex-shrink: 0;
 }
+
+/* Learning-first inspector */
+.concept-breakdown {
+  padding: 16px;
+  gap: 12px;
+  background: #fffdf9;
+  border-color: #e6ded4;
+  border-radius: 16px;
+}
+.cb-header h2 {
+  font-size: clamp(21px, 2vw, 27px);
+}
+.cb-panel {
+  padding: 16px;
+  gap: 12px;
+  border-radius: 12px;
+}
+.cb-panel h3 {
+  font-size: 17px;
+}
+.cb-learning-first {
+  background: #f5f1f8;
+  border-color: #dfd5ed;
+}
+.cb-learning-first ul {
+  margin: 0;
+  padding-left: 20px;
+}
+.cb-learning-first li + li {
+  margin-top: 8px;
+}
+.cb-disclosure > summary {
+  cursor: pointer;
+  font-weight: 650;
+  color: #40364e;
+}
+.cb-disclosure[open] > summary {
+  margin-bottom: 14px;
+}
+.cb-summary {
+  grid-template-columns: 1fr;
+}
+.cb-summary > div {
+  padding: 10px;
+}
+.cb-summary strong {
+  font-size: 20px;
+}
+.cb-answer-grid {
+  grid-template-columns: 1fr;
+}
