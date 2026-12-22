@@ -1,9 +1,11 @@
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException
 
 from app.api.v1.router import api_router
@@ -17,6 +19,7 @@ from app.database.connection import Database
 
 def create_app(
     database_url: str | None = None,
+    serve_frontend: bool = False,
 ) -> FastAPI:
     settings = get_settings()
 
@@ -67,6 +70,18 @@ def create_app(
         api_router,
         prefix=settings.api_prefix,
     )
+
+    if serve_frontend:
+        frontend = Path(__file__).resolve().parents[2] / "frontend" / "dist"
+
+        if not (frontend / "index.html").is_file():
+            raise RuntimeError("Production frontend has not been built")
+
+        application.mount(
+            "/",
+            StaticFiles(directory=frontend, html=True),
+            name="frontend",
+        )
 
     return application
 
