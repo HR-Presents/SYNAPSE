@@ -91,9 +91,7 @@ class DiagnosticService:
                 if sorted(indices) != list(range(len(question.options))):
                     raise RuntimeError("Invalid diagnostic option ordering.")
 
-                question.options = [
-                    question.options[index] for index in indices
-                ]
+                question.options = [question.options[index] for index in indices]
 
         await self.database.commit()
 
@@ -137,9 +135,7 @@ class DiagnosticService:
                     raise RuntimeError("Invalid diagnostic option ordering.")
 
                 answer = answer.model_copy(
-                    update={
-                        "selected_index": indices[answer.selected_index]
-                    }
+                    update={"selected_index": indices[answer.selected_index]}
                 )
 
             engine.evaluate(answer)

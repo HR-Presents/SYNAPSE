@@ -306,8 +306,7 @@ def displayed_index(client, session_id, question_id, canonical_index):
     topic = session.json()["topic_id"]
 
     original = next(
-        question for question in get_questions(topic)
-        if question.id == question_id
+        question for question in get_questions(topic) if question.id == question_id
     )
 
     response = client.post(
@@ -317,10 +316,9 @@ def displayed_index(client, session_id, question_id, canonical_index):
     assert response.status_code == 200
 
     displayed = next(
-        question for question in response.json()["questions"]
+        question
+        for question in response.json()["questions"]
         if question["id"] == question_id
     )
 
-    return displayed["options"].index(
-        original.options[canonical_index]
-    )
+    return displayed["options"].index(original.options[canonical_index])

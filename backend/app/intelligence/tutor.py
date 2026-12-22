@@ -272,13 +272,9 @@ class GroundedTutor:
                                     )
                                 validate_explanation(candidate)
                                 try:
-                                    validate_grounding(
-                                        context, candidate.explanation
-                                    )
+                                    validate_grounding(context, candidate.explanation)
                                 except GroundingViolation as error:
-                                    raise InvalidTeachingPlan(
-                                        str(error)
-                                    ) from error
+                                    raise InvalidTeachingPlan(str(error)) from error
                                 explanation = candidate.explanation
 
                             plan = candidate

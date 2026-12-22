@@ -52,8 +52,7 @@ async def create_session(db, complete=True):
 
             diagnostic_assessment = await diagnostics.start(session_id)
             displayed_questions = {
-                question.id: question
-                for question in diagnostic_assessment.questions
+                question.id: question for question in diagnostic_assessment.questions
             }
 
             engine = DiagnosticEngine(TOPIC)

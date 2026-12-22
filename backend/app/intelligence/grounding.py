@@ -6,9 +6,7 @@ from decimal import Decimal
 
 from app.schemas.tutor import LearnerContext
 
-NUMBER_PATTERN = re.compile(
-    r"(?<![\w.])\d+(?:\.\d+)?(?!\w|\.\d)"
-)
+NUMBER_PATTERN = re.compile(r"(?<![\w.])\d+(?:\.\d+)?(?!\w|\.\d)")
 
 
 class GroundingViolation(ValueError):
@@ -17,19 +15,18 @@ class GroundingViolation(ValueError):
 
 def numerical_literals(text: str) -> set[Decimal]:
     normalized = unicodedata.normalize("NFKC", text)
-    return {
-        Decimal(match.group())
-        for match in NUMBER_PATTERN.finditer(normalized)
-    }
+    return {Decimal(match.group()) for match in NUMBER_PATTERN.finditer(normalized)}
 
 
 def reference_material(context: LearnerContext) -> str:
-    return "\n".join([
-        context.title,
-        context.lesson.explanation,
-        *context.lesson.key_points,
-        *context.corrections,
-    ])
+    return "\n".join(
+        [
+            context.title,
+            context.lesson.explanation,
+            *context.lesson.key_points,
+            *context.corrections,
+        ]
+    )
 
 
 def validate_grounding(
