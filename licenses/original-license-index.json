@@ -1,0 +1,3932 @@
+{
+  "source_sha256": "91510eadb7472a92a5b4cdf8c34beaf45a51244985661dbb3d4be6efe2007d19",
+  "entries": [
+    {
+      "path": "licenses/frontend/0001-LICENSE",
+      "evidence_entry": "frontend/@adobe/css-tools/LICENSE",
+      "sha256": "326ff3850062286003ff4cbdaa8f61764e128f9a6532431bccf97e4e2bd75059",
+      "bytes": 1159,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0002-LICENSE",
+      "evidence_entry": "frontend/@axe-core/playwright/LICENSE",
+      "sha256": "812e9d96e900a093ae4d1d3f22c5f82f568a0a0461c3007a99d00573d41c5461",
+      "bytes": 15920,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0003-LICENSE",
+      "evidence_entry": "frontend/@babel/code-frame/LICENSE",
+      "sha256": "117da2af0d4ce0fe1c8e19b5cff9dcd806adf973d328d27b11d4448c4ff24f76",
+      "bytes": 1106,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0004-LICENSE",
+      "evidence_entry": "frontend/@babel/compat-data/LICENSE",
+      "sha256": "117da2af0d4ce0fe1c8e19b5cff9dcd806adf973d328d27b11d4448c4ff24f76",
+      "bytes": 1106,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0005-LICENSE",
+      "evidence_entry": "frontend/@babel/core/LICENSE",
+      "sha256": "117da2af0d4ce0fe1c8e19b5cff9dcd806adf973d328d27b11d4448c4ff24f76",
+      "bytes": 1106,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0006-LICENSE",
+      "evidence_entry": "frontend/@babel/generator/LICENSE",
+      "sha256": "117da2af0d4ce0fe1c8e19b5cff9dcd806adf973d328d27b11d4448c4ff24f76",
+      "bytes": 1106,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0007-LICENSE",
+      "evidence_entry": "frontend/@babel/helper-compilation-targets/LICENSE",
+      "sha256": "117da2af0d4ce0fe1c8e19b5cff9dcd806adf973d328d27b11d4448c4ff24f76",
+      "bytes": 1106,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0008-LICENSE",
+      "evidence_entry": "frontend/@babel/helper-globals/LICENSE",
+      "sha256": "117da2af0d4ce0fe1c8e19b5cff9dcd806adf973d328d27b11d4448c4ff24f76",
+      "bytes": 1106,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0009-LICENSE",
+      "evidence_entry": "frontend/@babel/helper-module-imports/LICENSE",
+      "sha256": "117da2af0d4ce0fe1c8e19b5cff9dcd806adf973d328d27b11d4448c4ff24f76",
+      "bytes": 1106,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0010-LICENSE",
+      "evidence_entry": "frontend/@babel/helper-module-transforms/LICENSE",
+      "sha256": "117da2af0d4ce0fe1c8e19b5cff9dcd806adf973d328d27b11d4448c4ff24f76",
+      "bytes": 1106,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0011-LICENSE",
+      "evidence_entry": "frontend/@babel/helper-string-parser/LICENSE",
+      "sha256": "117da2af0d4ce0fe1c8e19b5cff9dcd806adf973d328d27b11d4448c4ff24f76",
+      "bytes": 1106,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0012-LICENSE",
+      "evidence_entry": "frontend/@babel/helper-validator-identifier/LICENSE",
+      "sha256": "117da2af0d4ce0fe1c8e19b5cff9dcd806adf973d328d27b11d4448c4ff24f76",
+      "bytes": 1106,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0013-LICENSE",
+      "evidence_entry": "frontend/@babel/helper-validator-option/LICENSE",
+      "sha256": "117da2af0d4ce0fe1c8e19b5cff9dcd806adf973d328d27b11d4448c4ff24f76",
+      "bytes": 1106,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0014-LICENSE",
+      "evidence_entry": "frontend/@babel/helpers/LICENSE",
+      "sha256": "4be9d87b56a306293223b490c0d0b245e9e94f39884147bf051a6c7b825aeb30",
+      "bytes": 1189,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0015-LICENSE",
+      "evidence_entry": "frontend/@babel/parser/LICENSE",
+      "sha256": "2e97627cb278aa7556fb9e8817368302301a595b6c7582512b8d74c57b773652",
+      "bytes": 1086,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0016-LICENSE",
+      "evidence_entry": "frontend/@babel/runtime/LICENSE",
+      "sha256": "117da2af0d4ce0fe1c8e19b5cff9dcd806adf973d328d27b11d4448c4ff24f76",
+      "bytes": 1106,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0017-LICENSE",
+      "evidence_entry": "frontend/@babel/template/LICENSE",
+      "sha256": "117da2af0d4ce0fe1c8e19b5cff9dcd806adf973d328d27b11d4448c4ff24f76",
+      "bytes": 1106,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0018-LICENSE",
+      "evidence_entry": "frontend/@babel/traverse/LICENSE",
+      "sha256": "117da2af0d4ce0fe1c8e19b5cff9dcd806adf973d328d27b11d4448c4ff24f76",
+      "bytes": 1106,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0019-LICENSE",
+      "evidence_entry": "frontend/@babel/types/LICENSE",
+      "sha256": "117da2af0d4ce0fe1c8e19b5cff9dcd806adf973d328d27b11d4448c4ff24f76",
+      "bytes": 1106,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0020-LICENSE",
+      "evidence_entry": "frontend/@cacheable/memory/LICENSE",
+      "sha256": "465e8da349d50d8512e4a0e9b26d2bee50392c394f17edaa3be6e0df7c2b27ad",
+      "bytes": 1053,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0021-LICENSE",
+      "evidence_entry": "frontend/@cacheable/utils/LICENSE",
+      "sha256": "465e8da349d50d8512e4a0e9b26d2bee50392c394f17edaa3be6e0df7c2b27ad",
+      "bytes": 1053,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0022-LICENSE",
+      "evidence_entry": "frontend/@eslint/config-array/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0023-LICENSE",
+      "evidence_entry": "frontend/@eslint/config-helpers/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0024-LICENSE",
+      "evidence_entry": "frontend/@eslint/core/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0025-LICENSE",
+      "evidence_entry": "frontend/@eslint/js/LICENSE",
+      "sha256": "3b6be04f862a077a4b97929dbf247299360824d9365f8603c263769303ace18c",
+      "bytes": 1094,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0026-LICENSE",
+      "evidence_entry": "frontend/@eslint/object-schema/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0027-LICENSE",
+      "evidence_entry": "frontend/@eslint/plugin-kit/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0028-LICENSE",
+      "evidence_entry": "frontend/@eslint-community/eslint-utils/LICENSE",
+      "sha256": "fcf6eabf68ca96988a6b506b4fdc6cc32535d80eb2e11c79724af5ac6f50262b",
+      "bytes": 1071,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0029-LICENSE",
+      "evidence_entry": "frontend/@eslint-community/eslint-utils/node_modules/eslint-visitor-keys/LICENSE",
+      "sha256": "d8bf34ff6d190640a01e7704ad78253fc181bc128949d71273fbbaa12f33c0b4",
+      "bytes": 11337,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0030-LICENSE",
+      "evidence_entry": "frontend/@eslint-community/regexpp/LICENSE",
+      "sha256": "fcf6eabf68ca96988a6b506b4fdc6cc32535d80eb2e11c79724af5ac6f50262b",
+      "bytes": 1071,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0031-LICENSE",
+      "evidence_entry": "frontend/@exodus/bytes/LICENSE",
+      "sha256": "dbffd380d59504ba19fcf87ff5a1a33c37edf66d5b09966b0ad5368ab87bc2af",
+      "bytes": 1077,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0032-LICENSE",
+      "evidence_entry": "frontend/@floating-ui/core/LICENSE",
+      "sha256": "0e4c9a9b6c71019cbbea3bdc20b01223110a9035700f9c960c8fcbf78c2325ce",
+      "bytes": 1089,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0033-LICENSE",
+      "evidence_entry": "frontend/@floating-ui/dom/LICENSE",
+      "sha256": "0e4c9a9b6c71019cbbea3bdc20b01223110a9035700f9c960c8fcbf78c2325ce",
+      "bytes": 1089,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0034-LICENSE",
+      "evidence_entry": "frontend/@floating-ui/react-dom/LICENSE",
+      "sha256": "0e4c9a9b6c71019cbbea3bdc20b01223110a9035700f9c960c8fcbf78c2325ce",
+      "bytes": 1089,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0035-LICENSE",
+      "evidence_entry": "frontend/@floating-ui/utils/LICENSE",
+      "sha256": "0e4c9a9b6c71019cbbea3bdc20b01223110a9035700f9c960c8fcbf78c2325ce",
+      "bytes": 1089,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0036-LICENSE",
+      "evidence_entry": "frontend/@fontsource/instrument-serif/LICENSE",
+      "sha256": "b6106a757902d2d412e09d94dc4a226fe3da80485208a98003969f1b8b6b1d74",
+      "bytes": 4532,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0037-LICENSE",
+      "evidence_entry": "frontend/@fontsource-variable/inter/LICENSE",
+      "sha256": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345",
+      "bytes": 4477,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0038-LICENSE",
+      "evidence_entry": "frontend/@fontsource-variable/manrope/LICENSE",
+      "sha256": "638bcd49dc65d44e9b7c427147ace7929dce7f1b51ea36c841c00c1fd500df21",
+      "bytes": 4386,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0039-LICENSE",
+      "evidence_entry": "frontend/@humanfs/core/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0040-LICENSE",
+      "evidence_entry": "frontend/@humanfs/node/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0041-LICENSE",
+      "evidence_entry": "frontend/@humanwhocodes/module-importer/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0042-LICENSE",
+      "evidence_entry": "frontend/@humanwhocodes/retry/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0043-LICENSE.md",
+      "evidence_entry": "frontend/@isaacs/nonrecursive-glob-match/LICENSE.md",
+      "sha256": "8a1af140fdfbf5afd3df27f7e662f989c5b963a300020dfafce42033cae9e004",
+      "bytes": 1552,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0044-LICENSE",
+      "evidence_entry": "frontend/@jridgewell/gen-mapping/LICENSE",
+      "sha256": "769d154fbde32a915af110b1123650bc79f4cbe675acc66e005265bf069c6c6c",
+      "bytes": 1080,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0045-LICENSE",
+      "evidence_entry": "frontend/@jridgewell/remapping/LICENSE",
+      "sha256": "769d154fbde32a915af110b1123650bc79f4cbe675acc66e005265bf069c6c6c",
+      "bytes": 1080,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0046-LICENSE",
+      "evidence_entry": "frontend/@jridgewell/resolve-uri/LICENSE",
+      "sha256": "b8778b155bfde5a28b023a558753c0fa058a52bb9de35c343c250be1bbcdedab",
+      "bytes": 1079,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0047-LICENSE",
+      "evidence_entry": "frontend/@jridgewell/sourcemap-codec/LICENSE",
+      "sha256": "769d154fbde32a915af110b1123650bc79f4cbe675acc66e005265bf069c6c6c",
+      "bytes": 1080,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0048-LICENSE",
+      "evidence_entry": "frontend/@jridgewell/trace-mapping/LICENSE",
+      "sha256": "769d154fbde32a915af110b1123650bc79f4cbe675acc66e005265bf069c6c6c",
+      "bytes": 1080,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0049-LICENSE",
+      "evidence_entry": "frontend/@keyv/bigmap/LICENSE",
+      "sha256": "f18cad8d98d4454ad42c33f1950d642cd3b939f2ccd3c36710fa8f50842cacc0",
+      "bytes": 1062,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0050-LICENSE",
+      "evidence_entry": "frontend/@keyv/serialize/LICENSE",
+      "sha256": "1f7dca26d2d328c3dbb9b6fe3b15ec3cda08ffe2288e47b73d617454b256f959",
+      "bytes": 1108,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0051-LICENSE",
+      "evidence_entry": "frontend/@oxc-project/types/LICENSE",
+      "sha256": "95ced5ecf1133fbf41d409b5555c86c344f83f3b019926057ddbc07cfdcc27b3",
+      "bytes": 1119,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0052-LICENSE",
+      "evidence_entry": "frontend/@playwright/test/LICENSE",
+      "sha256": "45873d00a0dd243596deb4aa23b2493b3d1f0671921bf2538ea431d7380220eb",
+      "bytes": 11601,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0053-NOTICE",
+      "evidence_entry": "frontend/@playwright/test/NOTICE",
+      "sha256": "6d602191187b35b9b01d2cffa01c8469c2c8d9de8a96f1bf868e0f264f51c81d",
+      "bytes": 254,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0054-LICENSE",
+      "evidence_entry": "frontend/@radix-ui/react-arrow/LICENSE",
+      "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138",
+      "bytes": 1063,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0055-LICENSE",
+      "evidence_entry": "frontend/@radix-ui/react-collection/LICENSE",
+      "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138",
+      "bytes": 1063,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0056-LICENSE",
+      "evidence_entry": "frontend/@radix-ui/react-compose-refs/LICENSE",
+      "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138",
+      "bytes": 1063,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0057-LICENSE",
+      "evidence_entry": "frontend/@radix-ui/react-context/LICENSE",
+      "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138",
+      "bytes": 1063,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0058-LICENSE",
+      "evidence_entry": "frontend/@radix-ui/react-dialog/LICENSE",
+      "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138",
+      "bytes": 1063,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0059-LICENSE",
+      "evidence_entry": "frontend/@radix-ui/react-direction/LICENSE",
+      "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138",
+      "bytes": 1063,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0060-LICENSE",
+      "evidence_entry": "frontend/@radix-ui/react-dismissable-layer/LICENSE",
+      "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138",
+      "bytes": 1063,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0061-LICENSE",
+      "evidence_entry": "frontend/@radix-ui/react-focus-guards/LICENSE",
+      "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138",
+      "bytes": 1063,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0062-LICENSE",
+      "evidence_entry": "frontend/@radix-ui/react-focus-scope/LICENSE",
+      "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138",
+      "bytes": 1063,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0063-LICENSE",
+      "evidence_entry": "frontend/@radix-ui/react-id/LICENSE",
+      "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138",
+      "bytes": 1063,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0064-LICENSE",
+      "evidence_entry": "frontend/@radix-ui/react-popper/LICENSE",
+      "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138",
+      "bytes": 1063,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0065-LICENSE",
+      "evidence_entry": "frontend/@radix-ui/react-portal/LICENSE",
+      "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138",
+      "bytes": 1063,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0066-LICENSE",
+      "evidence_entry": "frontend/@radix-ui/react-presence/LICENSE",
+      "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138",
+      "bytes": 1063,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0067-LICENSE",
+      "evidence_entry": "frontend/@radix-ui/react-primitive/LICENSE",
+      "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138",
+      "bytes": 1063,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0068-LICENSE",
+      "evidence_entry": "frontend/@radix-ui/react-progress/LICENSE",
+      "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138",
+      "bytes": 1063,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0069-LICENSE",
+      "evidence_entry": "frontend/@radix-ui/react-roving-focus/LICENSE",
+      "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138",
+      "bytes": 1063,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0070-LICENSE",
+      "evidence_entry": "frontend/@radix-ui/react-select/LICENSE",
+      "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138",
+      "bytes": 1063,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0071-LICENSE",
+      "evidence_entry": "frontend/@radix-ui/react-slot/LICENSE",
+      "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138",
+      "bytes": 1063,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0072-LICENSE",
+      "evidence_entry": "frontend/@radix-ui/react-tabs/LICENSE",
+      "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138",
+      "bytes": 1063,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0073-LICENSE",
+      "evidence_entry": "frontend/@radix-ui/react-tooltip/LICENSE",
+      "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138",
+      "bytes": 1063,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0074-LICENSE",
+      "evidence_entry": "frontend/@radix-ui/react-use-callback-ref/LICENSE",
+      "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138",
+      "bytes": 1063,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0075-LICENSE",
+      "evidence_entry": "frontend/@radix-ui/react-use-controllable-state/LICENSE",
+      "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138",
+      "bytes": 1063,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0076-LICENSE",
+      "evidence_entry": "frontend/@radix-ui/react-use-effect-event/LICENSE",
+      "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138",
+      "bytes": 1063,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0077-LICENSE",
+      "evidence_entry": "frontend/@radix-ui/react-use-is-hydrated/LICENSE",
+      "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138",
+      "bytes": 1063,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0078-LICENSE",
+      "evidence_entry": "frontend/@radix-ui/react-use-layout-effect/LICENSE",
+      "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138",
+      "bytes": 1063,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0079-LICENSE",
+      "evidence_entry": "frontend/@radix-ui/react-use-size/LICENSE",
+      "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138",
+      "bytes": 1063,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0080-LICENSE",
+      "evidence_entry": "frontend/@radix-ui/react-visually-hidden/LICENSE",
+      "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138",
+      "bytes": 1063,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0081-LICENSE",
+      "evidence_entry": "frontend/@radix-ui/utils/LICENSE",
+      "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138",
+      "bytes": 1063,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0082-LICENSE",
+      "evidence_entry": "frontend/@rolldown/pluginutils/LICENSE",
+      "sha256": "e1919b3b98b8bf6c1b99fcc60a0ed46027c97ac947432e1278446c9606f50161",
+      "bytes": 1106,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0083-LICENSE",
+      "evidence_entry": "frontend/@tailwindcss/node/LICENSE",
+      "sha256": "60e0b68c0f35c078eef3a5d29419d0b03ff84ec1df9c3f9d6e39a519a5ae7985",
+      "bytes": 1071,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0084-LICENSE",
+      "evidence_entry": "frontend/@tailwindcss/oxide/LICENSE",
+      "sha256": "60e0b68c0f35c078eef3a5d29419d0b03ff84ec1df9c3f9d6e39a519a5ae7985",
+      "bytes": 1071,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0085-LICENSE",
+      "evidence_entry": "frontend/@tailwindcss/oxide-wasm32-wasi/node_modules/@emnapi/core/LICENSE",
+      "sha256": "2088f55c6731498410b20c95ebd345ed4a4a800bf74c0fba4d282fd2a021daaa",
+      "bytes": 1076,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0086-LICENSE",
+      "evidence_entry": "frontend/@tailwindcss/oxide-wasm32-wasi/node_modules/@emnapi/runtime/LICENSE",
+      "sha256": "2088f55c6731498410b20c95ebd345ed4a4a800bf74c0fba4d282fd2a021daaa",
+      "bytes": 1076,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0087-LICENSE",
+      "evidence_entry": "frontend/@tailwindcss/oxide-wasm32-wasi/node_modules/@emnapi/wasi-threads/LICENSE",
+      "sha256": "2088f55c6731498410b20c95ebd345ed4a4a800bf74c0fba4d282fd2a021daaa",
+      "bytes": 1076,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0088-CopyrightNotice.txt",
+      "evidence_entry": "frontend/@tailwindcss/oxide-wasm32-wasi/node_modules/tslib/CopyrightNotice.txt",
+      "sha256": "da16ddb65f8ca390998fb99223d0112498b56b45784d00afd77ff8ce1ac4de8b",
+      "bytes": 822,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0089-LICENSE.txt",
+      "evidence_entry": "frontend/@tailwindcss/oxide-wasm32-wasi/node_modules/tslib/LICENSE.txt",
+      "sha256": "210b19e543130388c68654b7497e967119ce17145f66ab7d85688fbd70f08751",
+      "bytes": 655,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0090-LICENSE",
+      "evidence_entry": "frontend/@tailwindcss/oxide-win32-x64-msvc/LICENSE",
+      "sha256": "60e0b68c0f35c078eef3a5d29419d0b03ff84ec1df9c3f9d6e39a519a5ae7985",
+      "bytes": 1071,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0091-LICENSE",
+      "evidence_entry": "frontend/@tailwindcss/vite/LICENSE",
+      "sha256": "60e0b68c0f35c078eef3a5d29419d0b03ff84ec1df9c3f9d6e39a519a5ae7985",
+      "bytes": 1071,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0092-LICENSE",
+      "evidence_entry": "frontend/@tanstack/query-core/LICENSE",
+      "sha256": "a405ee70c632bb938acb7ac5f210e814409b3760ea9d2329d8ed8ffcfd11a0e7",
+      "bytes": 1079,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0093-LICENSE",
+      "evidence_entry": "frontend/@tanstack/react-query/LICENSE",
+      "sha256": "a405ee70c632bb938acb7ac5f210e814409b3760ea9d2329d8ed8ffcfd11a0e7",
+      "bytes": 1079,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0094-LICENSE",
+      "evidence_entry": "frontend/@testing-library/dom/LICENSE",
+      "sha256": "bf8fd38056b7606deccfcadb4d8ca1c210082d8ef5513426d2650daedc30bed3",
+      "bytes": 1079,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0095-LICENSE",
+      "evidence_entry": "frontend/@testing-library/jest-dom/LICENSE",
+      "sha256": "bf8fd38056b7606deccfcadb4d8ca1c210082d8ef5513426d2650daedc30bed3",
+      "bytes": 1079,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0096-LICENSE.md",
+      "evidence_entry": "frontend/@testing-library/jest-dom/node_modules/dom-accessibility-api/LICENSE.md",
+      "sha256": "0ffe67fe630169de46df2d29dc18f5857b4c98f0f95b0cd9e3c21fef51f9a9b8",
+      "bytes": 1077,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0097-LICENSE",
+      "evidence_entry": "frontend/@testing-library/react/LICENSE",
+      "sha256": "9680978280d509520d2a7b51e93ffbf7d9ec2b9de4411a6989daba5b659048e0",
+      "bytes": 1087,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0098-LICENSE",
+      "evidence_entry": "frontend/@testing-library/user-event/LICENSE",
+      "sha256": "b5a4028c49c48f820831421de69c8ea83d621a062914bf16739fd0703c7c9fba",
+      "bytes": 1081,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0099-LICENSE",
+      "evidence_entry": "frontend/@types/aria-query/LICENSE",
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "bytes": 1141,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0100-LICENSE",
+      "evidence_entry": "frontend/@types/chai/LICENSE",
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "bytes": 1141,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0101-LICENSE",
+      "evidence_entry": "frontend/@types/d3-color/LICENSE",
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "bytes": 1141,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0102-LICENSE",
+      "evidence_entry": "frontend/@types/d3-drag/LICENSE",
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "bytes": 1141,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0103-LICENSE",
+      "evidence_entry": "frontend/@types/d3-interpolate/LICENSE",
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "bytes": 1141,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0104-LICENSE",
+      "evidence_entry": "frontend/@types/d3-selection/LICENSE",
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "bytes": 1141,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0105-LICENSE",
+      "evidence_entry": "frontend/@types/d3-transition/LICENSE",
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "bytes": 1141,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0106-LICENSE",
+      "evidence_entry": "frontend/@types/d3-zoom/LICENSE",
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "bytes": 1141,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0107-LICENSE",
+      "evidence_entry": "frontend/@types/deep-eql/LICENSE",
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "bytes": 1141,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0108-LICENSE",
+      "evidence_entry": "frontend/@types/estree/LICENSE",
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "bytes": 1141,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0109-LICENSE",
+      "evidence_entry": "frontend/@types/json-schema/LICENSE",
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "bytes": 1141,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0110-LICENSE",
+      "evidence_entry": "frontend/@types/node/LICENSE",
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "bytes": 1141,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0111-LICENSE",
+      "evidence_entry": "frontend/@types/react/LICENSE",
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "bytes": 1141,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0112-LICENSE",
+      "evidence_entry": "frontend/@types/react-dom/LICENSE",
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "bytes": 1141,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0113-LICENSE",
+      "evidence_entry": "frontend/@typescript-eslint/eslint-plugin/LICENSE",
+      "sha256": "2eb5c7a0bba9deb77a98c81bf6b9d3fb1c67118eebf968b6b1a787b3f8928ee0",
+      "bytes": 1097,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0114-LICENSE-MIT",
+      "evidence_entry": "frontend/@typescript-eslint/eslint-plugin/node_modules/ignore/LICENSE-MIT",
+      "sha256": "9c94db23dc4b1e9aaee5d195668b916afc71efed54af226b66cf0ccc4389c1c0",
+      "bytes": 1095,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0115-LICENSE",
+      "evidence_entry": "frontend/@typescript-eslint/parser/LICENSE",
+      "sha256": "2eb5c7a0bba9deb77a98c81bf6b9d3fb1c67118eebf968b6b1a787b3f8928ee0",
+      "bytes": 1097,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0116-LICENSE",
+      "evidence_entry": "frontend/@typescript-eslint/project-service/LICENSE",
+      "sha256": "053a75a14b7508a897466b65e12797201a06b0e9b5066d1223da72cac99601b5",
+      "bytes": 1097,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0117-LICENSE",
+      "evidence_entry": "frontend/@typescript-eslint/scope-manager/LICENSE",
+      "sha256": "2eb5c7a0bba9deb77a98c81bf6b9d3fb1c67118eebf968b6b1a787b3f8928ee0",
+      "bytes": 1097,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0118-LICENSE",
+      "evidence_entry": "frontend/@typescript-eslint/tsconfig-utils/LICENSE",
+      "sha256": "053a75a14b7508a897466b65e12797201a06b0e9b5066d1223da72cac99601b5",
+      "bytes": 1097,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0119-LICENSE",
+      "evidence_entry": "frontend/@typescript-eslint/type-utils/LICENSE",
+      "sha256": "f3c51ace7f159b21566d72535e84ff354505ae7ffdca835dac81fcdafbf9e879",
+      "bytes": 1097,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0120-LICENSE",
+      "evidence_entry": "frontend/@typescript-eslint/types/LICENSE",
+      "sha256": "2eb5c7a0bba9deb77a98c81bf6b9d3fb1c67118eebf968b6b1a787b3f8928ee0",
+      "bytes": 1097,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0121-LICENSE",
+      "evidence_entry": "frontend/@typescript-eslint/typescript-estree/LICENSE",
+      "sha256": "2eb5c7a0bba9deb77a98c81bf6b9d3fb1c67118eebf968b6b1a787b3f8928ee0",
+      "bytes": 1097,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0122-LICENSE",
+      "evidence_entry": "frontend/@typescript-eslint/typescript-estree/node_modules/semver/LICENSE",
+      "sha256": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b",
+      "bytes": 765,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0123-LICENSE",
+      "evidence_entry": "frontend/@typescript-eslint/utils/LICENSE",
+      "sha256": "2eb5c7a0bba9deb77a98c81bf6b9d3fb1c67118eebf968b6b1a787b3f8928ee0",
+      "bytes": 1097,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0124-LICENSE",
+      "evidence_entry": "frontend/@typescript-eslint/visitor-keys/LICENSE",
+      "sha256": "2eb5c7a0bba9deb77a98c81bf6b9d3fb1c67118eebf968b6b1a787b3f8928ee0",
+      "bytes": 1097,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0125-LICENSE",
+      "evidence_entry": "frontend/@vitejs/plugin-react/LICENSE",
+      "sha256": "29b68325fe026047d13e187b44c33b2acacf7dc647dec4583702e59f235e13b5",
+      "bytes": 1103,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0126-LICENSE",
+      "evidence_entry": "frontend/@vitest/mocker/LICENSE",
+      "sha256": "04575fc5bfae19a9b63100f8691f901a2e15a399011ac02db435a9ef27295551",
+      "bytes": 1102,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0127-LICENSE",
+      "evidence_entry": "frontend/@vitest/spy/LICENSE",
+      "sha256": "04575fc5bfae19a9b63100f8691f901a2e15a399011ac02db435a9ef27295551",
+      "bytes": 1102,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0128-LICENSE",
+      "evidence_entry": "frontend/@xyflow/react/LICENSE",
+      "sha256": "023119ac20fb1c8c9930abe0bcd196989a1960388529a96fc43cebf96f07c9ff",
+      "bytes": 1073,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0129-LICENSE",
+      "evidence_entry": "frontend/@xyflow/system/LICENSE",
+      "sha256": "023119ac20fb1c8c9930abe0bcd196989a1960388529a96fc43cebf96f07c9ff",
+      "bytes": 1073,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0130-LICENSE",
+      "evidence_entry": "frontend/acorn/LICENSE",
+      "sha256": "76a876cf886ff9be2a8b5e2e86514fed06223c8c9f0c1e9ee9606e93841e00b7",
+      "bytes": 1099,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0131-LICENSE",
+      "evidence_entry": "frontend/acorn-jsx/LICENSE",
+      "sha256": "cfa72b62b9ae173078823a3796b25c027a9071046a263beddf966df67018ce06",
+      "bytes": 1068,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0132-LICENSE",
+      "evidence_entry": "frontend/ajv/LICENSE",
+      "sha256": "e85e131fa4ed25538ff1f4962ced1fb6f68b079bd9164a790597a0f30b8fd030",
+      "bytes": 1090,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0133-license",
+      "evidence_entry": "frontend/ansi-regex/license",
+      "sha256": "48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0",
+      "bytes": 1109,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0134-license",
+      "evidence_entry": "frontend/ansi-styles/license",
+      "sha256": "48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0",
+      "bytes": 1109,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0135-LICENSE",
+      "evidence_entry": "frontend/aria-query/LICENSE",
+      "sha256": "c8df456c7ccba74b959087dff494d4ac2a12dfb0400c08b46b2494a08a000567",
+      "bytes": 10236,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0136-LICENSE",
+      "evidence_entry": "frontend/assertion-error/LICENSE",
+      "sha256": "2130216d5ab4c02134f8247f32999feda0abe1eaf028218baeac445c19ce4cea",
+      "bytes": 1108,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0137-LICENSE",
+      "evidence_entry": "frontend/axe-core/LICENSE",
+      "sha256": "af175b9d96ee93c21a036152e1b905b0b95304d4ae8c2c921c7609100ba8df7e",
+      "bytes": 15921,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0138-LICENSE-3RD-PARTY.txt",
+      "evidence_entry": "frontend/axe-core/LICENSE-3RD-PARTY.txt",
+      "sha256": "4f8563870d0fca38bbc3e00b6f670cb7fa9f380ba9f26a7f7d1184a6b18b1653",
+      "bytes": 3766,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0139-LICENSE.md",
+      "evidence_entry": "frontend/balanced-match/LICENSE.md",
+      "sha256": "d408f38ffa3355c5faec517153295338892eb0f1ea43f57874bb23c6075979b5",
+      "bytes": 1155,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0140-LICENSE.txt",
+      "evidence_entry": "frontend/baseline-browser-mapping/LICENSE.txt",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0141-license",
+      "evidence_entry": "frontend/bcp-47/license",
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "bytes": 1094,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0142-license",
+      "evidence_entry": "frontend/bcp-47-match/license",
+      "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
+      "bytes": 1094,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0143-LICENSE",
+      "evidence_entry": "frontend/brace-expansion/LICENSE",
+      "sha256": "9c63a23124d68cd30cd316a94a1a0bca34f032786df6df69fc4b5f136bac8d2e",
+      "bytes": 1144,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0144-LICENSE",
+      "evidence_entry": "frontend/browserslist/LICENSE",
+      "sha256": "21c2679a63d7699c0e644409e2f17d0adbc7a965003feb06b3ff4b833d21f722",
+      "bytes": 1118,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0145-LICENSE",
+      "evidence_entry": "frontend/cacheable/LICENSE",
+      "sha256": "465e8da349d50d8512e4a0e9b26d2bee50392c394f17edaa3be6e0df7c2b27ad",
+      "bytes": 1053,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0146-LICENSE",
+      "evidence_entry": "frontend/caniuse-lite/LICENSE",
+      "sha256": "fd3a263fe19ed8faa9068b43abaebafc02c77897b0c6fc09abc04bb592e5f16e",
+      "bytes": 18651,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0147-LICENSE",
+      "evidence_entry": "frontend/chai/LICENSE",
+      "sha256": "b181da80336ff9dd1043fc8be1a764d7382363433319aa872e4d2cb5ce2a3066",
+      "bytes": 1082,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0148-license",
+      "evidence_entry": "frontend/character-entities/license",
+      "sha256": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
+      "bytes": 1099,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0149-LICENSE.md",
+      "evidence_entry": "frontend/classcat/LICENSE.md",
+      "sha256": "f101c761d255d0dddc77dd8a9327733b03d381798ec54a1bb718367207b48a8e",
+      "bytes": 1080,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0150-LICENSE",
+      "evidence_entry": "frontend/convert-source-map/LICENSE",
+      "sha256": "1fa6ee8bb95a81ae3d73a5bd074a3ac380ffec13697051063ca1a601921b91db",
+      "bytes": 1078,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0151-LICENSE",
+      "evidence_entry": "frontend/cookie/LICENSE",
+      "sha256": "c02110eedc16c7114f1a9bdc026c65626ce1d9c7e27fd51a8e0feee8a48a6858",
+      "bytes": 1175,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0152-LICENSE",
+      "evidence_entry": "frontend/cross-spawn/LICENSE",
+      "sha256": "aaa78451b6fecd1b9c4594c796c133c0e90cad100372ff8bc6de615e9ef9adf1",
+      "bytes": 1105,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0153-LICENSE-MIT.txt",
+      "evidence_entry": "frontend/css.escape/LICENSE-MIT.txt",
+      "sha256": "483acb265f182907d1caf6cff9c16c96f31325ed23792832cc5d8b12d5f88c8a",
+      "bytes": 1077,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0154-LICENSE",
+      "evidence_entry": "frontend/csstype/LICENSE",
+      "sha256": "11d55bd4541c75ee7879547ac49089c489163dae49551389713c3d026cab383e",
+      "bytes": 1062,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0155-LICENSE",
+      "evidence_entry": "frontend/d3-color/LICENSE",
+      "sha256": "2a6d2d5f32ba0b755ddbc1c833f766e30cdbe6ebe9a6d4e3e24427721f0b63d3",
+      "bytes": 731,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0156-LICENSE",
+      "evidence_entry": "frontend/d3-dispatch/LICENSE",
+      "sha256": "2a6d2d5f32ba0b755ddbc1c833f766e30cdbe6ebe9a6d4e3e24427721f0b63d3",
+      "bytes": 731,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0157-LICENSE",
+      "evidence_entry": "frontend/d3-drag/LICENSE",
+      "sha256": "2a6d2d5f32ba0b755ddbc1c833f766e30cdbe6ebe9a6d4e3e24427721f0b63d3",
+      "bytes": 731,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0158-LICENSE",
+      "evidence_entry": "frontend/d3-ease/LICENSE",
+      "sha256": "82f2a38e51f9013690c0cea086e901b33e51b5f0c3ba837941d7a58073c72917",
+      "bytes": 1504,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0159-LICENSE",
+      "evidence_entry": "frontend/d3-interpolate/LICENSE",
+      "sha256": "2a6d2d5f32ba0b755ddbc1c833f766e30cdbe6ebe9a6d4e3e24427721f0b63d3",
+      "bytes": 731,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0160-LICENSE",
+      "evidence_entry": "frontend/d3-selection/LICENSE",
+      "sha256": "2a6d2d5f32ba0b755ddbc1c833f766e30cdbe6ebe9a6d4e3e24427721f0b63d3",
+      "bytes": 731,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0161-LICENSE",
+      "evidence_entry": "frontend/d3-timer/LICENSE",
+      "sha256": "2a6d2d5f32ba0b755ddbc1c833f766e30cdbe6ebe9a6d4e3e24427721f0b63d3",
+      "bytes": 731,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0162-LICENSE",
+      "evidence_entry": "frontend/d3-transition/LICENSE",
+      "sha256": "2a6d2d5f32ba0b755ddbc1c833f766e30cdbe6ebe9a6d4e3e24427721f0b63d3",
+      "bytes": 731,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0163-LICENSE",
+      "evidence_entry": "frontend/d3-zoom/LICENSE",
+      "sha256": "2a6d2d5f32ba0b755ddbc1c833f766e30cdbe6ebe9a6d4e3e24427721f0b63d3",
+      "bytes": 731,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0164-LICENSE.txt",
+      "evidence_entry": "frontend/data-urls/LICENSE.txt",
+      "sha256": "528eec83cb836a0adda9f8fc3d6a2a70a710d6cc0be9a155f92212c8df28acfa",
+      "bytes": 1069,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0165-LICENSE",
+      "evidence_entry": "frontend/debug/LICENSE",
+      "sha256": "3a61c6c96caf5c1d9b623fb9b04c822b783dfcb78aa7e49c76a3f643e6ed7f95",
+      "bytes": 1139,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0166-LICENCE.md",
+      "evidence_entry": "frontend/decimal.js/LICENCE.md",
+      "sha256": "3108b546bcff5d346923a82f48b2d252ca722f9088076db6d145f6b67757ad6c",
+      "bytes": 1104,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0167-LICENSE",
+      "evidence_entry": "frontend/deep-is/LICENSE",
+      "sha256": "f2042f3634c4136d06b5139c9c6aefb81a3a462b514548bc1845953233dfba98",
+      "bytes": 1237,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0168-license",
+      "evidence_entry": "frontend/dequal/license",
+      "sha256": "306fa513e39b23a6e8747520de761809d206b99800ef41907b530226574c59ae",
+      "bytes": 1114,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0169-LICENSE",
+      "evidence_entry": "frontend/detect-libc/LICENSE",
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+      "bytes": 11357,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0170-LICENSE",
+      "evidence_entry": "frontend/detect-node-es/LICENSE",
+      "sha256": "54b32293ea560d22cd9b62af9b2cda1a030d910a48c6601d227c5ff2338d95f8",
+      "bytes": 1068,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0171-LICENSE.md",
+      "evidence_entry": "frontend/dom-accessibility-api/LICENSE.md",
+      "sha256": "0ffe67fe630169de46df2d29dc18f5857b4c98f0f95b0cd9e3c21fef51f9a9b8",
+      "bytes": 1077,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0172-LICENSE",
+      "evidence_entry": "frontend/electron-to-chromium/LICENSE",
+      "sha256": "25ba5c59dad3e0dd8f9540beaa0f0a86a10e3aec35af5fdc8e88c5f6a5c0d8c6",
+      "bytes": 728,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0173-LICENSE",
+      "evidence_entry": "frontend/enhanced-resolve/LICENSE",
+      "sha256": "9068a8782d2fb4c6e432cfa25334efa56f722822180570802bf86e71b6003b1e",
+      "bytes": 1071,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0174-LICENSE",
+      "evidence_entry": "frontend/entities/LICENSE",
+      "sha256": "cb992345949ccd6e8394b2cd6c465f7b897c864f845937dbf64e8997f389e164",
+      "bytes": 1260,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0175-LICENSE",
+      "evidence_entry": "frontend/es-module-lexer/LICENSE",
+      "sha256": "8a4b6c44eebfb026d23719a348145a661a555568dbfdc11618ff2d0dd9306b00",
+      "bytes": 1085,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0176-license",
+      "evidence_entry": "frontend/escalade/license",
+      "sha256": "9a9edad7baae52622bddf3c15b2ef8a33d2c89f2d25408ad13e8a7481c6b0c97",
+      "bytes": 1104,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0177-license",
+      "evidence_entry": "frontend/escape-string-regexp/license",
+      "sha256": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3",
+      "bytes": 1117,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0178-LICENSE",
+      "evidence_entry": "frontend/eslint/LICENSE",
+      "sha256": "3b6be04f862a077a4b97929dbf247299360824d9365f8603c263769303ace18c",
+      "bytes": 1094,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0179-LICENSE",
+      "evidence_entry": "frontend/eslint-plugin-react-hooks/LICENSE",
+      "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+      "bytes": 1088,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0180-LICENSE",
+      "evidence_entry": "frontend/eslint-plugin-react-refresh/LICENSE",
+      "sha256": "fba570176c68f716676e04cad6c39fb56b763e44fc11be22fe6863ff19092a9b",
+      "bytes": 1098,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0181-LICENSE",
+      "evidence_entry": "frontend/eslint-scope/LICENSE",
+      "sha256": "d3a724e2ed749f172ff70b62a1d0631b7d4b0ea273782365a3464d4e2d6b6dbd",
+      "bytes": 1390,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0182-LICENSE",
+      "evidence_entry": "frontend/eslint-visitor-keys/LICENSE",
+      "sha256": "d8bf34ff6d190640a01e7704ad78253fc181bc128949d71273fbbaa12f33c0b4",
+      "bytes": 11337,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0183-LICENSE",
+      "evidence_entry": "frontend/espree/LICENSE",
+      "sha256": "26c95937762a3dc17a3934a0a2773c70259ba4bf28dab713c225e4af8eb9d349",
+      "bytes": 1322,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0184-license.txt",
+      "evidence_entry": "frontend/esquery/license.txt",
+      "sha256": "ac68116ae73740de4190892f334992e449a124600924ec761e64319d3aac9e6e",
+      "bytes": 1488,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0185-LICENSE.BSD",
+      "evidence_entry": "frontend/estraverse/LICENSE.BSD",
+      "sha256": "0e74697a68cebdcd61502c30fe80ab7f9e341d995dcd452023654d57133534b1",
+      "bytes": 1231,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0186-LICENSE",
+      "evidence_entry": "frontend/estree-walker/LICENSE",
+      "sha256": "8a6dcbabe7179f9c8489c08a7d874d0f1e093ae7449e03756ccf87cb9d0e296e",
+      "bytes": 1126,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0187-LICENSE.BSD",
+      "evidence_entry": "frontend/esutils/LICENSE.BSD",
+      "sha256": "0e74697a68cebdcd61502c30fe80ab7f9e341d995dcd452023654d57133534b1",
+      "bytes": 1231,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0188-LICENSE",
+      "evidence_entry": "frontend/expect-type/LICENSE",
+      "sha256": "7c6cc83c84eaa249a85bf12fe3eedd831bb50c696e8890b5248223ae68c7b408",
+      "bytes": 10760,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0189-LICENSE",
+      "evidence_entry": "frontend/fast-deep-equal/LICENSE",
+      "sha256": "7bf9b2de73a6b356761c948d0e9eeb4be6c1270bd04c79cd489c1e400ffdfc1a",
+      "bytes": 1074,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0190-LICENSE",
+      "evidence_entry": "frontend/fast-json-stable-stringify/LICENSE",
+      "sha256": "a833d366242c298cf1b10263516572fb8dcbe68eb5072cdcac2b4546e2b4eb36",
+      "bytes": 1145,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0191-LICENSE.md",
+      "evidence_entry": "frontend/fast-levenshtein/LICENSE.md",
+      "sha256": "942a98cb8846a6354266193f173c1354615827fbb7d67f68399599dff12c4d6a",
+      "bytes": 1100,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0192-LICENSE",
+      "evidence_entry": "frontend/fdir/LICENSE",
+      "sha256": "9a39f2aadab11a3697edd668ff2d8ad885b649737b7ab4d3bf12b34e5ada0c86",
+      "bytes": 1053,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0193-LICENSE",
+      "evidence_entry": "frontend/file-entry-cache/LICENSE",
+      "sha256": "465e8da349d50d8512e4a0e9b26d2bee50392c394f17edaa3be6e0df7c2b27ad",
+      "bytes": 1053,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0194-license",
+      "evidence_entry": "frontend/find-up/license",
+      "sha256": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3",
+      "bytes": 1117,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0195-LICENSE",
+      "evidence_entry": "frontend/flat-cache/LICENSE",
+      "sha256": "465e8da349d50d8512e4a0e9b26d2bee50392c394f17edaa3be6e0df7c2b27ad",
+      "bytes": 1053,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0196-LICENSE",
+      "evidence_entry": "frontend/flatted/LICENSE",
+      "sha256": "148718606d34f467fd08a2176bb4c1ab275f999576f779368503d8d3e3642861",
+      "bytes": 770,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0197-LICENSE.md",
+      "evidence_entry": "frontend/framer-motion/LICENSE.md",
+      "sha256": "5ff46083b88563822b0560dd6221ab89d2f74bc97a52d4c97a75020fd62c6f32",
+      "bytes": 1078,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0198-LICENSE",
+      "evidence_entry": "frontend/gensync/LICENSE",
+      "sha256": "e3a956681ee067f971ac413994171b3d90ca801ec6324e76c9c55366cfe31cb0",
+      "bytes": 1075,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0199-LICENSE",
+      "evidence_entry": "frontend/get-nonce/LICENSE",
+      "sha256": "acf3b087b348d2f2e731b9d4131af185aad694c1204ce14a46909483fd42da05",
+      "bytes": 1071,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0200-LICENSE",
+      "evidence_entry": "frontend/glob-parent/LICENSE",
+      "sha256": "fc68eb8f1c8e1d6b8be50f3c177927e24791cae7dc251e6253a012f37926a30c",
+      "bytes": 857,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0201-license",
+      "evidence_entry": "frontend/globals/license",
+      "sha256": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3",
+      "bytes": 1117,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0202-LICENSE.md",
+      "evidence_entry": "frontend/graceful-fs/LICENSE.md",
+      "sha256": "8a1af140fdfbf5afd3df27f7e662f989c5b963a300020dfafce42033cae9e004",
+      "bytes": 1552,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0203-LICENSE",
+      "evidence_entry": "frontend/hashery/LICENSE",
+      "sha256": "2eef776efe4bae7fcd2d8162ecadf2b0873aae20afac343a936ddb0de3d79253",
+      "bytes": 1067,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0204-LICENSE",
+      "evidence_entry": "frontend/hermes-estree/LICENSE",
+      "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+      "bytes": 1088,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0205-LICENSE",
+      "evidence_entry": "frontend/hermes-parser/LICENSE",
+      "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+      "bytes": 1088,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0206-LICENSE",
+      "evidence_entry": "frontend/hookified/LICENSE",
+      "sha256": "3902e57e73412bd91ba81a47fa2cef45e1729c152c835114c1692cc5e685ddbe",
+      "bytes": 1052,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0207-LICENSE.txt",
+      "evidence_entry": "frontend/html-encoding-sniffer/LICENSE.txt",
+      "sha256": "528eec83cb836a0adda9f8fc3d6a2a70a710d6cc0be9a155f92212c8df28acfa",
+      "bytes": 1069,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0208-LICENSE-MIT",
+      "evidence_entry": "frontend/ignore/LICENSE-MIT",
+      "sha256": "9c94db23dc4b1e9aaee5d195668b916afc71efed54af226b66cf0ccc4389c1c0",
+      "bytes": 1095,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0209-license",
+      "evidence_entry": "frontend/indent-string/license",
+      "sha256": "48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0",
+      "bytes": 1109,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0210-license",
+      "evidence_entry": "frontend/is-alphabetical/license",
+      "sha256": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d",
+      "bytes": 1099,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0211-license",
+      "evidence_entry": "frontend/is-alphanumerical/license",
+      "sha256": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d",
+      "bytes": 1099,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0212-license",
+      "evidence_entry": "frontend/is-decimal/license",
+      "sha256": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d",
+      "bytes": 1099,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0213-LICENSE",
+      "evidence_entry": "frontend/is-extglob/LICENSE",
+      "sha256": "73b5283588baa142c5baaef5f56d3e8fdea7a30b214e8c5737e87640f882453a",
+      "bytes": 1087,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0214-LICENSE",
+      "evidence_entry": "frontend/is-glob/LICENSE",
+      "sha256": "4cd903859549d4b20b571041f96dfae1136ed079c476126268f9d7cc1b611150",
+      "bytes": 1088,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0215-LICENSE-MIT.txt",
+      "evidence_entry": "frontend/is-potential-custom-element-name/LICENSE-MIT.txt",
+      "sha256": "483acb265f182907d1caf6cff9c16c96f31325ed23792832cc5d8b12d5f88c8a",
+      "bytes": 1077,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0216-LICENSE",
+      "evidence_entry": "frontend/isexe/LICENSE",
+      "sha256": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b",
+      "bytes": 765,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0217-LICENSE",
+      "evidence_entry": "frontend/jiti/LICENSE",
+      "sha256": "46231df5a7733c3f52f11b71f3df61813007745b62b09031acfb45fb42d75082",
+      "bytes": 1078,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0218-LICENSE",
+      "evidence_entry": "frontend/js-tokens/LICENSE",
+      "sha256": "2213d91c606205c71eb051a199478cdc2adde945893404d7f1421436dd6d5cc1",
+      "bytes": 1103,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0219-LICENSE.txt",
+      "evidence_entry": "frontend/jsdom/LICENSE.txt",
+      "sha256": "61ea682a12fd21cda9f0faf9186b15e99de01aa921cc0d529789762946423eab",
+      "bytes": 6426,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0220-LICENSE.md",
+      "evidence_entry": "frontend/jsdom/node_modules/lru-cache/LICENSE.md",
+      "sha256": "8a1af140fdfbf5afd3df27f7e662f989c5b963a300020dfafce42033cae9e004",
+      "bytes": 1552,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0221-LICENSE-MIT.txt",
+      "evidence_entry": "frontend/jsesc/LICENSE-MIT.txt",
+      "sha256": "483acb265f182907d1caf6cff9c16c96f31325ed23792832cc5d8b12d5f88c8a",
+      "bytes": 1077,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0222-LICENSE",
+      "evidence_entry": "frontend/json-schema-traverse/LICENSE",
+      "sha256": "7bf9b2de73a6b356761c948d0e9eeb4be6c1270bd04c79cd489c1e400ffdfc1a",
+      "bytes": 1074,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0223-LICENSE",
+      "evidence_entry": "frontend/json-stable-stringify-without-jsonify/LICENSE",
+      "sha256": "435a6722c786b0a56fbe7387028f1d9d3f3a2d0fb615bb8fee118727c3f59b7b",
+      "bytes": 1073,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0224-LICENSE.md",
+      "evidence_entry": "frontend/json5/LICENSE.md",
+      "sha256": "53e59feb13058722d977c699eb0407c7bce2f93c949b681bbd2ff31698535927",
+      "bytes": 1145,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0225-LICENSE",
+      "evidence_entry": "frontend/keyv/LICENSE",
+      "sha256": "1f7dca26d2d328c3dbb9b6fe3b15ec3cda08ffe2288e47b73d617454b256f959",
+      "bytes": 1108,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0226-LICENSE",
+      "evidence_entry": "frontend/levn/LICENSE",
+      "sha256": "b9eb082c39fe245e38793699074c394c43a722c51fce031c3c165cb92a31035c",
+      "bytes": 1054,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0227-LICENSE",
+      "evidence_entry": "frontend/lightningcss/LICENSE",
+      "sha256": "5eba353fe5076ac3432177f8ab1cf75e3afcd0584251e37c3bfead5f447d040e",
+      "bytes": 15648,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0228-LICENSE",
+      "evidence_entry": "frontend/lightningcss-win32-x64-msvc/LICENSE",
+      "sha256": "5eba353fe5076ac3432177f8ab1cf75e3afcd0584251e37c3bfead5f447d040e",
+      "bytes": 15648,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0229-license",
+      "evidence_entry": "frontend/locate-path/license",
+      "sha256": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3",
+      "bytes": 1117,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0230-LICENSE",
+      "evidence_entry": "frontend/lru-cache/LICENSE",
+      "sha256": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b",
+      "bytes": 765,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0231-LICENSE",
+      "evidence_entry": "frontend/lucide-react/LICENSE",
+      "sha256": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57",
+      "bytes": 3208,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0234-LICENSE",
+      "evidence_entry": "frontend/lz-string/LICENSE",
+      "sha256": "433fc9dfe659dbfb1e91eed8351f13651e97bfa3ac6d03394c3d63f61d4bbc80",
+      "bytes": 1064,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0235-LICENSE",
+      "evidence_entry": "frontend/magic-string/LICENSE",
+      "sha256": "1cbe51b907662f6cb1492b16c359384a595180bf0e4d101603ed525e75c4e484",
+      "bytes": 1051,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0236-license",
+      "evidence_entry": "frontend/min-indent/license",
+      "sha256": "9638fa87f845af6cecc56fab498c1f74f4a98522d3b53377bedcbdb44b5a8dcc",
+      "bytes": 1173,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0237-LICENSE.md",
+      "evidence_entry": "frontend/minimatch/LICENSE.md",
+      "sha256": "2c7c5d22ed5a8ee968c64757710979afcd77438c48b4a265b94e615babd8a901",
+      "bytes": 1550,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0238-LICENSE.md",
+      "evidence_entry": "frontend/motion/LICENSE.md",
+      "sha256": "1bf0dc3f7727723e5a032ed12164a47cf92c05204cb1a3485f123c24e2833ed1",
+      "bytes": 1100,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0239-LICENSE.md",
+      "evidence_entry": "frontend/motion-dom/LICENSE.md",
+      "sha256": "1bf0dc3f7727723e5a032ed12164a47cf92c05204cb1a3485f123c24e2833ed1",
+      "bytes": 1100,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0240-LICENSE.md",
+      "evidence_entry": "frontend/motion-utils/LICENSE.md",
+      "sha256": "1bf0dc3f7727723e5a032ed12164a47cf92c05204cb1a3485f123c24e2833ed1",
+      "bytes": 1100,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0241-license.md",
+      "evidence_entry": "frontend/ms/license.md",
+      "sha256": "1662fae9b5314d11cf51284e2dcd1f006a354f7343f08712a730fcff9a359801",
+      "bytes": 1079,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0242-LICENSE",
+      "evidence_entry": "frontend/nanoid/LICENSE",
+      "sha256": "da4db1480d9beea3483a2eda5c53b22238d0827d57da162b48f122e04d2d9987",
+      "bytes": 1095,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0243-LICENSE",
+      "evidence_entry": "frontend/napi-windows-process-start-time/LICENSE",
+      "sha256": "a5fe7fa0c6e92903feb544166a42404b617dc468301df3c9d722b56ed52bd143",
+      "bytes": 1101,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0244-LICENSE",
+      "evidence_entry": "frontend/node-releases/LICENSE",
+      "sha256": "3706296ed611888111ceccc1dff4712844dea4bde0b185c82d718c3b69895abe",
+      "bytes": 1107,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0245-LICENSE",
+      "evidence_entry": "frontend/obug/LICENSE",
+      "sha256": "ee48679d379ca6b4493d5e231094d85f818dd9be40b1a4f234fb7ff657ee35d9",
+      "bytes": 1205,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0246-LICENSE",
+      "evidence_entry": "frontend/optionator/LICENSE",
+      "sha256": "b9eb082c39fe245e38793699074c394c43a722c51fce031c3c165cb92a31035c",
+      "bytes": 1054,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0247-license",
+      "evidence_entry": "frontend/p-limit/license",
+      "sha256": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3",
+      "bytes": 1117,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0248-license",
+      "evidence_entry": "frontend/p-locate/license",
+      "sha256": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3",
+      "bytes": 1117,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0249-LICENSE",
+      "evidence_entry": "frontend/parse5/LICENSE",
+      "sha256": "8c535800331e1e4439835555b3f9edc7fe9dee2fab0d8bbbd5a982e8b8343d4d",
+      "bytes": 1109,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0250-LICENSE",
+      "evidence_entry": "frontend/parse5-parser-stream/LICENSE",
+      "sha256": "8c535800331e1e4439835555b3f9edc7fe9dee2fab0d8bbbd5a982e8b8343d4d",
+      "bytes": 1109,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0251-license",
+      "evidence_entry": "frontend/path-exists/license",
+      "sha256": "48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0",
+      "bytes": 1109,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0252-license",
+      "evidence_entry": "frontend/path-key/license",
+      "sha256": "48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0",
+      "bytes": 1109,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0253-LICENSE",
+      "evidence_entry": "frontend/picocolors/LICENSE",
+      "sha256": "6582629e2979466878f6014313dcc2f3756c9616148682227ce3063dde310750",
+      "bytes": 787,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0254-LICENSE",
+      "evidence_entry": "frontend/picomatch/LICENSE",
+      "sha256": "d0cd141b0c322fded5dfad1d4645bb2fedfc05b7321fe1009469638190d59ef9",
+      "bytes": 1091,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0255-LICENSE",
+      "evidence_entry": "frontend/playwright/LICENSE",
+      "sha256": "45873d00a0dd243596deb4aa23b2493b3d1f0671921bf2538ea431d7380220eb",
+      "bytes": 11601,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0256-NOTICE",
+      "evidence_entry": "frontend/playwright/NOTICE",
+      "sha256": "6d602191187b35b9b01d2cffa01c8469c2c8d9de8a96f1bf868e0f264f51c81d",
+      "bytes": 254,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0257-LICENSE",
+      "evidence_entry": "frontend/playwright-core/LICENSE",
+      "sha256": "45873d00a0dd243596deb4aa23b2493b3d1f0671921bf2538ea431d7380220eb",
+      "bytes": 11601,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0258-NOTICE",
+      "evidence_entry": "frontend/playwright-core/NOTICE",
+      "sha256": "6d602191187b35b9b01d2cffa01c8469c2c8d9de8a96f1bf868e0f264f51c81d",
+      "bytes": 254,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0259-LICENSE",
+      "evidence_entry": "frontend/postcss/LICENSE",
+      "sha256": "5be1f3465bba68a626777f984878814aaf35e7ef8e9fd314d469bcf887050fb8",
+      "bytes": 1095,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0260-LICENSE",
+      "evidence_entry": "frontend/prelude-ls/LICENSE",
+      "sha256": "b9eb082c39fe245e38793699074c394c43a722c51fce031c3c165cb92a31035c",
+      "bytes": 1054,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0261-LICENSE",
+      "evidence_entry": "frontend/prettier/LICENSE",
+      "sha256": "b0f2417199889f1c0d28ec4e0244eacf1a15de5819d61f641dd7d8f45153ac9c",
+      "bytes": 1065,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0262-LICENSE",
+      "evidence_entry": "frontend/pretty-format/LICENSE",
+      "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85",
+      "bytes": 1086,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0263-LICENSE-MIT.txt",
+      "evidence_entry": "frontend/punycode/LICENSE-MIT.txt",
+      "sha256": "483acb265f182907d1caf6cff9c16c96f31325ed23792832cc5d8b12d5f88c8a",
+      "bytes": 1077,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0264-LICENSE",
+      "evidence_entry": "frontend/qified/LICENSE",
+      "sha256": "3902e57e73412bd91ba81a47fa2cef45e1729c152c835114c1692cc5e685ddbe",
+      "bytes": 1052,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0265-LICENSE",
+      "evidence_entry": "frontend/qified/node_modules/hookified/LICENSE",
+      "sha256": "3902e57e73412bd91ba81a47fa2cef45e1729c152c835114c1692cc5e685ddbe",
+      "bytes": 1052,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0266-LICENSE",
+      "evidence_entry": "frontend/react/LICENSE",
+      "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+      "bytes": 1088,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0267-LICENSE",
+      "evidence_entry": "frontend/react-dom/LICENSE",
+      "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+      "bytes": 1088,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0268-LICENSE",
+      "evidence_entry": "frontend/react-is/LICENSE",
+      "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85",
+      "bytes": 1086,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0269-LICENSE",
+      "evidence_entry": "frontend/react-remove-scroll/LICENSE",
+      "sha256": "30f0cfddf483d1128e3610205020f2041a6c5e837aa999e0aa82e5576187d4a9",
+      "bytes": 1071,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0270-LICENSE",
+      "evidence_entry": "frontend/react-remove-scroll-bar/LICENSE",
+      "sha256": "a79aae0c0f21990d9d963bb3c5a79cdcea9a46f8523ba55c58d7fe776b6ebc84",
+      "bytes": 1093,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0271-LICENSE.md",
+      "evidence_entry": "frontend/react-router/LICENSE.md",
+      "sha256": "77c9ee6a9c5d5782fb0c50b50d101189116314c14f7df0a1b0d385fc96a7ba49",
+      "bytes": 1161,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0272-LICENSE.md",
+      "evidence_entry": "frontend/react-router-dom/LICENSE.md",
+      "sha256": "77c9ee6a9c5d5782fb0c50b50d101189116314c14f7df0a1b0d385fc96a7ba49",
+      "bytes": 1161,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0273-LICENSE",
+      "evidence_entry": "frontend/react-style-singleton/LICENSE",
+      "sha256": "30f0cfddf483d1128e3610205020f2041a6c5e837aa999e0aa82e5576187d4a9",
+      "bytes": 1071,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0274-license",
+      "evidence_entry": "frontend/redent/license",
+      "sha256": "48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0",
+      "bytes": 1109,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0275-LICENSE",
+      "evidence_entry": "frontend/rolldown/LICENSE",
+      "sha256": "23ecfff35a5a2e80d92142f75228912c3b1abc4b5a8337a821ff4397e2f9f734",
+      "bytes": 1302,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0276-LICENSE",
+      "evidence_entry": "frontend/scheduler/LICENSE",
+      "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+      "bytes": 1088,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0277-LICENSE",
+      "evidence_entry": "frontend/semver/LICENSE",
+      "sha256": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b",
+      "bytes": 765,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0278-LICENSE",
+      "evidence_entry": "frontend/set-cookie-parser/LICENSE",
+      "sha256": "c5c6c5183a789d122f267c405f685037efb87e27fcde28ab1dd7378a2d2f5962",
+      "bytes": 1126,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0279-license",
+      "evidence_entry": "frontend/shebang-command/license",
+      "sha256": "69dee148a2cc470554dfa7142e830662062394d0fe67cddd379aba90dc60d6b3",
+      "bytes": 1116,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0280-license",
+      "evidence_entry": "frontend/shebang-regex/license",
+      "sha256": "48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0",
+      "bytes": 1109,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0281-LICENSE",
+      "evidence_entry": "frontend/source-map-js/LICENSE",
+      "sha256": "6cb0631f71c7749763fd3dd1d5bee52dd1070ec17f2edc1710079ad070bd2fbd",
+      "bytes": 1526,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0282-LICENCE",
+      "evidence_entry": "frontend/std-env/LICENCE",
+      "sha256": "a6f36438e46fb911859f3b9c4cad045ba64e1af3d8f4512c60258fa2d7552d28",
+      "bytes": 1079,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0283-license",
+      "evidence_entry": "frontend/strip-indent/license",
+      "sha256": "48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0",
+      "bytes": 1109,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0284-LICENSE",
+      "evidence_entry": "frontend/tailwindcss/LICENSE",
+      "sha256": "60e0b68c0f35c078eef3a5d29419d0b03ff84ec1df9c3f9d6e39a519a5ae7985",
+      "bytes": 1071,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0285-LICENSE",
+      "evidence_entry": "frontend/tapable/LICENSE",
+      "sha256": "824ef6c33ae5ecbbab65d37f2b37da2bfc81d76cf7676ec0f59d00a0a38bdb75",
+      "bytes": 1088,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0286-LICENSE",
+      "evidence_entry": "frontend/tinybench/LICENSE",
+      "sha256": "cebc084d54e6dd99e53292ddb4bc1cdb63d9bfcd9ce438fe3aa6eb106d79e2ea",
+      "bytes": 1065,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0287-LICENSE",
+      "evidence_entry": "frontend/tinyexec/LICENSE",
+      "sha256": "f95f668fe64081ddb4153b322e34fdd719b991285ed08177d5ad7133b7988d92",
+      "bytes": 1065,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0288-LICENSE",
+      "evidence_entry": "frontend/tinyglobby/LICENSE",
+      "sha256": "22c68811e174cbbfb3813d4135918df4f540959c14d872e601d9abe83d3cde8f",
+      "bytes": 1076,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0289-LICENSE",
+      "evidence_entry": "frontend/tldts/LICENSE",
+      "sha256": "c64182d48160db948b6aa97a984f1a32974ce4d2053900361264cd33853796cb",
+      "bytes": 1078,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0290-LICENSE",
+      "evidence_entry": "frontend/tldts-core/LICENSE",
+      "sha256": "c64182d48160db948b6aa97a984f1a32974ce4d2053900361264cd33853796cb",
+      "bytes": 1078,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0291-LICENSE",
+      "evidence_entry": "frontend/tough-cookie/LICENSE",
+      "sha256": "22ec6791c91ba42c0516a05f4cbdde019aae4687f8a38c5ca7e8a69ee68f851d",
+      "bytes": 1485,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0292-LICENSE.md",
+      "evidence_entry": "frontend/tr46/LICENSE.md",
+      "sha256": "499d6d466d064e0460427967a344e2a32fcb86ea8c6cd1a285ec4f1fa03fba67",
+      "bytes": 1076,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0293-LICENSE.md",
+      "evidence_entry": "frontend/ts-api-utils/LICENSE.md",
+      "sha256": "76c9d5f5ea942054715c026f33f8717c9e24603196a3737b8899afa216bcbdab",
+      "bytes": 1038,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0294-CopyrightNotice.txt",
+      "evidence_entry": "frontend/tslib/CopyrightNotice.txt",
+      "sha256": "da16ddb65f8ca390998fb99223d0112498b56b45784d00afd77ff8ce1ac4de8b",
+      "bytes": 822,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0295-LICENSE.txt",
+      "evidence_entry": "frontend/tslib/LICENSE.txt",
+      "sha256": "210b19e543130388c68654b7497e967119ce17145f66ab7d85688fbd70f08751",
+      "bytes": 655,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0296-LICENSE",
+      "evidence_entry": "frontend/type-check/LICENSE",
+      "sha256": "b9eb082c39fe245e38793699074c394c43a722c51fce031c3c165cb92a31035c",
+      "bytes": 1054,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0297-LICENSE.txt",
+      "evidence_entry": "frontend/typescript/LICENSE.txt",
+      "sha256": "a7d00bfd54525bc694b6e32f64c7ebcf5e6b7ae3657be5cc12767bce74654a47",
+      "bytes": 9197,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0298-LICENSE",
+      "evidence_entry": "frontend/typescript-eslint/LICENSE",
+      "sha256": "2eb5c7a0bba9deb77a98c81bf6b9d3fb1c67118eebf968b6b1a787b3f8928ee0",
+      "bytes": 1097,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0299-LICENSE",
+      "evidence_entry": "frontend/undici/LICENSE",
+      "sha256": "a6db8096b2707bc0102d256917d4d33f298ba36d8c3f25de067a2b5bb379db27",
+      "bytes": 1090,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0300-LICENSE.md",
+      "evidence_entry": "frontend/undici/lib/milo/LICENSE.md",
+      "sha256": "ca5cc852fbcbe4598fe1f8b04c103c8073a64fa9cbb14b358bfdd87232ae8bd9",
+      "bytes": 788,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0301-LICENSE",
+      "evidence_entry": "frontend/undici/lib/web/fetch/LICENSE",
+      "sha256": "a21d6c8d3fc631198b97e57584697f7f9c37805c71c6cf9a12e4442b40394b88",
+      "bytes": 1071,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0302-LICENSE",
+      "evidence_entry": "frontend/undici-types/LICENSE",
+      "sha256": "a6db8096b2707bc0102d256917d4d33f298ba36d8c3f25de067a2b5bb379db27",
+      "bytes": 1090,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0303-LICENSE",
+      "evidence_entry": "frontend/update-browserslist-db/LICENSE",
+      "sha256": "9877e90da14aa8c931a1f9d07cc2a20ce119106e5dab1ebb41af865266d0cd2a",
+      "bytes": 1118,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0304-LICENSE",
+      "evidence_entry": "frontend/uri-js/LICENSE",
+      "sha256": "0af366eff4c01ec147c9c61ea9e8ffad64a4294754c9d79355f3fd1b97cb2fb9",
+      "bytes": 1452,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0305-LICENSE",
+      "evidence_entry": "frontend/use-callback-ref/LICENSE",
+      "sha256": "30f0cfddf483d1128e3610205020f2041a6c5e837aa999e0aa82e5576187d4a9",
+      "bytes": 1071,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0306-LICENSE",
+      "evidence_entry": "frontend/use-sidecar/LICENSE",
+      "sha256": "30f0cfddf483d1128e3610205020f2041a6c5e837aa999e0aa82e5576187d4a9",
+      "bytes": 1071,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0307-LICENSE.md",
+      "evidence_entry": "frontend/vite/LICENSE.md",
+      "sha256": "6f406a29f2fb7082b2a912cd0a4da7f90f4e1fa8f2ab02db252b1c651b600435",
+      "bytes": 110067,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0308-LICENSE.md",
+      "evidence_entry": "frontend/vitest/LICENSE.md",
+      "sha256": "7f3ddf93a2280ef07bddd352939f5a09d345e1ffe619c518c010021344f22312",
+      "bytes": 45247,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0309-LICENSE.md",
+      "evidence_entry": "frontend/w3c-xmlserializer/LICENSE.md",
+      "sha256": "ab654de803cdaa9e2819ab2e934bdf7f757e308649ec231d78e80e92425cdc34",
+      "bytes": 1105,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0310-LICENSE.md",
+      "evidence_entry": "frontend/webidl-conversions/LICENSE.md",
+      "sha256": "a889cc4dbee2ae172c179856b25d75b0b7a5a136e1b97109b9b590b2ff1a879c",
+      "bytes": 1323,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0311-LICENSE.txt",
+      "evidence_entry": "frontend/whatwg-mimetype/LICENSE.txt",
+      "sha256": "528eec83cb836a0adda9f8fc3d6a2a70a710d6cc0be9a155f92212c8df28acfa",
+      "bytes": 1069,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0312-LICENSE.txt",
+      "evidence_entry": "frontend/whatwg-url/LICENSE.txt",
+      "sha256": "db480f236292a093e77a83c35431a8496624e1e664a3547768a9ce2bdde39877",
+      "bytes": 1076,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0313-LICENSE",
+      "evidence_entry": "frontend/which/LICENSE",
+      "sha256": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b",
+      "bytes": 765,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0314-LICENSE",
+      "evidence_entry": "frontend/why-is-node-running/LICENSE",
+      "sha256": "6a134e51aa31496c15a741592fc5d782b2dbf8d8b6b8524e15c8520ae0cd6374",
+      "bytes": 1079,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0315-LICENSE",
+      "evidence_entry": "frontend/word-wrap/LICENSE",
+      "sha256": "73b5283588baa142c5baaef5f56d3e8fdea7a30b214e8c5737e87640f882453a",
+      "bytes": 1087,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0316-LICENSE.txt",
+      "evidence_entry": "frontend/xml-name-validator/LICENSE.txt",
+      "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",
+      "bytes": 10173,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0317-LICENSE",
+      "evidence_entry": "frontend/xmlchars/LICENSE",
+      "sha256": "45d196313c2647d313cc65ca9b093d2d6974b64d35ee7346f2c60c9d518dff2c",
+      "bytes": 1086,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0318-LICENSE",
+      "evidence_entry": "frontend/yallist/LICENSE",
+      "sha256": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b",
+      "bytes": 765,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0319-license",
+      "evidence_entry": "frontend/yocto-queue/license",
+      "sha256": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3",
+      "bytes": 1117,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0320-LICENSE",
+      "evidence_entry": "frontend/zod/LICENSE",
+      "sha256": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8",
+      "bytes": 1072,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0321-LICENSE",
+      "evidence_entry": "frontend/zod-validation-error/LICENSE",
+      "sha256": "03cc9a630489a2544b799548a0e8b134f382fe09fa06dc22b339091b28b8f4a8",
+      "bytes": 1095,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/frontend/0322-LICENSE",
+      "evidence_entry": "frontend/zustand/LICENSE",
+      "sha256": "c1e6e266563517467b1bf874817d23e426f3149252bd7d42758cd697514b8417",
+      "bytes": 1070,
+      "scope": "frontend"
+    },
+    {
+      "path": "licenses/packaging/0323-LICENSE",
+      "evidence_entry": "packaging/aiosqlite/aiosqlite-0.22.1.dist-info/licenses/LICENSE",
+      "sha256": "ab0c171dc3ef8bf325a84bb77d855421f2611335ddf6e08816b2922c4edc0f76",
+      "bytes": 1071,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0324-LICENSE",
+      "evidence_entry": "packaging/alembic/alembic-1.20.1.dist-info/licenses/LICENSE",
+      "sha256": "6e68d94a03a0e3e327ddf3e86d1ebedc14eece3922022618fc246a36296fd0cc",
+      "bytes": 1059,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0325-LICENSE",
+      "evidence_entry": "packaging/altgraph/altgraph-0.17.5.dist-info/LICENSE",
+      "sha256": "6c194d6db0c64d45535d10c95142b9b0cda7b7dcc7f1ddee302b3d536f3dbe46",
+      "bytes": 1002,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0326-LICENSE",
+      "evidence_entry": "packaging/annotated-doc/annotated_doc-0.0.7.dist-info/licenses/LICENSE",
+      "sha256": "fff170779a6acbf65abdb405c087f1cee1786691e4a96a4034517e4a504a0cdf",
+      "bytes": 1086,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0327-LICENSE",
+      "evidence_entry": "packaging/annotated-types/annotated_types-0.8.0.dist-info/licenses/LICENSE",
+      "sha256": "fe1049884b1a0d9342901e88e07f32925d24b3121d9972b6a6805fb9824b095d",
+      "bytes": 1083,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0328-LICENSE",
+      "evidence_entry": "packaging/anyio/anyio-4.16.0.dist-info/licenses/LICENSE",
+      "sha256": "5361ac9dc58f2ef5fd2e9b09c68297c17f04950909bbc8023bdb82eacf22c2b0",
+      "bytes": 1081,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0329-LICENSE",
+      "evidence_entry": "packaging/ast_serialize/ast_serialize-0.13.1.dist-info/licenses/LICENSE",
+      "sha256": "91e1749165651f2ad405f1533a921fc8d5cb0de2fd88a4b82090a8b571b5598d",
+      "bytes": 1308,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0330-LICENSE",
+      "evidence_entry": "packaging/ast_serialize/ast_serialize-0.13.1.dist-info/licenses/crates/LICENSE",
+      "sha256": "f798046f335b4c84dc851224aeeb8a96b6a1eb70f02f058e860bb00d9d7551cc",
+      "bytes": 21161,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0331-LICENSE",
+      "evidence_entry": "packaging/bottle/bottle-0.13.5.dist-info/licenses/LICENSE",
+      "sha256": "af150257b1f7cce92b6207854f2e8f90ea9ae52d7cac758d13a47bd12e2a2443",
+      "bytes": 1066,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0332-LICENSE",
+      "evidence_entry": "packaging/certifi/certifi-2026.11.20.dist-info/licenses/LICENSE",
+      "sha256": "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7",
+      "bytes": 989,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0333-LICENSE",
+      "evidence_entry": "packaging/cffi/cffi-2.1.1.dist-info/licenses/LICENSE",
+      "sha256": "5ba24ddc57067f9249add644c3afc41a5d6dc37e23433ef759d95df370b0af63",
+      "bytes": 1123,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0334-LICENSE.txt",
+      "evidence_entry": "packaging/click/click-8.5.1.dist-info/licenses/LICENSE.txt",
+      "sha256": "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d",
+      "bytes": 1475,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0335-LICENSE",
+      "evidence_entry": "packaging/clr_loader/clr_loader-0.3.1.dist-info/licenses/LICENSE",
+      "sha256": "dd6bdca10cdc3b24c6b0b6cef5fd611b7feb6917f127833283ddcdb310d3b453",
+      "bytes": 1079,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0336-LICENSE.txt",
+      "evidence_entry": "packaging/colorama/colorama-0.4.6.dist-info/licenses/LICENSE.txt",
+      "sha256": "cac35c02686e5d04a5a7140bfb3b36e73aed496656e891102e428886d7930318",
+      "bytes": 1491,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0337-LICENSE.txt",
+      "evidence_entry": "packaging/coverage/coverage-7.18.0.dist-info/licenses/LICENSE.txt",
+      "sha256": "eb3d7b5485466acbd81f2b496f595ab637d2792e268206b27d99e793bdb67549",
+      "bytes": 10351,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0338-NOTICE.txt",
+      "evidence_entry": "packaging/coverage/coverage-7.18.0.dist-info/licenses/NOTICE.txt",
+      "sha256": "445e6e7876ff25ff16254af9ba7cb38939b108bad08034ab7742334473ad0e34",
+      "bytes": 695,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0339-LICENSE",
+      "evidence_entry": "packaging/fastapi/fastapi-0.168.1.dist-info/licenses/LICENSE",
+      "sha256": "4ec89ffc81485b97fec584b2d4a961032eeffe834453894fd9c1274906cc744e",
+      "bytes": 1086,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0340-LICENSE",
+      "evidence_entry": "packaging/greenlet/greenlet-3.5.6.dist-info/licenses/LICENSE",
+      "sha256": "ab977b654605670319509481ece49198f405a129372ac38c96f51cd96c2f452e",
+      "bytes": 1464,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0341-LICENSE.PSF",
+      "evidence_entry": "packaging/greenlet/greenlet-3.5.6.dist-info/licenses/LICENSE.PSF",
+      "sha256": "69efa689cc7aec7736236d3039c1d665e4b0c734a5bfea5abf633023abb2fff4",
+      "bytes": 2471,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0342-LICENSE.txt",
+      "evidence_entry": "packaging/h11/h11-0.16.0.dist-info/licenses/LICENSE.txt",
+      "sha256": "37db5bb85926db28a427a25867f10b1232003aea1be69ccb851138adb8e6f361",
+      "bytes": 1124,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0343-LICENSE.md",
+      "evidence_entry": "packaging/httpcore/httpcore-1.0.9.dist-info/licenses/LICENSE.md",
+      "sha256": "fdcb59154c74cbaba16a11242f7740bea9f23d6feb5547917d8c5f94a80392a5",
+      "bytes": 1518,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0344-LICENSE",
+      "evidence_entry": "packaging/httptools/httptools-0.9.0.dist-info/licenses/LICENSE",
+      "sha256": "1c028b059d7a58e14ccda38cabced698c591fe614ffbe4f721430446e86c8d69",
+      "bytes": 1114,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0345-LICENSE-MIT",
+      "evidence_entry": "packaging/httptools/httptools-0.9.0.dist-info/licenses/vendor/http-parser/LICENSE-MIT",
+      "sha256": "5cd1b682c0ccbac0cb31b86a9a1104c3e2e7b1377a282b8169d2694b400db7c2",
+      "bytes": 1096,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0346-LICENSE",
+      "evidence_entry": "packaging/httptools/httptools-0.9.0.dist-info/licenses/vendor/llhttp/LICENSE",
+      "sha256": "279012e02a10acfd59a3f2d8f13a497332535d871c2b27c89988985b06a3a438",
+      "bytes": 1091,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0347-LICENSE.md",
+      "evidence_entry": "packaging/httpx/httpx-0.29.0.dist-info/licenses/LICENSE.md",
+      "sha256": "4ec59d544f12b5f539a3a716fd321ac58ccd8030b465221f2c880200cdf28d8d",
+      "bytes": 1508,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0348-LICENSE.md",
+      "evidence_entry": "packaging/idna/idna-3.22.dist-info/licenses/LICENSE.md",
+      "sha256": "1a9a4f0e3d479a27240ddd59a9137a66ab4a0f9dfdc8ca6188cc0bfd85187f04",
+      "bytes": 1541,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0349-LICENSE",
+      "evidence_entry": "packaging/iniconfig/iniconfig-2.3.1.dist-info/licenses/LICENSE",
+      "sha256": "3409fa91f7ace557894632676656e32264fe5ef7581535725dc9a23774551bd4",
+      "bytes": 1098,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0350-LICENSE",
+      "evidence_entry": "packaging/librt/librt-0.17.0.dist-info/licenses/LICENSE",
+      "sha256": "81b7ac7e5dc9410dd4aa4c8f8c5884b43cb821137904dc247b381132389b6aa8",
+      "bytes": 13052,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0351-LICENSE",
+      "evidence_entry": "packaging/Mako/mako-1.4.3.dist-info/licenses/LICENSE",
+      "sha256": "8c1d171bc5d341ad9cd33d5e2c39b96a82c7bd49b3ae89a470c37e5822232054",
+      "bytes": 1098,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0352-LICENSE.txt",
+      "evidence_entry": "packaging/MarkupSafe/markupsafe-3.0.4.dist-info/licenses/LICENSE.txt",
+      "sha256": "4631ec0db5fd90a547e336817264c6798214338146f8ac94b4a57f96ee8c9ec4",
+      "bytes": 1503,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0353-LICENSE",
+      "evidence_entry": "packaging/mypy/mypy/typeshed/LICENSE",
+      "sha256": "13c71e0962836d8850762bda0f6234ff213034871fa66b6c42962549d73517a4",
+      "bytes": 12894,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0354-LICENSE",
+      "evidence_entry": "packaging/mypy/mypy-2.4.1.dist-info/licenses/LICENSE",
+      "sha256": "1cdee80ea9363fbe69582df40fa64e1853d7647fb4978c2b376f5854d88142be",
+      "bytes": 13106,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0355-LICENSE",
+      "evidence_entry": "packaging/mypy/mypy-2.4.1.dist-info/licenses/mypy/typeshed/LICENSE",
+      "sha256": "13c71e0962836d8850762bda0f6234ff213034871fa66b6c42962549d73517a4",
+      "bytes": 12894,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0356-LICENSE",
+      "evidence_entry": "packaging/mypy_extensions/mypy_extensions-1.2.0.dist-info/licenses/LICENSE",
+      "sha256": "a50450da1d53cd777b80ced77c58ff96abe0ccd879706bd142c3ec20e245f0b4",
+      "bytes": 1204,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0357-LICENSE.txt",
+      "evidence_entry": "packaging/networkx/networkx-3.7.dist-info/licenses/LICENSE.txt",
+      "sha256": "6025f323ea29dc2f0ee0abd9523bf910186f55b0e148e6ebf646c55566278e2e",
+      "bytes": 1763,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0358-LICENSE",
+      "evidence_entry": "packaging/opentelemetry-api/opentelemetry_api-1.46.1.dist-info/licenses/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0359-LICENSE",
+      "evidence_entry": "packaging/packaging/packaging-26.4.dist-info/licenses/LICENSE",
+      "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+      "bytes": 197,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0360-LICENSE.APACHE",
+      "evidence_entry": "packaging/packaging/packaging-26.4.dist-info/licenses/LICENSE.APACHE",
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "bytes": 10174,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0361-LICENSE.BSD",
+      "evidence_entry": "packaging/packaging/packaging-26.4.dist-info/licenses/LICENSE.BSD",
+      "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5",
+      "bytes": 1344,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0362-LICENSE",
+      "evidence_entry": "packaging/pathspec/pathspec-1.1.1.dist-info/licenses/LICENSE",
+      "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85",
+      "bytes": 16726,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0363-LICENSE",
+      "evidence_entry": "packaging/pefile/pefile-2024.8.26.dist-info/LICENSE",
+      "sha256": "b44409c067c6da52bfb54bb6624fb11a7b52157c3a13ae1400232f8196e86ad3",
+      "bytes": 1083,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0364-LICENSE",
+      "evidence_entry": "packaging/pillow/pillow-13.0.0.dist-info/licenses/LICENSE",
+      "sha256": "988ffe8ab3480b0f4e9a0ab2702bffd73d9fb6b47198043fb3ba101a62fac236",
+      "bytes": 78481,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0365-LICENSE.txt",
+      "evidence_entry": "packaging/pip/pip/_vendor/cachecontrol/LICENSE.txt",
+      "sha256": "86eeee87be2a43f3ff1f56496f451f69243926f025fedbb033666c304c4c161b",
+      "bytes": 558,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0366-LICENSE",
+      "evidence_entry": "packaging/pip/pip/_vendor/certifi/LICENSE",
+      "sha256": "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7",
+      "bytes": 989,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0367-LICENSE.txt",
+      "evidence_entry": "packaging/pip/pip/_vendor/distlib/LICENSE.txt",
+      "sha256": "808e10c8a6ab8deb149ff9b3fb19f447a808094606d712a9ca57fead3552599d",
+      "bytes": 14531,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0368-LICENSE",
+      "evidence_entry": "packaging/pip/pip/_vendor/distro/LICENSE",
+      "sha256": "cb5e8e7e5f4a3988e1063c142c60dc2df75605f4c46515e776e3aca6df976e14",
+      "bytes": 11325,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0369-LICENSE.md",
+      "evidence_entry": "packaging/pip/pip/_vendor/idna/LICENSE.md",
+      "sha256": "1a9a4f0e3d479a27240ddd59a9137a66ab4a0f9dfdc8ca6188cc0bfd85187f04",
+      "bytes": 1541,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0370-COPYING",
+      "evidence_entry": "packaging/pip/pip/_vendor/msgpack/COPYING",
+      "sha256": "492dedba85da5872f78e6091bcd1fea474d660d35acb4dee964b8aab3f007427",
+      "bytes": 614,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0371-LICENSE",
+      "evidence_entry": "packaging/pip/pip/_vendor/packaging/LICENSE",
+      "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+      "bytes": 197,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0372-LICENSE.APACHE",
+      "evidence_entry": "packaging/pip/pip/_vendor/packaging/LICENSE.APACHE",
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "bytes": 10174,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0373-LICENSE.BSD",
+      "evidence_entry": "packaging/pip/pip/_vendor/packaging/LICENSE.BSD",
+      "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5",
+      "bytes": 1344,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0374-LICENSE",
+      "evidence_entry": "packaging/pip/pip/_vendor/pkg_resources/LICENSE",
+      "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+      "bytes": 1023,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0375-LICENSE",
+      "evidence_entry": "packaging/pip/pip/_vendor/platformdirs/LICENSE",
+      "sha256": "29e0fd62e929850e86eb28c3fdccf0cefdf4fa94879011cffb3d0d4bed6d4db6",
+      "bytes": 1089,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0376-LICENSE",
+      "evidence_entry": "packaging/pip/pip/_vendor/pygments/LICENSE",
+      "sha256": "a9d66f1d526df02e29dce73436d34e56e8632f46c275bbdffc70569e882f9f17",
+      "bytes": 1331,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0377-LICENSE",
+      "evidence_entry": "packaging/pip/pip/_vendor/pyproject_hooks/LICENSE",
+      "sha256": "1b22b049b5267d6dfc23a67bf4a84d8ec04b9fdfb1a51d360e42b4342c8b4154",
+      "bytes": 1081,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0378-LICENSE",
+      "evidence_entry": "packaging/pip/pip/_vendor/requests/LICENSE",
+      "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+      "bytes": 10142,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0379-LICENSE",
+      "evidence_entry": "packaging/pip/pip/_vendor/resolvelib/LICENSE",
+      "sha256": "f388fd38cad13112c1dc0f669bbe80e7f84541edbafb72f3030d2ca7642c3c9d",
+      "bytes": 751,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0380-LICENSE",
+      "evidence_entry": "packaging/pip/pip/_vendor/rich/LICENSE",
+      "sha256": "deed7c17a4318158190a3ea239cc879a5a50271cebb98ae7025f48fbe58dca15",
+      "bytes": 1056,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0381-LICENSE",
+      "evidence_entry": "packaging/pip/pip/_vendor/tomli/LICENSE",
+      "sha256": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe",
+      "bytes": 1072,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0382-LICENSE",
+      "evidence_entry": "packaging/pip/pip/_vendor/tomli_w/LICENSE",
+      "sha256": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe",
+      "bytes": 1072,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0383-LICENSE",
+      "evidence_entry": "packaging/pip/pip/_vendor/truststore/LICENSE",
+      "sha256": "33be7b7e8fa4fd19b1760e1a8ed8a668bdab852c91b692dd41424bcb725a9fca",
+      "bytes": 1086,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0384-LICENSE.txt",
+      "evidence_entry": "packaging/pip/pip/_vendor/urllib3/LICENSE.txt",
+      "sha256": "130e3a64d5fdd5d096a752694634a7d9df284469de86e5732100268041e3d686",
+      "bytes": 1093,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0385-LICENSE.txt",
+      "evidence_entry": "packaging/pip/pip-26.3.1.dist-info/licenses/LICENSE.txt",
+      "sha256": "634300a669d49aeae65b12c6c48c924c51a4cdf3d1ff086dc3456dc8bcaa2104",
+      "bytes": 1093,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0386-LICENSE.txt",
+      "evidence_entry": "packaging/pip/pip-26.3.1.dist-info/licenses/src/pip/_vendor/cachecontrol/LICENSE.txt",
+      "sha256": "86eeee87be2a43f3ff1f56496f451f69243926f025fedbb033666c304c4c161b",
+      "bytes": 558,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0387-LICENSE",
+      "evidence_entry": "packaging/pip/pip-26.3.1.dist-info/licenses/src/pip/_vendor/certifi/LICENSE",
+      "sha256": "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7",
+      "bytes": 989,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0388-LICENSE.txt",
+      "evidence_entry": "packaging/pip/pip-26.3.1.dist-info/licenses/src/pip/_vendor/distlib/LICENSE.txt",
+      "sha256": "808e10c8a6ab8deb149ff9b3fb19f447a808094606d712a9ca57fead3552599d",
+      "bytes": 14531,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0389-LICENSE",
+      "evidence_entry": "packaging/pip/pip-26.3.1.dist-info/licenses/src/pip/_vendor/distro/LICENSE",
+      "sha256": "cb5e8e7e5f4a3988e1063c142c60dc2df75605f4c46515e776e3aca6df976e14",
+      "bytes": 11325,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0390-LICENSE.md",
+      "evidence_entry": "packaging/pip/pip-26.3.1.dist-info/licenses/src/pip/_vendor/idna/LICENSE.md",
+      "sha256": "1a9a4f0e3d479a27240ddd59a9137a66ab4a0f9dfdc8ca6188cc0bfd85187f04",
+      "bytes": 1541,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0391-COPYING",
+      "evidence_entry": "packaging/pip/pip-26.3.1.dist-info/licenses/src/pip/_vendor/msgpack/COPYING",
+      "sha256": "492dedba85da5872f78e6091bcd1fea474d660d35acb4dee964b8aab3f007427",
+      "bytes": 614,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0392-LICENSE",
+      "evidence_entry": "packaging/pip/pip-26.3.1.dist-info/licenses/src/pip/_vendor/packaging/LICENSE",
+      "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+      "bytes": 197,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0393-LICENSE.APACHE",
+      "evidence_entry": "packaging/pip/pip-26.3.1.dist-info/licenses/src/pip/_vendor/packaging/LICENSE.APACHE",
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "bytes": 10174,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0394-LICENSE.BSD",
+      "evidence_entry": "packaging/pip/pip-26.3.1.dist-info/licenses/src/pip/_vendor/packaging/LICENSE.BSD",
+      "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5",
+      "bytes": 1344,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0395-LICENSE",
+      "evidence_entry": "packaging/pip/pip-26.3.1.dist-info/licenses/src/pip/_vendor/pkg_resources/LICENSE",
+      "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+      "bytes": 1023,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0396-LICENSE",
+      "evidence_entry": "packaging/pip/pip-26.3.1.dist-info/licenses/src/pip/_vendor/platformdirs/LICENSE",
+      "sha256": "29e0fd62e929850e86eb28c3fdccf0cefdf4fa94879011cffb3d0d4bed6d4db6",
+      "bytes": 1089,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0397-LICENSE",
+      "evidence_entry": "packaging/pip/pip-26.3.1.dist-info/licenses/src/pip/_vendor/pygments/LICENSE",
+      "sha256": "a9d66f1d526df02e29dce73436d34e56e8632f46c275bbdffc70569e882f9f17",
+      "bytes": 1331,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0398-LICENSE",
+      "evidence_entry": "packaging/pip/pip-26.3.1.dist-info/licenses/src/pip/_vendor/pyproject_hooks/LICENSE",
+      "sha256": "1b22b049b5267d6dfc23a67bf4a84d8ec04b9fdfb1a51d360e42b4342c8b4154",
+      "bytes": 1081,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0399-LICENSE",
+      "evidence_entry": "packaging/pip/pip-26.3.1.dist-info/licenses/src/pip/_vendor/requests/LICENSE",
+      "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+      "bytes": 10142,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0400-LICENSE",
+      "evidence_entry": "packaging/pip/pip-26.3.1.dist-info/licenses/src/pip/_vendor/resolvelib/LICENSE",
+      "sha256": "f388fd38cad13112c1dc0f669bbe80e7f84541edbafb72f3030d2ca7642c3c9d",
+      "bytes": 751,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0401-LICENSE",
+      "evidence_entry": "packaging/pip/pip-26.3.1.dist-info/licenses/src/pip/_vendor/rich/LICENSE",
+      "sha256": "deed7c17a4318158190a3ea239cc879a5a50271cebb98ae7025f48fbe58dca15",
+      "bytes": 1056,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0402-LICENSE",
+      "evidence_entry": "packaging/pip/pip-26.3.1.dist-info/licenses/src/pip/_vendor/tomli/LICENSE",
+      "sha256": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe",
+      "bytes": 1072,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0403-LICENSE",
+      "evidence_entry": "packaging/pip/pip-26.3.1.dist-info/licenses/src/pip/_vendor/tomli_w/LICENSE",
+      "sha256": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe",
+      "bytes": 1072,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0404-LICENSE",
+      "evidence_entry": "packaging/pip/pip-26.3.1.dist-info/licenses/src/pip/_vendor/truststore/LICENSE",
+      "sha256": "33be7b7e8fa4fd19b1760e1a8ed8a668bdab852c91b692dd41424bcb725a9fca",
+      "bytes": 1086,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0405-LICENSE.txt",
+      "evidence_entry": "packaging/pip/pip-26.3.1.dist-info/licenses/src/pip/_vendor/urllib3/LICENSE.txt",
+      "sha256": "130e3a64d5fdd5d096a752694634a7d9df284469de86e5732100268041e3d686",
+      "bytes": 1093,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0406-LICENSE",
+      "evidence_entry": "packaging/pluggy/pluggy-1.7.0.dist-info/licenses/LICENSE",
+      "sha256": "d6b65e6c213a5d0b577911d34d6e5949b9f59d76c238c5071a2f3fc16cfb2606",
+      "bytes": 1110,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0407-LICENSE",
+      "evidence_entry": "packaging/pycparser/pycparser-3.12.dist-info/licenses/LICENSE",
+      "sha256": "0a9e78156ae8b96caf1b4f11ac2df424b83de29736f9e757630548a6272fdf90",
+      "bytes": 1543,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0408-LICENSE",
+      "evidence_entry": "packaging/pydantic/pydantic-2.14.4.dist-info/licenses/LICENSE",
+      "sha256": "a9e186f3ca16b5eef84318e7a701721351a00cb7b8ae3a4394b67b49e3529ef3",
+      "bytes": 1129,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0409-LICENSE",
+      "evidence_entry": "packaging/pydantic-settings/pydantic_settings-2.16.4.dist-info/licenses/LICENSE",
+      "sha256": "eb355a753e020346d33d83bf9769135b89fc610568ac531a01c295bcee7fd998",
+      "bytes": 1103,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0410-LICENSE",
+      "evidence_entry": "packaging/pydantic_core/pydantic_core-2.50.5.dist-info/licenses/LICENSE",
+      "sha256": "fbe7f615f18d135c07000e5a86325db27f42c7729699ef166ac1f7a3f4586bf4",
+      "bytes": 1101,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0411-LICENSE",
+      "evidence_entry": "packaging/Pygments/pygments-2.21.0.dist-info/licenses/LICENSE",
+      "sha256": "a9d66f1d526df02e29dce73436d34e56e8632f46c275bbdffc70569e882f9f17",
+      "bytes": 1331,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0412-COPYING.txt",
+      "evidence_entry": "packaging/pyinstaller/pyinstaller-6.22.3.dist-info/licenses/COPYING.txt",
+      "sha256": "0598064c7d2718e38d7914a7d08343b2fa008e3bea9ebba2aa7a6ffa5900dd64",
+      "bytes": 32604,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0413-LICENSE",
+      "evidence_entry": "packaging/pyinstaller-hooks-contrib/pyinstaller_hooks_contrib-2026.11.dist-info/licenses/LICENSE",
+      "sha256": "91d0baaff00773038e72c0a1fc9d5d2d38706b7a2b9c04f34296608f931b9cd0",
+      "bytes": 27666,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0414-COPYING",
+      "evidence_entry": "packaging/pystray/pystray-0.19.5.dist-info/COPYING",
+      "sha256": "1e4d0c2eb111b851de12d7b2737195b950fae3620d2a23a474ce8d46e1d2e4b6",
+      "bytes": 35152,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0415-COPYING.LGPL",
+      "evidence_entry": "packaging/pystray/pystray-0.19.5.dist-info/COPYING.LGPL",
+      "sha256": "e583ee8a64cd2ae744422bf76a1295838acae3698347f3a2af07462ddfaf0d2d",
+      "bytes": 7656,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0416-LICENSE",
+      "evidence_entry": "packaging/pytest/pytest-9.2.0.dist-info/licenses/LICENSE",
+      "sha256": "ca836a5f9ecca3b2f350230faa20a48fb8b145653b5568d784862df864706b9b",
+      "bytes": 1091,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0417-LICENSE",
+      "evidence_entry": "packaging/pytest-asyncio/pytest_asyncio-1.5.0.dist-info/licenses/LICENSE",
+      "sha256": "a8ad31b1c3f40dca5a84119351b8fa8ddc868edd77fad8a8ebf6d8f2d16fa4ae",
+      "bytes": 11324,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0418-LICENSE",
+      "evidence_entry": "packaging/pytest-cov/pytest_cov-7.1.0.dist-info/licenses/LICENSE",
+      "sha256": "835586ae156766a24e3c103fbc55d9af6b1a16df57ca932c97482a2737fd83d5",
+      "bytes": 1071,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0419-LICENSE",
+      "evidence_entry": "packaging/python-dotenv/python_dotenv-1.2.4.dist-info/licenses/LICENSE",
+      "sha256": "80619b7049f08c81683ad0e01f08f257a840652dd71ee83146d36658c7d2c2b9",
+      "bytes": 1556,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0420-LICENSE",
+      "evidence_entry": "packaging/pythonnet/pythonnet-3.2.1.dist-info/licenses/LICENSE",
+      "sha256": "e1dc3a6ff017a6800dc27a7220500f512b95fbcd996d38ebbbff85c693245369",
+      "bytes": 1104,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0421-LICENSE",
+      "evidence_entry": "packaging/pywebview/pywebview-6.2.1.dist-info/licenses/LICENSE",
+      "sha256": "4a988dd3598832cd3653de20dc33cb677d0fb53ab5551c879ca31280ae653675",
+      "bytes": 1518,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0422-LICENSE.txt",
+      "evidence_entry": "packaging/pywin32-ctypes/pywin32_ctypes-0.2.3.dist-info/LICENSE.txt",
+      "sha256": "dfa83b3e2709adfcdb838d9ad55823ca674abb780e60563d9dd9544ccbf785e9",
+      "bytes": 1644,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0423-LICENSE",
+      "evidence_entry": "packaging/PyYAML/pyyaml-6.0.4.dist-info/licenses/LICENSE",
+      "sha256": "8d3928f9dc4490fd635707cb88eb26bd764102a7282954307d3e5167a577e8a4",
+      "bytes": 1101,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0424-LICENSE",
+      "evidence_entry": "packaging/ruff/ruff-0.17.7.dist-info/licenses/LICENSE",
+      "sha256": "f8cefa12192e013795946d1156753043cf70aeaf21995c2e0679e6abb7bed54e",
+      "bytes": 20802,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0425-NOTICE",
+      "evidence_entry": "packaging/setuptools/setuptools/config/NOTICE",
+      "sha256": "2dddf08818297a3b89d43d95ff659d8da85741108c9136dfa3a4d856c0623bd8",
+      "bytes": 493,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0426-NOTICE",
+      "evidence_entry": "packaging/setuptools/setuptools/config/_validate_pyproject/NOTICE",
+      "sha256": "09c9bcea95ca086f8bc5bed174e40bc835b297d40fb5f86bbbb570fe0a5581a7",
+      "bytes": 18737,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0427-LICENSE",
+      "evidence_entry": "packaging/setuptools/setuptools/_vendor/autocommand-2.2.2.dist-info/LICENSE",
+      "sha256": "ade78d04982d69972d444a8e14a94f87a2334dd3855cc80348ea8e240aa0df2d",
+      "bytes": 7634,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0428-LICENSE",
+      "evidence_entry": "packaging/setuptools/setuptools/_vendor/backports.tarfile-1.2.0.dist-info/LICENSE",
+      "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+      "bytes": 1023,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0429-LICENSE",
+      "evidence_entry": "packaging/setuptools/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/licenses/LICENSE",
+      "sha256": "458502e12d97bbf64438606a20044aa85eb05fb0a8a807bb35dbec253fd1fc04",
+      "bytes": 10278,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0430-LICENSE",
+      "evidence_entry": "packaging/setuptools/setuptools/_vendor/jaraco.text-4.0.0.dist-info/LICENSE",
+      "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+      "bytes": 1023,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0431-LICENSE",
+      "evidence_entry": "packaging/setuptools/setuptools/_vendor/jaraco_context-6.1.0.dist-info/licenses/LICENSE",
+      "sha256": "9755a18519666e5f0f4cae3daad3d7012bcae48a600b31237d75e9fe134e6683",
+      "bytes": 1076,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0432-LICENSE",
+      "evidence_entry": "packaging/setuptools/setuptools/_vendor/jaraco_functools-4.4.0.dist-info/licenses/LICENSE",
+      "sha256": "5a57cb4db85e2a2dd88c290628908add57e3451449e0a9a71fdfb38776fd759d",
+      "bytes": 1076,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0433-LICENSE",
+      "evidence_entry": "packaging/setuptools/setuptools/_vendor/more_itertools-10.8.0.dist-info/licenses/LICENSE",
+      "sha256": "09f1c8c9e941af3e584d59641ea9b87d83c0cb0fd007eb5ef391a7e2643c1a46",
+      "bytes": 1053,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0434-LICENSE",
+      "evidence_entry": "packaging/setuptools/setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE",
+      "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+      "bytes": 197,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0435-LICENSE.APACHE",
+      "evidence_entry": "packaging/setuptools/setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE.APACHE",
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "bytes": 10174,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0436-LICENSE.BSD",
+      "evidence_entry": "packaging/setuptools/setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE.BSD",
+      "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5",
+      "bytes": 1344,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0437-LICENSE",
+      "evidence_entry": "packaging/setuptools/setuptools/_vendor/platformdirs-4.4.0.dist-info/licenses/LICENSE",
+      "sha256": "29e0fd62e929850e86eb28c3fdccf0cefdf4fa94879011cffb3d0d4bed6d4db6",
+      "bytes": 1089,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0438-LICENSE",
+      "evidence_entry": "packaging/setuptools/setuptools/_vendor/tomli-2.4.0.dist-info/licenses/LICENSE",
+      "sha256": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe",
+      "bytes": 1072,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0439-LICENSE.txt",
+      "evidence_entry": "packaging/setuptools/setuptools/_vendor/wheel-0.46.3.dist-info/licenses/LICENSE.txt",
+      "sha256": "30c23618679108f3e8ea1d2a658c7ca417bdfc891c98ef1a89fa4ff0c9828654",
+      "bytes": 1107,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0440-LICENSE",
+      "evidence_entry": "packaging/setuptools/setuptools/_vendor/zipp-3.23.0.dist-info/licenses/LICENSE",
+      "sha256": "5a57cb4db85e2a2dd88c290628908add57e3451449e0a9a71fdfb38776fd759d",
+      "bytes": 1076,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0441-LICENSE",
+      "evidence_entry": "packaging/setuptools/setuptools-84.2.1.dist-info/licenses/LICENSE",
+      "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+      "bytes": 1023,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0442-LICENSE",
+      "evidence_entry": "packaging/six/six-1.17.0.dist-info/LICENSE",
+      "sha256": "4375ba20e2b9c6c4e7cad2940a628fd90e95cc3d50ee92aae755715d8ba1fbd0",
+      "bytes": 1066,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0443-LICENSE",
+      "evidence_entry": "packaging/SQLAlchemy/sqlalchemy-2.1.10.dist-info/licenses/LICENSE",
+      "sha256": "9bb754071e711cf75728b9051b170bfb8f9e3b879c08386c96a36989c42cd5f1",
+      "bytes": 1119,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0444-LICENSE.md",
+      "evidence_entry": "packaging/starlette/starlette-1.10.0.dist-info/licenses/LICENSE.md",
+      "sha256": "dcb95677a02240243187e964f941847d19b17821cf99e5afae684fab328c19bf",
+      "bytes": 1518,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0445-LICENSE",
+      "evidence_entry": "packaging/typing-inspection/typing_inspection-0.4.5.dist-info/licenses/LICENSE",
+      "sha256": "804b59b25f2c31bd278f9202a19ae49a3945aa2664387e2d0a128c7cacc61ec3",
+      "bytes": 1090,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0446-LICENSE",
+      "evidence_entry": "packaging/typing_extensions/typing_extensions-4.16.0.dist-info/licenses/LICENSE",
+      "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf",
+      "bytes": 13936,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0447-LICENSE.md",
+      "evidence_entry": "packaging/uvicorn/uvicorn-0.57.0.dist-info/licenses/LICENSE.md",
+      "sha256": "efe1acf3e62fb99c288b0ec73e5a773b7268ef4320fe757ea994214e4b63c371",
+      "bytes": 1526,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0448-LICENSE",
+      "evidence_entry": "packaging/watchfiles/watchfiles-1.3.0.dist-info/licenses/LICENSE",
+      "sha256": "2d40a03346bded8daa4bd22d23825a6f2568a0820fbef76ac05bae534421e189",
+      "bytes": 1112,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0449-LICENSE",
+      "evidence_entry": "packaging/websockets/websockets-17.4.dist-info/licenses/LICENSE",
+      "sha256": "0f44514998aca209d3482d10204a8adf2aa4296ff157a36a5c0922f2280632d3",
+      "bytes": 1538,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/packaging/0450-LICENSE.txt",
+      "evidence_entry": "packaging/wheel/wheel-0.48.0.dist-info/licenses/LICENSE.txt",
+      "sha256": "30c23618679108f3e8ea1d2a658c7ca417bdfc891c98ef1a89fa4ff0c9828654",
+      "bytes": 1107,
+      "scope": "packaging"
+    },
+    {
+      "path": "licenses/python/0451-LICENSE",
+      "evidence_entry": "python/aiosqlite/aiosqlite-0.22.1.dist-info/licenses/LICENSE",
+      "sha256": "ab0c171dc3ef8bf325a84bb77d855421f2611335ddf6e08816b2922c4edc0f76",
+      "bytes": 1071,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0452-LICENSE",
+      "evidence_entry": "python/alembic/alembic-1.20.1.dist-info/licenses/LICENSE",
+      "sha256": "6e68d94a03a0e3e327ddf3e86d1ebedc14eece3922022618fc246a36296fd0cc",
+      "bytes": 1059,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0453-LICENSE",
+      "evidence_entry": "python/annotated-doc/annotated_doc-0.0.7.dist-info/licenses/LICENSE",
+      "sha256": "fff170779a6acbf65abdb405c087f1cee1786691e4a96a4034517e4a504a0cdf",
+      "bytes": 1086,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0454-LICENSE",
+      "evidence_entry": "python/annotated-types/annotated_types-0.8.0.dist-info/licenses/LICENSE",
+      "sha256": "fe1049884b1a0d9342901e88e07f32925d24b3121d9972b6a6805fb9824b095d",
+      "bytes": 1083,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0455-LICENSE",
+      "evidence_entry": "python/anyio/anyio-4.16.0.dist-info/licenses/LICENSE",
+      "sha256": "5361ac9dc58f2ef5fd2e9b09c68297c17f04950909bbc8023bdb82eacf22c2b0",
+      "bytes": 1081,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0456-LICENSE",
+      "evidence_entry": "python/ast_serialize/ast_serialize-0.13.1.dist-info/licenses/LICENSE",
+      "sha256": "91e1749165651f2ad405f1533a921fc8d5cb0de2fd88a4b82090a8b571b5598d",
+      "bytes": 1308,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0457-LICENSE",
+      "evidence_entry": "python/ast_serialize/ast_serialize-0.13.1.dist-info/licenses/crates/LICENSE",
+      "sha256": "f798046f335b4c84dc851224aeeb8a96b6a1eb70f02f058e860bb00d9d7551cc",
+      "bytes": 21161,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0458-LICENSE",
+      "evidence_entry": "python/certifi/certifi-2026.11.20.dist-info/licenses/LICENSE",
+      "sha256": "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7",
+      "bytes": 989,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0459-LICENSE.txt",
+      "evidence_entry": "python/click/click-8.5.1.dist-info/licenses/LICENSE.txt",
+      "sha256": "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d",
+      "bytes": 1475,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0460-LICENSE.txt",
+      "evidence_entry": "python/colorama/colorama-0.4.6.dist-info/licenses/LICENSE.txt",
+      "sha256": "cac35c02686e5d04a5a7140bfb3b36e73aed496656e891102e428886d7930318",
+      "bytes": 1491,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0461-LICENSE.txt",
+      "evidence_entry": "python/coverage/coverage-7.18.0.dist-info/licenses/LICENSE.txt",
+      "sha256": "eb3d7b5485466acbd81f2b496f595ab637d2792e268206b27d99e793bdb67549",
+      "bytes": 10351,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0462-NOTICE.txt",
+      "evidence_entry": "python/coverage/coverage-7.18.0.dist-info/licenses/NOTICE.txt",
+      "sha256": "445e6e7876ff25ff16254af9ba7cb38939b108bad08034ab7742334473ad0e34",
+      "bytes": 695,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0463-LICENSE",
+      "evidence_entry": "python/fastapi/fastapi-0.168.1.dist-info/licenses/LICENSE",
+      "sha256": "4ec89ffc81485b97fec584b2d4a961032eeffe834453894fd9c1274906cc744e",
+      "bytes": 1086,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0464-LICENSE",
+      "evidence_entry": "python/greenlet/greenlet-3.5.6.dist-info/licenses/LICENSE",
+      "sha256": "ab977b654605670319509481ece49198f405a129372ac38c96f51cd96c2f452e",
+      "bytes": 1464,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0465-LICENSE.PSF",
+      "evidence_entry": "python/greenlet/greenlet-3.5.6.dist-info/licenses/LICENSE.PSF",
+      "sha256": "69efa689cc7aec7736236d3039c1d665e4b0c734a5bfea5abf633023abb2fff4",
+      "bytes": 2471,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0466-LICENSE.txt",
+      "evidence_entry": "python/h11/h11-0.16.0.dist-info/licenses/LICENSE.txt",
+      "sha256": "37db5bb85926db28a427a25867f10b1232003aea1be69ccb851138adb8e6f361",
+      "bytes": 1124,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0467-LICENSE.md",
+      "evidence_entry": "python/httpcore/httpcore-1.0.9.dist-info/licenses/LICENSE.md",
+      "sha256": "fdcb59154c74cbaba16a11242f7740bea9f23d6feb5547917d8c5f94a80392a5",
+      "bytes": 1518,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0468-LICENSE",
+      "evidence_entry": "python/httptools/httptools-0.9.0.dist-info/licenses/LICENSE",
+      "sha256": "1c028b059d7a58e14ccda38cabced698c591fe614ffbe4f721430446e86c8d69",
+      "bytes": 1114,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0469-LICENSE-MIT",
+      "evidence_entry": "python/httptools/httptools-0.9.0.dist-info/licenses/vendor/http-parser/LICENSE-MIT",
+      "sha256": "5cd1b682c0ccbac0cb31b86a9a1104c3e2e7b1377a282b8169d2694b400db7c2",
+      "bytes": 1096,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0470-LICENSE",
+      "evidence_entry": "python/httptools/httptools-0.9.0.dist-info/licenses/vendor/llhttp/LICENSE",
+      "sha256": "279012e02a10acfd59a3f2d8f13a497332535d871c2b27c89988985b06a3a438",
+      "bytes": 1091,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0471-LICENSE.md",
+      "evidence_entry": "python/httpx/httpx-0.29.0.dist-info/licenses/LICENSE.md",
+      "sha256": "4ec59d544f12b5f539a3a716fd321ac58ccd8030b465221f2c880200cdf28d8d",
+      "bytes": 1508,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0472-LICENSE.md",
+      "evidence_entry": "python/idna/idna-3.22.dist-info/licenses/LICENSE.md",
+      "sha256": "1a9a4f0e3d479a27240ddd59a9137a66ab4a0f9dfdc8ca6188cc0bfd85187f04",
+      "bytes": 1541,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0473-LICENSE",
+      "evidence_entry": "python/iniconfig/iniconfig-2.3.1.dist-info/licenses/LICENSE",
+      "sha256": "3409fa91f7ace557894632676656e32264fe5ef7581535725dc9a23774551bd4",
+      "bytes": 1098,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0474-LICENSE",
+      "evidence_entry": "python/librt/librt-0.17.0.dist-info/licenses/LICENSE",
+      "sha256": "81b7ac7e5dc9410dd4aa4c8f8c5884b43cb821137904dc247b381132389b6aa8",
+      "bytes": 13052,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0475-LICENSE",
+      "evidence_entry": "python/Mako/mako-1.4.3.dist-info/licenses/LICENSE",
+      "sha256": "8c1d171bc5d341ad9cd33d5e2c39b96a82c7bd49b3ae89a470c37e5822232054",
+      "bytes": 1098,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0476-LICENSE.txt",
+      "evidence_entry": "python/MarkupSafe/markupsafe-3.0.4.dist-info/licenses/LICENSE.txt",
+      "sha256": "4631ec0db5fd90a547e336817264c6798214338146f8ac94b4a57f96ee8c9ec4",
+      "bytes": 1503,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0477-LICENSE",
+      "evidence_entry": "python/mypy/mypy/typeshed/LICENSE",
+      "sha256": "13c71e0962836d8850762bda0f6234ff213034871fa66b6c42962549d73517a4",
+      "bytes": 12894,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0478-LICENSE",
+      "evidence_entry": "python/mypy/mypy-2.4.1.dist-info/licenses/LICENSE",
+      "sha256": "1cdee80ea9363fbe69582df40fa64e1853d7647fb4978c2b376f5854d88142be",
+      "bytes": 13106,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0479-LICENSE",
+      "evidence_entry": "python/mypy/mypy-2.4.1.dist-info/licenses/mypy/typeshed/LICENSE",
+      "sha256": "13c71e0962836d8850762bda0f6234ff213034871fa66b6c42962549d73517a4",
+      "bytes": 12894,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0480-LICENSE",
+      "evidence_entry": "python/mypy_extensions/mypy_extensions-1.2.0.dist-info/licenses/LICENSE",
+      "sha256": "a50450da1d53cd777b80ced77c58ff96abe0ccd879706bd142c3ec20e245f0b4",
+      "bytes": 1204,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0481-LICENSE.txt",
+      "evidence_entry": "python/networkx/networkx-3.7.dist-info/licenses/LICENSE.txt",
+      "sha256": "6025f323ea29dc2f0ee0abd9523bf910186f55b0e148e6ebf646c55566278e2e",
+      "bytes": 1763,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0482-LICENSE",
+      "evidence_entry": "python/opentelemetry-api/opentelemetry_api-1.46.1.dist-info/licenses/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0483-LICENSE",
+      "evidence_entry": "python/packaging/packaging-26.4.dist-info/licenses/LICENSE",
+      "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+      "bytes": 197,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0484-LICENSE.APACHE",
+      "evidence_entry": "python/packaging/packaging-26.4.dist-info/licenses/LICENSE.APACHE",
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "bytes": 10174,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0485-LICENSE.BSD",
+      "evidence_entry": "python/packaging/packaging-26.4.dist-info/licenses/LICENSE.BSD",
+      "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5",
+      "bytes": 1344,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0486-LICENSE",
+      "evidence_entry": "python/pathspec/pathspec-1.1.1.dist-info/licenses/LICENSE",
+      "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85",
+      "bytes": 16726,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0487-LICENSE.txt",
+      "evidence_entry": "python/pip/pip/_vendor/cachecontrol/LICENSE.txt",
+      "sha256": "86eeee87be2a43f3ff1f56496f451f69243926f025fedbb033666c304c4c161b",
+      "bytes": 558,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0488-LICENSE",
+      "evidence_entry": "python/pip/pip/_vendor/certifi/LICENSE",
+      "sha256": "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7",
+      "bytes": 989,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0489-LICENSE.txt",
+      "evidence_entry": "python/pip/pip/_vendor/distlib/LICENSE.txt",
+      "sha256": "808e10c8a6ab8deb149ff9b3fb19f447a808094606d712a9ca57fead3552599d",
+      "bytes": 14531,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0490-LICENSE",
+      "evidence_entry": "python/pip/pip/_vendor/distro/LICENSE",
+      "sha256": "cb5e8e7e5f4a3988e1063c142c60dc2df75605f4c46515e776e3aca6df976e14",
+      "bytes": 11325,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0491-LICENSE.md",
+      "evidence_entry": "python/pip/pip/_vendor/idna/LICENSE.md",
+      "sha256": "1a9a4f0e3d479a27240ddd59a9137a66ab4a0f9dfdc8ca6188cc0bfd85187f04",
+      "bytes": 1541,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0492-COPYING",
+      "evidence_entry": "python/pip/pip/_vendor/msgpack/COPYING",
+      "sha256": "492dedba85da5872f78e6091bcd1fea474d660d35acb4dee964b8aab3f007427",
+      "bytes": 614,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0493-LICENSE",
+      "evidence_entry": "python/pip/pip/_vendor/packaging/LICENSE",
+      "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+      "bytes": 197,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0494-LICENSE.APACHE",
+      "evidence_entry": "python/pip/pip/_vendor/packaging/LICENSE.APACHE",
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "bytes": 10174,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0495-LICENSE.BSD",
+      "evidence_entry": "python/pip/pip/_vendor/packaging/LICENSE.BSD",
+      "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5",
+      "bytes": 1344,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0496-LICENSE",
+      "evidence_entry": "python/pip/pip/_vendor/pkg_resources/LICENSE",
+      "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+      "bytes": 1023,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0497-LICENSE",
+      "evidence_entry": "python/pip/pip/_vendor/platformdirs/LICENSE",
+      "sha256": "29e0fd62e929850e86eb28c3fdccf0cefdf4fa94879011cffb3d0d4bed6d4db6",
+      "bytes": 1089,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0498-LICENSE",
+      "evidence_entry": "python/pip/pip/_vendor/pygments/LICENSE",
+      "sha256": "a9d66f1d526df02e29dce73436d34e56e8632f46c275bbdffc70569e882f9f17",
+      "bytes": 1331,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0499-LICENSE",
+      "evidence_entry": "python/pip/pip/_vendor/pyproject_hooks/LICENSE",
+      "sha256": "1b22b049b5267d6dfc23a67bf4a84d8ec04b9fdfb1a51d360e42b4342c8b4154",
+      "bytes": 1081,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0500-LICENSE",
+      "evidence_entry": "python/pip/pip/_vendor/requests/LICENSE",
+      "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+      "bytes": 10142,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0501-LICENSE",
+      "evidence_entry": "python/pip/pip/_vendor/resolvelib/LICENSE",
+      "sha256": "f388fd38cad13112c1dc0f669bbe80e7f84541edbafb72f3030d2ca7642c3c9d",
+      "bytes": 751,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0502-LICENSE",
+      "evidence_entry": "python/pip/pip/_vendor/rich/LICENSE",
+      "sha256": "deed7c17a4318158190a3ea239cc879a5a50271cebb98ae7025f48fbe58dca15",
+      "bytes": 1056,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0503-LICENSE",
+      "evidence_entry": "python/pip/pip/_vendor/tomli/LICENSE",
+      "sha256": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe",
+      "bytes": 1072,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0504-LICENSE",
+      "evidence_entry": "python/pip/pip/_vendor/tomli_w/LICENSE",
+      "sha256": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe",
+      "bytes": 1072,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0505-LICENSE",
+      "evidence_entry": "python/pip/pip/_vendor/truststore/LICENSE",
+      "sha256": "33be7b7e8fa4fd19b1760e1a8ed8a668bdab852c91b692dd41424bcb725a9fca",
+      "bytes": 1086,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0506-LICENSE.txt",
+      "evidence_entry": "python/pip/pip/_vendor/urllib3/LICENSE.txt",
+      "sha256": "130e3a64d5fdd5d096a752694634a7d9df284469de86e5732100268041e3d686",
+      "bytes": 1093,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0507-LICENSE.txt",
+      "evidence_entry": "python/pip/pip-26.3.1.dist-info/licenses/LICENSE.txt",
+      "sha256": "634300a669d49aeae65b12c6c48c924c51a4cdf3d1ff086dc3456dc8bcaa2104",
+      "bytes": 1093,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0508-LICENSE.txt",
+      "evidence_entry": "python/pip/pip-26.3.1.dist-info/licenses/src/pip/_vendor/cachecontrol/LICENSE.txt",
+      "sha256": "86eeee87be2a43f3ff1f56496f451f69243926f025fedbb033666c304c4c161b",
+      "bytes": 558,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0509-LICENSE",
+      "evidence_entry": "python/pip/pip-26.3.1.dist-info/licenses/src/pip/_vendor/certifi/LICENSE",
+      "sha256": "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7",
+      "bytes": 989,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0510-LICENSE.txt",
+      "evidence_entry": "python/pip/pip-26.3.1.dist-info/licenses/src/pip/_vendor/distlib/LICENSE.txt",
+      "sha256": "808e10c8a6ab8deb149ff9b3fb19f447a808094606d712a9ca57fead3552599d",
+      "bytes": 14531,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0511-LICENSE",
+      "evidence_entry": "python/pip/pip-26.3.1.dist-info/licenses/src/pip/_vendor/distro/LICENSE",
+      "sha256": "cb5e8e7e5f4a3988e1063c142c60dc2df75605f4c46515e776e3aca6df976e14",
+      "bytes": 11325,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0512-LICENSE.md",
+      "evidence_entry": "python/pip/pip-26.3.1.dist-info/licenses/src/pip/_vendor/idna/LICENSE.md",
+      "sha256": "1a9a4f0e3d479a27240ddd59a9137a66ab4a0f9dfdc8ca6188cc0bfd85187f04",
+      "bytes": 1541,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0513-COPYING",
+      "evidence_entry": "python/pip/pip-26.3.1.dist-info/licenses/src/pip/_vendor/msgpack/COPYING",
+      "sha256": "492dedba85da5872f78e6091bcd1fea474d660d35acb4dee964b8aab3f007427",
+      "bytes": 614,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0514-LICENSE",
+      "evidence_entry": "python/pip/pip-26.3.1.dist-info/licenses/src/pip/_vendor/packaging/LICENSE",
+      "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+      "bytes": 197,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0515-LICENSE.APACHE",
+      "evidence_entry": "python/pip/pip-26.3.1.dist-info/licenses/src/pip/_vendor/packaging/LICENSE.APACHE",
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "bytes": 10174,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0516-LICENSE.BSD",
+      "evidence_entry": "python/pip/pip-26.3.1.dist-info/licenses/src/pip/_vendor/packaging/LICENSE.BSD",
+      "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5",
+      "bytes": 1344,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0517-LICENSE",
+      "evidence_entry": "python/pip/pip-26.3.1.dist-info/licenses/src/pip/_vendor/pkg_resources/LICENSE",
+      "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+      "bytes": 1023,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0518-LICENSE",
+      "evidence_entry": "python/pip/pip-26.3.1.dist-info/licenses/src/pip/_vendor/platformdirs/LICENSE",
+      "sha256": "29e0fd62e929850e86eb28c3fdccf0cefdf4fa94879011cffb3d0d4bed6d4db6",
+      "bytes": 1089,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0519-LICENSE",
+      "evidence_entry": "python/pip/pip-26.3.1.dist-info/licenses/src/pip/_vendor/pygments/LICENSE",
+      "sha256": "a9d66f1d526df02e29dce73436d34e56e8632f46c275bbdffc70569e882f9f17",
+      "bytes": 1331,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0520-LICENSE",
+      "evidence_entry": "python/pip/pip-26.3.1.dist-info/licenses/src/pip/_vendor/pyproject_hooks/LICENSE",
+      "sha256": "1b22b049b5267d6dfc23a67bf4a84d8ec04b9fdfb1a51d360e42b4342c8b4154",
+      "bytes": 1081,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0521-LICENSE",
+      "evidence_entry": "python/pip/pip-26.3.1.dist-info/licenses/src/pip/_vendor/requests/LICENSE",
+      "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+      "bytes": 10142,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0522-LICENSE",
+      "evidence_entry": "python/pip/pip-26.3.1.dist-info/licenses/src/pip/_vendor/resolvelib/LICENSE",
+      "sha256": "f388fd38cad13112c1dc0f669bbe80e7f84541edbafb72f3030d2ca7642c3c9d",
+      "bytes": 751,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0523-LICENSE",
+      "evidence_entry": "python/pip/pip-26.3.1.dist-info/licenses/src/pip/_vendor/rich/LICENSE",
+      "sha256": "deed7c17a4318158190a3ea239cc879a5a50271cebb98ae7025f48fbe58dca15",
+      "bytes": 1056,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0524-LICENSE",
+      "evidence_entry": "python/pip/pip-26.3.1.dist-info/licenses/src/pip/_vendor/tomli/LICENSE",
+      "sha256": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe",
+      "bytes": 1072,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0525-LICENSE",
+      "evidence_entry": "python/pip/pip-26.3.1.dist-info/licenses/src/pip/_vendor/tomli_w/LICENSE",
+      "sha256": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe",
+      "bytes": 1072,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0526-LICENSE",
+      "evidence_entry": "python/pip/pip-26.3.1.dist-info/licenses/src/pip/_vendor/truststore/LICENSE",
+      "sha256": "33be7b7e8fa4fd19b1760e1a8ed8a668bdab852c91b692dd41424bcb725a9fca",
+      "bytes": 1086,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0527-LICENSE.txt",
+      "evidence_entry": "python/pip/pip-26.3.1.dist-info/licenses/src/pip/_vendor/urllib3/LICENSE.txt",
+      "sha256": "130e3a64d5fdd5d096a752694634a7d9df284469de86e5732100268041e3d686",
+      "bytes": 1093,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0528-LICENSE",
+      "evidence_entry": "python/pluggy/pluggy-1.7.0.dist-info/licenses/LICENSE",
+      "sha256": "d6b65e6c213a5d0b577911d34d6e5949b9f59d76c238c5071a2f3fc16cfb2606",
+      "bytes": 1110,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0529-LICENSE",
+      "evidence_entry": "python/pydantic/pydantic-2.14.4.dist-info/licenses/LICENSE",
+      "sha256": "a9e186f3ca16b5eef84318e7a701721351a00cb7b8ae3a4394b67b49e3529ef3",
+      "bytes": 1129,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0530-LICENSE",
+      "evidence_entry": "python/pydantic-settings/pydantic_settings-2.16.4.dist-info/licenses/LICENSE",
+      "sha256": "eb355a753e020346d33d83bf9769135b89fc610568ac531a01c295bcee7fd998",
+      "bytes": 1103,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0531-LICENSE",
+      "evidence_entry": "python/pydantic_core/pydantic_core-2.50.5.dist-info/licenses/LICENSE",
+      "sha256": "fbe7f615f18d135c07000e5a86325db27f42c7729699ef166ac1f7a3f4586bf4",
+      "bytes": 1101,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0532-LICENSE",
+      "evidence_entry": "python/Pygments/pygments-2.21.0.dist-info/licenses/LICENSE",
+      "sha256": "a9d66f1d526df02e29dce73436d34e56e8632f46c275bbdffc70569e882f9f17",
+      "bytes": 1331,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0533-LICENSE",
+      "evidence_entry": "python/pytest/pytest-9.2.0.dist-info/licenses/LICENSE",
+      "sha256": "ca836a5f9ecca3b2f350230faa20a48fb8b145653b5568d784862df864706b9b",
+      "bytes": 1091,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0534-LICENSE",
+      "evidence_entry": "python/pytest-asyncio/pytest_asyncio-1.5.0.dist-info/licenses/LICENSE",
+      "sha256": "a8ad31b1c3f40dca5a84119351b8fa8ddc868edd77fad8a8ebf6d8f2d16fa4ae",
+      "bytes": 11324,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0535-LICENSE",
+      "evidence_entry": "python/pytest-cov/pytest_cov-7.1.0.dist-info/licenses/LICENSE",
+      "sha256": "835586ae156766a24e3c103fbc55d9af6b1a16df57ca932c97482a2737fd83d5",
+      "bytes": 1071,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0536-LICENSE",
+      "evidence_entry": "python/python-dotenv/python_dotenv-1.2.4.dist-info/licenses/LICENSE",
+      "sha256": "80619b7049f08c81683ad0e01f08f257a840652dd71ee83146d36658c7d2c2b9",
+      "bytes": 1556,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0537-LICENSE",
+      "evidence_entry": "python/PyYAML/pyyaml-6.0.4.dist-info/licenses/LICENSE",
+      "sha256": "8d3928f9dc4490fd635707cb88eb26bd764102a7282954307d3e5167a577e8a4",
+      "bytes": 1101,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0538-LICENSE",
+      "evidence_entry": "python/ruff/ruff-0.17.7.dist-info/licenses/LICENSE",
+      "sha256": "f8cefa12192e013795946d1156753043cf70aeaf21995c2e0679e6abb7bed54e",
+      "bytes": 20802,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0539-NOTICE",
+      "evidence_entry": "python/setuptools/setuptools/config/NOTICE",
+      "sha256": "2dddf08818297a3b89d43d95ff659d8da85741108c9136dfa3a4d856c0623bd8",
+      "bytes": 493,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0540-NOTICE",
+      "evidence_entry": "python/setuptools/setuptools/config/_validate_pyproject/NOTICE",
+      "sha256": "09c9bcea95ca086f8bc5bed174e40bc835b297d40fb5f86bbbb570fe0a5581a7",
+      "bytes": 18737,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0541-LICENSE",
+      "evidence_entry": "python/setuptools/setuptools/_vendor/autocommand-2.2.2.dist-info/LICENSE",
+      "sha256": "ade78d04982d69972d444a8e14a94f87a2334dd3855cc80348ea8e240aa0df2d",
+      "bytes": 7634,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0542-LICENSE",
+      "evidence_entry": "python/setuptools/setuptools/_vendor/backports.tarfile-1.2.0.dist-info/LICENSE",
+      "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+      "bytes": 1023,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0543-LICENSE",
+      "evidence_entry": "python/setuptools/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/licenses/LICENSE",
+      "sha256": "458502e12d97bbf64438606a20044aa85eb05fb0a8a807bb35dbec253fd1fc04",
+      "bytes": 10278,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0544-LICENSE",
+      "evidence_entry": "python/setuptools/setuptools/_vendor/jaraco.text-4.0.0.dist-info/LICENSE",
+      "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+      "bytes": 1023,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0545-LICENSE",
+      "evidence_entry": "python/setuptools/setuptools/_vendor/jaraco_context-6.1.0.dist-info/licenses/LICENSE",
+      "sha256": "9755a18519666e5f0f4cae3daad3d7012bcae48a600b31237d75e9fe134e6683",
+      "bytes": 1076,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0546-LICENSE",
+      "evidence_entry": "python/setuptools/setuptools/_vendor/jaraco_functools-4.4.0.dist-info/licenses/LICENSE",
+      "sha256": "5a57cb4db85e2a2dd88c290628908add57e3451449e0a9a71fdfb38776fd759d",
+      "bytes": 1076,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0547-LICENSE",
+      "evidence_entry": "python/setuptools/setuptools/_vendor/more_itertools-10.8.0.dist-info/licenses/LICENSE",
+      "sha256": "09f1c8c9e941af3e584d59641ea9b87d83c0cb0fd007eb5ef391a7e2643c1a46",
+      "bytes": 1053,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0548-LICENSE",
+      "evidence_entry": "python/setuptools/setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE",
+      "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+      "bytes": 197,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0549-LICENSE.APACHE",
+      "evidence_entry": "python/setuptools/setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE.APACHE",
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "bytes": 10174,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0550-LICENSE.BSD",
+      "evidence_entry": "python/setuptools/setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE.BSD",
+      "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5",
+      "bytes": 1344,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0551-LICENSE",
+      "evidence_entry": "python/setuptools/setuptools/_vendor/platformdirs-4.4.0.dist-info/licenses/LICENSE",
+      "sha256": "29e0fd62e929850e86eb28c3fdccf0cefdf4fa94879011cffb3d0d4bed6d4db6",
+      "bytes": 1089,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0552-LICENSE",
+      "evidence_entry": "python/setuptools/setuptools/_vendor/tomli-2.4.0.dist-info/licenses/LICENSE",
+      "sha256": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe",
+      "bytes": 1072,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0553-LICENSE.txt",
+      "evidence_entry": "python/setuptools/setuptools/_vendor/wheel-0.46.3.dist-info/licenses/LICENSE.txt",
+      "sha256": "30c23618679108f3e8ea1d2a658c7ca417bdfc891c98ef1a89fa4ff0c9828654",
+      "bytes": 1107,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0554-LICENSE",
+      "evidence_entry": "python/setuptools/setuptools/_vendor/zipp-3.23.0.dist-info/licenses/LICENSE",
+      "sha256": "5a57cb4db85e2a2dd88c290628908add57e3451449e0a9a71fdfb38776fd759d",
+      "bytes": 1076,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0555-LICENSE",
+      "evidence_entry": "python/setuptools/setuptools-84.2.1.dist-info/licenses/LICENSE",
+      "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+      "bytes": 1023,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0556-LICENSE",
+      "evidence_entry": "python/SQLAlchemy/sqlalchemy-2.1.10.dist-info/licenses/LICENSE",
+      "sha256": "9bb754071e711cf75728b9051b170bfb8f9e3b879c08386c96a36989c42cd5f1",
+      "bytes": 1119,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0557-LICENSE.md",
+      "evidence_entry": "python/starlette/starlette-1.10.0.dist-info/licenses/LICENSE.md",
+      "sha256": "dcb95677a02240243187e964f941847d19b17821cf99e5afae684fab328c19bf",
+      "bytes": 1518,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0558-LICENSE",
+      "evidence_entry": "python/typing-inspection/typing_inspection-0.4.5.dist-info/licenses/LICENSE",
+      "sha256": "804b59b25f2c31bd278f9202a19ae49a3945aa2664387e2d0a128c7cacc61ec3",
+      "bytes": 1090,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0559-LICENSE",
+      "evidence_entry": "python/typing_extensions/typing_extensions-4.16.0.dist-info/licenses/LICENSE",
+      "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf",
+      "bytes": 13936,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0560-LICENSE.md",
+      "evidence_entry": "python/uvicorn/uvicorn-0.57.0.dist-info/licenses/LICENSE.md",
+      "sha256": "efe1acf3e62fb99c288b0ec73e5a773b7268ef4320fe757ea994214e4b63c371",
+      "bytes": 1526,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0561-LICENSE",
+      "evidence_entry": "python/watchfiles/watchfiles-1.3.0.dist-info/licenses/LICENSE",
+      "sha256": "2d40a03346bded8daa4bd22d23825a6f2568a0820fbef76ac05bae534421e189",
+      "bytes": 1112,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0562-LICENSE",
+      "evidence_entry": "python/websockets/websockets-17.4.dist-info/licenses/LICENSE",
+      "sha256": "0f44514998aca209d3482d10204a8adf2aa4296ff157a36a5c0922f2280632d3",
+      "bytes": 1538,
+      "scope": "python"
+    },
+    {
+      "path": "licenses/python/0563-LICENSE.txt",
+      "evidence_entry": "python/wheel/wheel-0.48.0.dist-info/licenses/LICENSE.txt",
+      "sha256": "30c23618679108f3e8ea1d2a658c7ca417bdfc891c98ef1a89fa4ff0c9828654",
+      "bytes": 1107,
+      "scope": "python"
+    }
+  ]
+}

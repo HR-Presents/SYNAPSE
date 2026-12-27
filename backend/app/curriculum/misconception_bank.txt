@@ -1,0 +1,478 @@
+linux.os.q2|0|kernel_shell_confusion|Kernel and shell confusion|The shell interprets commands; the kernel manages system resources.
+linux.os.q2|2|kernel_shell_confusion|Kernel and shell confusion|A terminal provides an interface to a shell, not the kernel itself.
+linux.shell.q1|1|shell_filesystem_confusion|Shell and filesystem confusion|The filesystem organizes data; the shell interprets commands.
+linux.filesystem.q1|0|path_symbol_confusion|Filesystem path symbol confusion|The tilde represents the home directory, while slash represents root.
+linux.filesystem.q1|1|path_symbol_confusion|Filesystem path symbol confusion|A single dot represents the current directory, not root.
+linux.filesystem.q1|3|path_symbol_confusion|Filesystem path symbol confusion|Two dots represent the parent directory, not root.
+linux.filesystem.q2|0|absolute_relative_confusion|Absolute and relative path confusion|A path without a leading slash is relative.
+linux.filesystem.q2|1|absolute_relative_confusion|Absolute and relative path confusion|A path beginning with dot slash is relative.
+linux.filesystem.q2|2|absolute_relative_confusion|Absolute and relative path confusion|A path beginning with two dots is relative to the parent directory.
+linux.filesystem.q3|1|path_symbol_confusion|Filesystem path symbol confusion|A single dot means current directory; two dots mean parent.
+linux.filesystem.q3|2|path_symbol_confusion|Filesystem path symbol confusion|The slash represents root; two dots represent the parent directory.
+linux.filesystem.q3|3|path_symbol_confusion|Filesystem path symbol confusion|The tilde represents home; two dots represent the parent directory.
+linux.commands.q1|0|command_purpose_confusion|Linux command purpose confusion|ls lists directory contents; pwd prints the working directory.
+linux.commands.q2|1|command_purpose_confusion|Linux command purpose confusion|cd changes directories; mkdir creates directories.
+linux.commands.q3|0|command_purpose_confusion|Linux command purpose confusion|pwd prints the working directory; ls lists directory contents.
+linux.users.q1|1|identity_process_confusion|User and process identity confusion|UID identifies a user; PID identifies a process.
+linux.processes.q1|0|identity_process_confusion|User and process identity confusion|UID identifies a user; PID identifies a process.
+linux.processes.q1|1|identity_process_confusion|User and process identity confusion|GID identifies a group; PID identifies a process.
+linux.permissions.q2|1|permission_bit_confusion|Permission bit confusion|Write has value two; execute has value one.
+linux.permissions.q2|2|permission_bit_confusion|Permission bit confusion|Read has value four; execute has value one.
+linux.permissions.q2|3|permission_bit_confusion|Permission bit confusion|Seven combines read, write and execute; execute alone is one.
+linux.permissions.q3|0|permission_bit_confusion|Permission bit confusion|Read plus write equals six; the group value five grants read and execute.
+linux.permissions.q3|2|permission_bit_confusion|Permission bit confusion|Write plus execute equals three; five grants read and execute.
+linux.permissions.q3|3|permission_bit_confusion|Permission bit confusion|Seven grants all permissions; five grants read and execute.
+linux.administration.q2|0|system_monitoring_confusion|System monitoring command confusion|ps reports processes; df reports filesystem space usage.
+net.ip.q1|2|ip_version_confusion|IPv4 and IPv6 confusion|IPv4 uses 32 bits; IPv6 uses 128 bits.
+net.ip.q2|1|ip_version_confusion|IPv4 and IPv6 confusion|IPv6 uses 128 bits; IPv4 uses 32 bits.
+net.ip.q3|2|loopback_private_confusion|Loopback and private address confusion|192.168.1.1 is a private address; 127.0.0.1 is loopback.
+net.subnet.q1|0|prefix_host_confusion|Network prefix and host confusion|A slash 24 prefix specifies 24 network bits, not 24 hosts.
+net.subnet.q2|0|prefix_host_confusion|Network prefix and host confusion|A slash 24 prefix leaves eight host bits and 256 total addresses.
+net.subnet.q2|2|usable_total_confusion|Usable and total address confusion|A conventional slash 24 has 256 total addresses and 254 usable host addresses.
+net.subnet.q3|1|subnet_mask_confusion|Subnet mask confusion|255.0.0.0 represents slash 8, not slash 24.
+net.subnet.q3|2|subnet_mask_confusion|Subnet mask confusion|255.255.0.0 represents slash 16, not slash 24.
+net.subnet.q3|3|subnet_mask_confusion|Subnet mask confusion|A conventional slash 24 mask is 255.255.255.0.
+net.transport.q1|0|transport_protocol_confusion|TCP and UDP confusion|TCP provides reliable ordered delivery; UDP does not guarantee it.
+net.transport.q2|0|transport_protocol_confusion|TCP and UDP confusion|UDP sends connectionless datagrams; TCP is connection-oriented.
+net.transport.q3|0|connection_setup_confusion|Connection establishment confusion|DNS resolves names; TCP establishes connections using a handshake.
+net.ports.q1|1|service_port_confusion|Service port confusion|HTTP conventionally uses port 80; HTTPS uses 443.
+net.ports.q1|2|service_port_confusion|Service port confusion|SSH conventionally uses port 22; HTTPS uses 443.
+net.ports.q1|3|service_port_confusion|Service port confusion|Traditional DNS uses port 53; HTTPS uses 443.
+net.ports.q2|2|service_port_confusion|Service port confusion|HTTPS uses port 443; SSH conventionally uses 22.
+net.ports.q3|1|service_port_confusion|Service port confusion|HTTP uses port 80; traditional DNS uses 53.
+net.dns.q2|1|dns_record_confusion|DNS record type confusion|AAAA records contain IPv6 addresses; A records contain IPv4 addresses.
+net.dns.q2|2|dns_record_confusion|DNS record type confusion|MX records identify mail exchangers; A records contain IPv4 addresses.
+net.dns.q3|2|dns_record_confusion|DNS record type confusion|A records contain IPv4 addresses; AAAA records contain IPv6 addresses.
+net.dns.q3|0|dns_record_confusion|DNS record type confusion|MX records identify mail exchangers; AAAA records contain IPv6 addresses.
+prog.basics.q1|2|prog_basics_q1_confusion|Programming Basics: A computer monitor|An algorithm specifies a procedure for solving a problem.
+prog.basics.q2|3|prog_basics_q2_confusion|Programming Basics: Designs computer hardware|The interpreter executes Python code.
+prog.basics.q3|1|prog_basics_q3_confusion|Programming Basics: Only the source code|Output is information produced by execution.
+prog.variables.q1|0|prog_variables_q1_confusion|Variables and Types: '42'|42 is a whole-number integer literal.
+prog.variables.q2|1|prog_variables_q2_confusion|Variables and Types: Compares x with 7|A single equals sign performs assignment.
+prog.variables.q3|2|prog_variables_q3_confusion|Variables and Types: 'False'|False is a Boolean literal.
+prog.operators.q1|1|prog_operators_q1_confusion|Operators: =|Double equals compares values.
+prog.operators.q2|0|prog_operators_q2_confusion|Operators: 3|The remainder after dividing 10 by 3 is 1.
+prog.operators.q3|3|prog_operators_q3_confusion|Operators: True|Logical and requires both operands to be true for Boolean inputs.
+prog.conditions.q1|2|prog_conditions_q1_confusion|Conditionals: Whenever its condition is false|An if branch is selected when its condition is truthy.
+prog.conditions.q2|2|prog_conditions_q2_confusion|Conditionals: Repeat instructions forever|Else handles the remaining cases in a conditional chain.
+prog.conditions.q3|1|prog_conditions_q3_confusion|Conditionals: return|Elif introduces another conditional branch.
+prog.loops.q1|2|prog_loops_q1_confusion|Loops: Declaring only constants|Loops repeat a block of instructions.
+prog.loops.q2|1|prog_loops_q2_confusion|Loops: 1, 2, 3|Range starts at zero by default and excludes its stop.
+prog.loops.q3|1|prog_loops_q3_confusion|Loops: Restarts the entire program|Break terminates the nearest enclosing loop.
+prog.functions.q1|3|prog_functions_q1_confusion|Functions: for|The def keyword introduces a function definition.
+prog.functions.q2|1|prog_functions_q2_confusion|Functions: Always prints a message|Return transfers control and optionally a value to the caller.
+prog.functions.q3|3|prog_functions_q3_confusion|Functions: A syntax error|Arguments are values passed when invoking functions.
+prog.collections.q1|3|prog_collections_q1_confusion|Collections: 1|Python sequences use zero-based indexing.
+prog.collections.q2|2|prog_collections_q2_confusion|Collections: Integer|A dictionary maps keys to values.
+prog.collections.q3|2|prog_collections_q3_confusion|Collections: List|A set contains distinct elements.
+prog.debugging.q1|1|prog_debugging_q1_confusion|Debugging: Any incorrect output|Syntax errors prevent code from being parsed correctly.
+prog.debugging.q2|0|prog_debugging_q2_confusion|Debugging: Always a missing colon|Logic errors can produce wrong results without exceptions.
+prog.debugging.q3|1|prog_debugging_q3_confusion|Debugging: To delete all tests|Reproduction provides a baseline for investigating and verifying a fix.
+ds.basics.q1|1|ds_basics_1|Data organization misunderstanding 1|Data structures organize values for efficient access and modification. Choose a structure based on the operations needed.
+ds.basics.q2|1|ds_basics_2|Data organization misunderstanding 2|Data structures organize values for efficient access and modification. Choose a structure based on the operations needed.
+ds.basics.q3|3|ds_basics_3|Data organization misunderstanding 3|Data structures organize values for efficient access and modification. Choose a structure based on the operations needed.
+ds.arrays.q1|3|ds_arrays_1|Arrays misunderstanding 1|An array stores indexed elements in a sequence. Use indexing to retrieve an element at a known position.
+ds.arrays.q2|0|ds_arrays_2|Arrays misunderstanding 2|An array stores indexed elements in a sequence. Use indexing to retrieve an element at a known position.
+ds.arrays.q3|2|ds_arrays_3|Arrays misunderstanding 3|An array stores indexed elements in a sequence. Use indexing to retrieve an element at a known position.
+ds.linked.q1|1|ds_linked_1|Linked lists misunderstanding 1|A linked list consists of nodes connected by references. Follow references to traverse a linked list.
+ds.linked.q2|0|ds_linked_2|Linked lists misunderstanding 2|A linked list consists of nodes connected by references. Follow references to traverse a linked list.
+ds.linked.q3|1|ds_linked_3|Linked lists misunderstanding 3|A linked list consists of nodes connected by references. Follow references to traverse a linked list.
+ds.stacks.q1|1|ds_stacks_1|Stacks misunderstanding 1|A stack removes the most recently added item first. Use push and pop for last-in first-out access.
+ds.stacks.q2|1|ds_stacks_2|Stacks misunderstanding 2|A stack removes the most recently added item first. Use push and pop for last-in first-out access.
+ds.stacks.q3|3|ds_stacks_3|Stacks misunderstanding 3|A stack removes the most recently added item first. Use push and pop for last-in first-out access.
+ds.queues.q1|2|ds_queues_1|Queues misunderstanding 1|A FIFO queue removes the earliest added item first. Use enqueue and dequeue for first-in first-out access.
+ds.queues.q2|1|ds_queues_2|Queues misunderstanding 2|A FIFO queue removes the earliest added item first. Use enqueue and dequeue for first-in first-out access.
+ds.queues.q3|3|ds_queues_3|Queues misunderstanding 3|A FIFO queue removes the earliest added item first. Use enqueue and dequeue for first-in first-out access.
+ds.hash.q1|3|ds_hash_1|Hash tables misunderstanding 1|A hash table uses a hash function to locate entries by key. Handle collisions when different keys map to the same location.
+ds.hash.q2|1|ds_hash_2|Hash tables misunderstanding 2|A hash table uses a hash function to locate entries by key. Handle collisions when different keys map to the same location.
+ds.hash.q3|2|ds_hash_3|Hash tables misunderstanding 3|A hash table uses a hash function to locate entries by key. Handle collisions when different keys map to the same location.
+ds.trees.q1|0|ds_trees_1|Trees misunderstanding 1|A rooted tree organizes nodes into parent and child relationships without cycles. Traverse descendants to explore a hierarchy.
+ds.trees.q2|2|ds_trees_2|Trees misunderstanding 2|A rooted tree organizes nodes into parent and child relationships without cycles. Traverse descendants to explore a hierarchy.
+ds.trees.q3|2|ds_trees_3|Trees misunderstanding 3|A rooted tree organizes nodes into parent and child relationships without cycles. Traverse descendants to explore a hierarchy.
+ds.graphs.q1|2|ds_graphs_1|Graphs misunderstanding 1|A graph represents vertices connected by edges. Use edges to model relationships between entities.
+ds.graphs.q2|2|ds_graphs_2|Graphs misunderstanding 2|A graph represents vertices connected by edges. Use edges to model relationships between entities.
+ds.graphs.q3|0|ds_graphs_3|Graphs misunderstanding 3|A graph represents vertices connected by edges. Use edges to model relationships between entities.
+alg.basics.q1|3|alg_basics_1|Algorithm fundamentals misunderstanding 1|An algorithm is a finite procedure for solving a defined problem. Specify inputs, steps and expected outputs.
+alg.basics.q2|1|alg_basics_2|Algorithm fundamentals misunderstanding 2|An algorithm is a finite procedure for solving a defined problem. Specify inputs, steps and expected outputs.
+alg.basics.q3|1|alg_basics_3|Algorithm fundamentals misunderstanding 3|An algorithm is a finite procedure for solving a defined problem. Specify inputs, steps and expected outputs.
+alg.time.q1|3|alg_time_1|Time complexity misunderstanding 1|Time complexity describes how operation counts grow with input size. Compare growth rates rather than hardware timings alone.
+alg.time.q2|0|alg_time_2|Time complexity misunderstanding 2|Time complexity describes how operation counts grow with input size. Compare growth rates rather than hardware timings alone.
+alg.time.q3|0|alg_time_3|Time complexity misunderstanding 3|Time complexity describes how operation counts grow with input size. Compare growth rates rather than hardware timings alone.
+alg.space.q1|3|alg_space_1|Space complexity misunderstanding 1|Space complexity describes memory growth as input size increases. Count additional storage when evaluating auxiliary space.
+alg.space.q2|0|alg_space_2|Space complexity misunderstanding 2|Space complexity describes memory growth as input size increases. Count additional storage when evaluating auxiliary space.
+alg.space.q3|3|alg_space_3|Space complexity misunderstanding 3|Space complexity describes memory growth as input size increases. Count additional storage when evaluating auxiliary space.
+alg.linear.q1|1|alg_linear_1|Linear search misunderstanding 1|Linear search checks elements sequentially until a match or exhaustion. Scan an unsorted sequence when no index is available.
+alg.linear.q2|0|alg_linear_2|Linear search misunderstanding 2|Linear search checks elements sequentially until a match or exhaustion. Scan an unsorted sequence when no index is available.
+alg.linear.q3|1|alg_linear_3|Linear search misunderstanding 3|Linear search checks elements sequentially until a match or exhaustion. Scan an unsorted sequence when no index is available.
+alg.binary.q1|2|alg_binary_1|Binary search misunderstanding 1|Binary search repeatedly halves a sorted search interval. Check ordering before applying binary search.
+alg.binary.q2|1|alg_binary_2|Binary search misunderstanding 2|Binary search repeatedly halves a sorted search interval. Check ordering before applying binary search.
+alg.binary.q3|2|alg_binary_3|Binary search misunderstanding 3|Binary search repeatedly halves a sorted search interval. Check ordering before applying binary search.
+alg.sorting.q1|1|alg_sorting_1|Sorting misunderstanding 1|Sorting arranges items according to an ordering rule. Choose an ordering key appropriate to the task.
+alg.sorting.q2|1|alg_sorting_2|Sorting misunderstanding 2|Sorting arranges items according to an ordering rule. Choose an ordering key appropriate to the task.
+alg.sorting.q3|2|alg_sorting_3|Sorting misunderstanding 3|Sorting arranges items according to an ordering rule. Choose an ordering key appropriate to the task.
+alg.recursion.q1|0|alg_recursion_1|Recursion misunderstanding 1|Recursion solves a problem through calls on smaller instances with a base case. Ensure recursive calls approach a terminating base case.
+alg.recursion.q2|2|alg_recursion_2|Recursion misunderstanding 2|Recursion solves a problem through calls on smaller instances with a base case. Ensure recursive calls approach a terminating base case.
+alg.recursion.q3|0|alg_recursion_3|Recursion misunderstanding 3|Recursion solves a problem through calls on smaller instances with a base case. Ensure recursive calls approach a terminating base case.
+alg.selection.q1|3|alg_selection_1|Algorithm selection misunderstanding 1|Algorithm selection balances correctness, input properties and resource costs. Compare alternatives using the actual constraints.
+alg.selection.q2|1|alg_selection_2|Algorithm selection misunderstanding 2|Algorithm selection balances correctness, input properties and resource costs. Compare alternatives using the actual constraints.
+alg.selection.q3|0|alg_selection_3|Algorithm selection misunderstanding 3|Algorithm selection balances correctness, input properties and resource costs. Compare alternatives using the actual constraints.
+algbr.expressions.q1|3|algbr_expressions_1|Expressions misunderstanding 1|An algebraic expression combines numbers, variables and operations. Substitute a value before evaluating an expression.
+algbr.expressions.q2|2|algbr_expressions_2|Expressions misunderstanding 2|An algebraic expression combines numbers, variables and operations. Substitute a value before evaluating an expression.
+algbr.expressions.q3|2|algbr_expressions_3|Expressions misunderstanding 3|An algebraic expression combines numbers, variables and operations. Substitute a value before evaluating an expression.
+algbr.equations.q1|0|algbr_equations_1|Equations misunderstanding 1|An equation states that two expressions have equal values. Apply equivalent operations to both sides.
+algbr.equations.q2|3|algbr_equations_2|Equations misunderstanding 2|An equation states that two expressions have equal values. Apply equivalent operations to both sides.
+algbr.equations.q3|3|algbr_equations_3|Equations misunderstanding 3|An equation states that two expressions have equal values. Apply equivalent operations to both sides.
+algbr.linear.q1|2|algbr_linear_1|Linear equations misunderstanding 1|A linear equation in one variable has degree one after simplification. Isolate the variable using inverse operations.
+algbr.linear.q2|0|algbr_linear_2|Linear equations misunderstanding 2|A linear equation in one variable has degree one after simplification. Isolate the variable using inverse operations.
+algbr.linear.q3|3|algbr_linear_3|Linear equations misunderstanding 3|A linear equation in one variable has degree one after simplification. Isolate the variable using inverse operations.
+algbr.inequalities.q1|0|algbr_inequalities_1|Inequalities misunderstanding 1|An inequality compares expressions using an ordering relation. Reverse the inequality when multiplying or dividing by a negative number.
+algbr.inequalities.q2|3|algbr_inequalities_2|Inequalities misunderstanding 2|An inequality compares expressions using an ordering relation. Reverse the inequality when multiplying or dividing by a negative number.
+algbr.inequalities.q3|3|algbr_inequalities_3|Inequalities misunderstanding 3|An inequality compares expressions using an ordering relation. Reverse the inequality when multiplying or dividing by a negative number.
+algbr.functions.q1|3|algbr_functions_1|Functions misunderstanding 1|A function assigns exactly one output to each input in its domain. Evaluate a function by substituting its input.
+algbr.functions.q2|0|algbr_functions_2|Functions misunderstanding 2|A function assigns exactly one output to each input in its domain. Evaluate a function by substituting its input.
+algbr.functions.q3|1|algbr_functions_3|Functions misunderstanding 3|A function assigns exactly one output to each input in its domain. Evaluate a function by substituting its input.
+algbr.systems.q1|3|algbr_systems_1|Systems of equations misunderstanding 1|A solution of a system satisfies every equation in the system. Check candidate solutions in all equations.
+algbr.systems.q2|1|algbr_systems_2|Systems of equations misunderstanding 2|A solution of a system satisfies every equation in the system. Check candidate solutions in all equations.
+algbr.systems.q3|2|algbr_systems_3|Systems of equations misunderstanding 3|A solution of a system satisfies every equation in the system. Check candidate solutions in all equations.
+algbr.quadratics.q1|1|algbr_quadratics_1|Quadratics misunderstanding 1|A quadratic polynomial has degree two. Check both roots when solving a squared-variable equation.
+algbr.quadratics.q2|1|algbr_quadratics_2|Quadratics misunderstanding 2|A quadratic polynomial has degree two. Check both roots when solving a squared-variable equation.
+algbr.quadratics.q3|0|algbr_quadratics_3|Quadratics misunderstanding 3|A quadratic polynomial has degree two. Check both roots when solving a squared-variable equation.
+algbr.polynomials.q1|1|algbr_polynomials_1|Polynomials misunderstanding 1|A polynomial is a finite sum of terms with nonnegative integer variable exponents. Combine like terms with matching powers.
+algbr.polynomials.q2|2|algbr_polynomials_2|Polynomials misunderstanding 2|A polynomial is a finite sum of terms with nonnegative integer variable exponents. Combine like terms with matching powers.
+algbr.polynomials.q3|0|algbr_polynomials_3|Polynomials misunderstanding 3|A polynomial is a finite sum of terms with nonnegative integer variable exponents. Combine like terms with matching powers.
+geo.points.q1|1|geo_points_1|Points and lines misunderstanding 1|A point specifies a location and a line extends indefinitely in both directions. Distinguish a segment from a full line.
+geo.points.q2|2|geo_points_2|Points and lines misunderstanding 2|A point specifies a location and a line extends indefinitely in both directions. Distinguish a segment from a full line.
+geo.points.q3|2|geo_points_3|Points and lines misunderstanding 3|A point specifies a location and a line extends indefinitely in both directions. Distinguish a segment from a full line.
+geo.angles.q1|1|geo_angles_1|Angles misunderstanding 1|An angle measures the rotation between two rays sharing a vertex. Use angle measures to classify geometric relationships.
+geo.angles.q2|2|geo_angles_2|Angles misunderstanding 2|An angle measures the rotation between two rays sharing a vertex. Use angle measures to classify geometric relationships.
+geo.angles.q3|2|geo_angles_3|Angles misunderstanding 3|An angle measures the rotation between two rays sharing a vertex. Use angle measures to classify geometric relationships.
+geo.triangles.q1|3|geo_triangles_1|Triangles misunderstanding 1|A Euclidean triangle has three sides and interior angles totaling 180 degrees. Subtract known angles from 180 degrees.
+geo.triangles.q2|0|geo_triangles_2|Triangles misunderstanding 2|A Euclidean triangle has three sides and interior angles totaling 180 degrees. Subtract known angles from 180 degrees.
+geo.triangles.q3|1|geo_triangles_3|Triangles misunderstanding 3|A Euclidean triangle has three sides and interior angles totaling 180 degrees. Subtract known angles from 180 degrees.
+geo.perimeter.q1|3|geo_perimeter_1|Perimeter misunderstanding 1|Perimeter measures the total length around a polygon. Add all boundary side lengths.
+geo.perimeter.q2|0|geo_perimeter_2|Perimeter misunderstanding 2|Perimeter measures the total length around a polygon. Add all boundary side lengths.
+geo.perimeter.q3|1|geo_perimeter_3|Perimeter misunderstanding 3|Perimeter measures the total length around a polygon. Add all boundary side lengths.
+geo.area.q1|3|geo_area_1|Area misunderstanding 1|Area measures the extent of a two-dimensional region. Use the appropriate area formula and square units.
+geo.area.q2|3|geo_area_2|Area misunderstanding 2|Area measures the extent of a two-dimensional region. Use the appropriate area formula and square units.
+geo.area.q3|3|geo_area_3|Area misunderstanding 3|Area measures the extent of a two-dimensional region. Use the appropriate area formula and square units.
+geo.circles.q1|2|geo_circles_1|Circles misunderstanding 1|A circle consists of points at a fixed distance from its center. Double the radius to obtain the diameter.
+geo.circles.q2|2|geo_circles_2|Circles misunderstanding 2|A circle consists of points at a fixed distance from its center. Double the radius to obtain the diameter.
+geo.circles.q3|1|geo_circles_3|Circles misunderstanding 3|A circle consists of points at a fixed distance from its center. Double the radius to obtain the diameter.
+geo.pythagoras.q1|1|geo_pythagoras_1|Pythagorean theorem misunderstanding 1|In a right triangle the squared hypotenuse equals the sum of the squared legs. Identify the hypotenuse opposite the right angle.
+geo.pythagoras.q2|3|geo_pythagoras_2|Pythagorean theorem misunderstanding 2|In a right triangle the squared hypotenuse equals the sum of the squared legs. Identify the hypotenuse opposite the right angle.
+geo.pythagoras.q3|2|geo_pythagoras_3|Pythagorean theorem misunderstanding 3|In a right triangle the squared hypotenuse equals the sum of the squared legs. Identify the hypotenuse opposite the right angle.
+geo.volume.q1|1|geo_volume_1|Volume misunderstanding 1|Volume measures the space occupied by a three-dimensional object. Multiply the three dimensions of a rectangular box.
+geo.volume.q2|1|geo_volume_2|Volume misunderstanding 2|Volume measures the space occupied by a three-dimensional object. Multiply the three dimensions of a rectangular box.
+geo.volume.q3|2|geo_volume_3|Volume misunderstanding 3|Volume measures the space occupied by a three-dimensional object. Multiply the three dimensions of a rectangular box.
+stat.data.q1|1|stat_data_1|Data types misunderstanding 1|Quantitative data measure numeric quantities while categorical data describe groups. Distinguish measurements from category labels.
+stat.data.q2|1|stat_data_2|Data types misunderstanding 2|Quantitative data measure numeric quantities while categorical data describe groups. Distinguish measurements from category labels.
+stat.data.q3|0|stat_data_3|Data types misunderstanding 3|Quantitative data measure numeric quantities while categorical data describe groups. Distinguish measurements from category labels.
+stat.mean.q1|1|stat_mean_1|Mean misunderstanding 1|The arithmetic mean is the sum of values divided by their count. Sum observations and divide by their number.
+stat.mean.q2|0|stat_mean_2|Mean misunderstanding 2|The arithmetic mean is the sum of values divided by their count. Sum observations and divide by their number.
+stat.mean.q3|3|stat_mean_3|Mean misunderstanding 3|The arithmetic mean is the sum of values divided by their count. Sum observations and divide by their number.
+stat.median.q1|1|stat_median_1|Median misunderstanding 1|The median is the middle ordered value or average of the two middle values. Sort observations before locating the middle.
+stat.median.q2|0|stat_median_2|Median misunderstanding 2|The median is the middle ordered value or average of the two middle values. Sort observations before locating the middle.
+stat.median.q3|0|stat_median_3|Median misunderstanding 3|The median is the middle ordered value or average of the two middle values. Sort observations before locating the middle.
+stat.mode.q1|2|stat_mode_1|Mode misunderstanding 1|A mode is a value occurring with greatest frequency. Count occurrences to identify the most frequent values.
+stat.mode.q2|1|stat_mode_2|Mode misunderstanding 2|A mode is a value occurring with greatest frequency. Count occurrences to identify the most frequent values.
+stat.mode.q3|1|stat_mode_3|Mode misunderstanding 3|A mode is a value occurring with greatest frequency. Count occurrences to identify the most frequent values.
+stat.spread.q1|1|stat_spread_1|Spread misunderstanding 1|Spread describes how dispersed observations are. Subtract the minimum from the maximum to obtain the range.
+stat.spread.q2|3|stat_spread_2|Spread misunderstanding 2|Spread describes how dispersed observations are. Subtract the minimum from the maximum to obtain the range.
+stat.spread.q3|3|stat_spread_3|Spread misunderstanding 3|Spread describes how dispersed observations are. Subtract the minimum from the maximum to obtain the range.
+stat.probability.q1|2|stat_probability_1|Probability misunderstanding 1|Probability quantifies event likelihood on a scale from zero to one. Divide favorable outcomes by equally likely total outcomes when applicable.
+stat.probability.q2|3|stat_probability_2|Probability misunderstanding 2|Probability quantifies event likelihood on a scale from zero to one. Divide favorable outcomes by equally likely total outcomes when applicable.
+stat.probability.q3|0|stat_probability_3|Probability misunderstanding 3|Probability quantifies event likelihood on a scale from zero to one. Divide favorable outcomes by equally likely total outcomes when applicable.
+stat.sampling.q1|0|stat_sampling_1|Sampling misunderstanding 1|Sampling selects observations from a population to study its properties. Consider selection bias when interpreting sample results.
+stat.sampling.q2|3|stat_sampling_2|Sampling misunderstanding 2|Sampling selects observations from a population to study its properties. Consider selection bias when interpreting sample results.
+stat.sampling.q3|3|stat_sampling_3|Sampling misunderstanding 3|Sampling selects observations from a population to study its properties. Consider selection bias when interpreting sample results.
+stat.correlation.q1|1|stat_correlation_1|Correlation misunderstanding 1|Correlation describes statistical association between variables. Consider confounding factors before making causal claims.
+stat.correlation.q2|2|stat_correlation_2|Correlation misunderstanding 2|Correlation describes statistical association between variables. Consider confounding factors before making causal claims.
+stat.correlation.q3|1|stat_correlation_3|Correlation misunderstanding 3|Correlation describes statistical association between variables. Consider confounding factors before making causal claims.
+phys.motion.q1|1|phys_motion_1|Motion misunderstanding 1|Velocity describes displacement per unit time with direction. Distinguish displacement from distance.
+phys.motion.q2|1|phys_motion_2|Motion misunderstanding 2|Velocity describes displacement per unit time with direction. Distinguish displacement from distance.
+phys.motion.q3|3|phys_motion_3|Motion misunderstanding 3|Velocity describes displacement per unit time with direction. Distinguish displacement from distance.
+phys.acceleration.q1|3|phys_acceleration_1|Acceleration misunderstanding 1|Acceleration is the rate of change of velocity. Divide velocity change by elapsed time for average acceleration.
+phys.acceleration.q2|0|phys_acceleration_2|Acceleration misunderstanding 2|Acceleration is the rate of change of velocity. Divide velocity change by elapsed time for average acceleration.
+phys.acceleration.q3|2|phys_acceleration_3|Acceleration misunderstanding 3|Acceleration is the rate of change of velocity. Divide velocity change by elapsed time for average acceleration.
+phys.forces.q1|1|phys_forces_1|Forces misunderstanding 1|A net force causes acceleration according to Newton's second law. Calculate net force before applying Newton's second law.
+phys.forces.q2|0|phys_forces_2|Forces misunderstanding 2|A net force causes acceleration according to Newton's second law. Calculate net force before applying Newton's second law.
+phys.forces.q3|1|phys_forces_3|Forces misunderstanding 3|A net force causes acceleration according to Newton's second law. Calculate net force before applying Newton's second law.
+phys.energy.q1|1|phys_energy_1|Energy misunderstanding 1|Energy is conserved in an isolated system and can change form. Account for thermal energy when analyzing friction.
+phys.energy.q2|1|phys_energy_2|Energy misunderstanding 2|Energy is conserved in an isolated system and can change form. Account for thermal energy when analyzing friction.
+phys.energy.q3|3|phys_energy_3|Energy misunderstanding 3|Energy is conserved in an isolated system and can change form. Account for thermal energy when analyzing friction.
+phys.momentum.q1|2|phys_momentum_1|Momentum misunderstanding 1|Linear momentum is mass multiplied by velocity. Include direction when adding momenta.
+phys.momentum.q2|1|phys_momentum_2|Momentum misunderstanding 2|Linear momentum is mass multiplied by velocity. Include direction when adding momenta.
+phys.momentum.q3|3|phys_momentum_3|Momentum misunderstanding 3|Linear momentum is mass multiplied by velocity. Include direction when adding momenta.
+phys.waves.q1|3|phys_waves_1|Waves misunderstanding 1|Waves transfer energy through oscillations without requiring net transport of matter. Multiply wavelength by frequency to obtain wave speed.
+phys.waves.q2|1|phys_waves_2|Waves misunderstanding 2|Waves transfer energy through oscillations without requiring net transport of matter. Multiply wavelength by frequency to obtain wave speed.
+phys.waves.q3|2|phys_waves_3|Waves misunderstanding 3|Waves transfer energy through oscillations without requiring net transport of matter. Multiply wavelength by frequency to obtain wave speed.
+phys.electricity.q1|0|phys_electricity_1|Electric circuits misunderstanding 1|Electric current measures the rate of flow of electric charge. Use Ohm's law for an ohmic resistor at constant temperature.
+phys.electricity.q2|2|phys_electricity_2|Electric circuits misunderstanding 2|Electric current measures the rate of flow of electric charge. Use Ohm's law for an ohmic resistor at constant temperature.
+phys.electricity.q3|2|phys_electricity_3|Electric circuits misunderstanding 3|Electric current measures the rate of flow of electric charge. Use Ohm's law for an ohmic resistor at constant temperature.
+phys.thermal.q1|2|phys_thermal_1|Thermal physics misunderstanding 1|Heat is energy transferred because of a temperature difference. Identify the direction of spontaneous thermal energy transfer.
+phys.thermal.q2|2|phys_thermal_2|Thermal physics misunderstanding 2|Heat is energy transferred because of a temperature difference. Identify the direction of spontaneous thermal energy transfer.
+phys.thermal.q3|0|phys_thermal_3|Thermal physics misunderstanding 3|Heat is energy transferred because of a temperature difference. Identify the direction of spontaneous thermal energy transfer.
+chem.atoms.q1|3|chem_atoms_1|Atoms misunderstanding 1|Atoms contain a nucleus and surrounding electrons. Use proton count to identify an element.
+chem.atoms.q2|1|chem_atoms_2|Atoms misunderstanding 2|Atoms contain a nucleus and surrounding electrons. Use proton count to identify an element.
+chem.atoms.q3|1|chem_atoms_3|Atoms misunderstanding 3|Atoms contain a nucleus and surrounding electrons. Use proton count to identify an element.
+chem.periodic.q1|3|chem_periodic_1|Periodic table misunderstanding 1|The periodic table orders elements by atomic number. Use group membership to compare broad chemical properties.
+chem.periodic.q2|0|chem_periodic_2|Periodic table misunderstanding 2|The periodic table orders elements by atomic number. Use group membership to compare broad chemical properties.
+chem.periodic.q3|0|chem_periodic_3|Periodic table misunderstanding 3|The periodic table orders elements by atomic number. Use group membership to compare broad chemical properties.
+chem.bonding.q1|3|chem_bonding_1|Chemical bonding misunderstanding 1|Chemical bonds hold atoms or ions together through interactions involving electrons. Distinguish electron sharing from ionic attraction.
+chem.bonding.q2|0|chem_bonding_2|Chemical bonding misunderstanding 2|Chemical bonds hold atoms or ions together through interactions involving electrons. Distinguish electron sharing from ionic attraction.
+chem.bonding.q3|3|chem_bonding_3|Chemical bonding misunderstanding 3|Chemical bonds hold atoms or ions together through interactions involving electrons. Distinguish electron sharing from ionic attraction.
+chem.reactions.q1|1|chem_reactions_1|Chemical reactions misunderstanding 1|Chemical reactions rearrange atoms into different substances. Balance chemical equations to conserve each element's atoms.
+chem.reactions.q2|0|chem_reactions_2|Chemical reactions misunderstanding 2|Chemical reactions rearrange atoms into different substances. Balance chemical equations to conserve each element's atoms.
+chem.reactions.q3|1|chem_reactions_3|Chemical reactions misunderstanding 3|Chemical reactions rearrange atoms into different substances. Balance chemical equations to conserve each element's atoms.
+chem.moles.q1|2|chem_moles_1|Amount of substance misunderstanding 1|A mole contains exactly 6.02214076 times ten to the power 23 specified entities. Divide mass by molar mass to calculate amount in moles.
+chem.moles.q2|1|chem_moles_2|Amount of substance misunderstanding 2|A mole contains exactly 6.02214076 times ten to the power 23 specified entities. Divide mass by molar mass to calculate amount in moles.
+chem.moles.q3|2|chem_moles_3|Amount of substance misunderstanding 3|A mole contains exactly 6.02214076 times ten to the power 23 specified entities. Divide mass by molar mass to calculate amount in moles.
+chem.solutions.q1|1|chem_solutions_1|Solutions misunderstanding 1|A solution is a homogeneous mixture of solute and solvent. Calculate molar concentration as moles of solute per litre of solution.
+chem.solutions.q2|1|chem_solutions_2|Solutions misunderstanding 2|A solution is a homogeneous mixture of solute and solvent. Calculate molar concentration as moles of solute per litre of solution.
+chem.solutions.q3|2|chem_solutions_3|Solutions misunderstanding 3|A solution is a homogeneous mixture of solute and solvent. Calculate molar concentration as moles of solute per litre of solution.
+chem.acids.q1|0|chem_acids_1|Acids and bases misunderstanding 1|In the Bronsted model acids donate protons and bases accept protons. Compare proton transfer when identifying acid-base pairs.
+chem.acids.q2|2|chem_acids_2|Acids and bases misunderstanding 2|In the Bronsted model acids donate protons and bases accept protons. Compare proton transfer when identifying acid-base pairs.
+chem.acids.q3|0|chem_acids_3|Acids and bases misunderstanding 3|In the Bronsted model acids donate protons and bases accept protons. Compare proton transfer when identifying acid-base pairs.
+chem.rates.q1|3|chem_rates_1|Reaction rates misunderstanding 1|Reaction rate describes how quickly reactants are consumed or products formed. Compare concentration changes over equal time intervals.
+chem.rates.q2|1|chem_rates_2|Reaction rates misunderstanding 2|Reaction rate describes how quickly reactants are consumed or products formed. Compare concentration changes over equal time intervals.
+chem.rates.q3|0|chem_rates_3|Reaction rates misunderstanding 3|Reaction rate describes how quickly reactants are consumed or products formed. Compare concentration changes over equal time intervals.
+bio.cells.q1|3|bio_cells_1|Cells misunderstanding 1|Cells are the basic structural and functional units of living organisms. Distinguish prokaryotic cells from eukaryotic cells.
+bio.cells.q2|2|bio_cells_2|Cells misunderstanding 2|Cells are the basic structural and functional units of living organisms. Distinguish prokaryotic cells from eukaryotic cells.
+bio.cells.q3|2|bio_cells_3|Cells misunderstanding 3|Cells are the basic structural and functional units of living organisms. Distinguish prokaryotic cells from eukaryotic cells.
+bio.membranes.q1|0|bio_membranes_1|Cell membranes misunderstanding 1|Cell membranes selectively regulate movement of substances into and out of cells. Compare concentration gradients when considering passive transport.
+bio.membranes.q2|3|bio_membranes_2|Cell membranes misunderstanding 2|Cell membranes selectively regulate movement of substances into and out of cells. Compare concentration gradients when considering passive transport.
+bio.membranes.q3|3|bio_membranes_3|Cell membranes misunderstanding 3|Cell membranes selectively regulate movement of substances into and out of cells. Compare concentration gradients when considering passive transport.
+bio.metabolism.q1|2|bio_metabolism_1|Metabolism misunderstanding 1|Metabolism includes the chemical reactions occurring within living organisms. Distinguish reactions that build molecules from those that break them down.
+bio.metabolism.q2|0|bio_metabolism_2|Metabolism misunderstanding 2|Metabolism includes the chemical reactions occurring within living organisms. Distinguish reactions that build molecules from those that break them down.
+bio.metabolism.q3|3|bio_metabolism_3|Metabolism misunderstanding 3|Metabolism includes the chemical reactions occurring within living organisms. Distinguish reactions that build molecules from those that break them down.
+bio.dna.q1|0|bio_dna_1|DNA misunderstanding 1|DNA stores hereditary information in sequences of nucleotides. Identify nucleotide sequences as carriers of genetic information.
+bio.dna.q2|3|bio_dna_2|DNA misunderstanding 2|DNA stores hereditary information in sequences of nucleotides. Identify nucleotide sequences as carriers of genetic information.
+bio.dna.q3|3|bio_dna_3|DNA misunderstanding 3|DNA stores hereditary information in sequences of nucleotides. Identify nucleotide sequences as carriers of genetic information.
+bio.inheritance.q1|3|bio_inheritance_1|Inheritance misunderstanding 1|Inheritance transfers genetic information from parents to offspring. Distinguish genotype from observable phenotype.
+bio.inheritance.q2|0|bio_inheritance_2|Inheritance misunderstanding 2|Inheritance transfers genetic information from parents to offspring. Distinguish genotype from observable phenotype.
+bio.inheritance.q3|1|bio_inheritance_3|Inheritance misunderstanding 3|Inheritance transfers genetic information from parents to offspring. Distinguish genotype from observable phenotype.
+bio.evolution.q1|3|bio_evolution_1|Evolution misunderstanding 1|Biological evolution involves changes in inherited characteristics of populations across generations. Analyze variation and differential reproductive success in populations.
+bio.evolution.q2|1|bio_evolution_2|Evolution misunderstanding 2|Biological evolution involves changes in inherited characteristics of populations across generations. Analyze variation and differential reproductive success in populations.
+bio.evolution.q3|2|bio_evolution_3|Evolution misunderstanding 3|Biological evolution involves changes in inherited characteristics of populations across generations. Analyze variation and differential reproductive success in populations.
+bio.ecology.q1|1|bio_ecology_1|Ecology misunderstanding 1|Ecology studies interactions among organisms and their environments. Include nonliving environmental factors when analyzing ecosystems.
+bio.ecology.q2|1|bio_ecology_2|Ecology misunderstanding 2|Ecology studies interactions among organisms and their environments. Include nonliving environmental factors when analyzing ecosystems.
+bio.ecology.q3|0|bio_ecology_3|Ecology misunderstanding 3|Ecology studies interactions among organisms and their environments. Include nonliving environmental factors when analyzing ecosystems.
+bio.homeostasis.q1|1|bio_homeostasis_1|Homeostasis misunderstanding 1|Homeostasis regulates internal conditions within functional ranges. Identify feedback mechanisms that counter disturbances.
+bio.homeostasis.q2|2|bio_homeostasis_2|Homeostasis misunderstanding 2|Homeostasis regulates internal conditions within functional ranges. Identify feedback mechanisms that counter disturbances.
+bio.homeostasis.q3|0|bio_homeostasis_3|Homeostasis misunderstanding 3|Homeostasis regulates internal conditions within functional ranges. Identify feedback mechanisms that counter disturbances.
+ai.basics.q1|1|ai_basics_1|Artificial intelligence misunderstanding 1|AI systems perform tasks associated with intelligent behavior using computational methods. Define the task and evaluate observable system behavior.
+ai.basics.q2|2|ai_basics_2|Artificial intelligence misunderstanding 2|AI systems perform tasks associated with intelligent behavior using computational methods. Define the task and evaluate observable system behavior.
+ai.basics.q3|2|ai_basics_3|Artificial intelligence misunderstanding 3|AI systems perform tasks associated with intelligent behavior using computational methods. Define the task and evaluate observable system behavior.
+ai.rules.q1|1|ai_rules_1|Rule-based systems misunderstanding 1|Rule-based systems use explicitly specified conditions and actions. Trace which rules produce a decision.
+ai.rules.q2|2|ai_rules_2|Rule-based systems misunderstanding 2|Rule-based systems use explicitly specified conditions and actions. Trace which rules produce a decision.
+ai.rules.q3|2|ai_rules_3|Rule-based systems misunderstanding 3|Rule-based systems use explicitly specified conditions and actions. Trace which rules produce a decision.
+ai.learning.q1|3|ai_learning_1|Learning from data misunderstanding 1|Machine learning fits models using examples or experience. Evaluate a learned model using independent examples.
+ai.learning.q2|0|ai_learning_2|Learning from data misunderstanding 2|Machine learning fits models using examples or experience. Evaluate a learned model using independent examples.
+ai.learning.q3|1|ai_learning_3|Learning from data misunderstanding 3|Machine learning fits models using examples or experience. Evaluate a learned model using independent examples.
+ai.search.q1|3|ai_search_1|Search and planning misunderstanding 1|Search explores possible states or actions to find a solution. Specify goals and constraints before selecting a search strategy.
+ai.search.q2|0|ai_search_2|Search and planning misunderstanding 2|Search explores possible states or actions to find a solution. Specify goals and constraints before selecting a search strategy.
+ai.search.q3|1|ai_search_3|Search and planning misunderstanding 3|Search explores possible states or actions to find a solution. Specify goals and constraints before selecting a search strategy.
+ai.nlp.q1|3|ai_nlp_1|Natural language processing misunderstanding 1|Natural language processing concerns computational analysis and generation of human language. Check generated language against reliable evidence.
+ai.nlp.q2|3|ai_nlp_2|Natural language processing misunderstanding 2|Natural language processing concerns computational analysis and generation of human language. Check generated language against reliable evidence.
+ai.nlp.q3|3|ai_nlp_3|Natural language processing misunderstanding 3|Natural language processing concerns computational analysis and generation of human language. Check generated language against reliable evidence.
+ai.vision.q1|2|ai_vision_1|Computer vision misunderstanding 1|Computer vision extracts information from images or video. Evaluate visual predictions on representative images.
+ai.vision.q2|2|ai_vision_2|Computer vision misunderstanding 2|Computer vision extracts information from images or video. Evaluate visual predictions on representative images.
+ai.vision.q3|1|ai_vision_3|Computer vision misunderstanding 3|Computer vision extracts information from images or video. Evaluate visual predictions on representative images.
+ai.generative.q1|1|ai_generative_1|Generative AI misunderstanding 1|Generative models produce new outputs based on learned patterns or specified distributions. Verify generated claims before relying on them.
+ai.generative.q2|3|ai_generative_2|Generative AI misunderstanding 2|Generative models produce new outputs based on learned patterns or specified distributions. Verify generated claims before relying on them.
+ai.generative.q3|2|ai_generative_3|Generative AI misunderstanding 3|Generative models produce new outputs based on learned patterns or specified distributions. Verify generated claims before relying on them.
+ai.responsibility.q1|1|ai_responsibility_1|Responsible AI misunderstanding 1|Responsible AI considers reliability, fairness, privacy and human oversight. Assess risks and limitations before deploying an AI system.
+ai.responsibility.q2|1|ai_responsibility_2|Responsible AI misunderstanding 2|Responsible AI considers reliability, fairness, privacy and human oversight. Assess risks and limitations before deploying an AI system.
+ai.responsibility.q3|2|ai_responsibility_3|Responsible AI misunderstanding 3|Responsible AI considers reliability, fairness, privacy and human oversight. Assess risks and limitations before deploying an AI system.
+ml.features.q1|1|ml_features_1|Features and labels misunderstanding 1|Features are model inputs while labels are target values in supervised learning. Separate available input information from the target.
+ml.features.q2|1|ml_features_2|Features and labels misunderstanding 2|Features are model inputs while labels are target values in supervised learning. Separate available input information from the target.
+ml.features.q3|0|ml_features_3|Features and labels misunderstanding 3|Features are model inputs while labels are target values in supervised learning. Separate available input information from the target.
+ml.supervised.q1|1|ml_supervised_1|Supervised learning misunderstanding 1|Supervised learning fits a model using examples with known targets. Choose a target and suitable loss for a supervised task.
+ml.supervised.q2|0|ml_supervised_2|Supervised learning misunderstanding 2|Supervised learning fits a model using examples with known targets. Choose a target and suitable loss for a supervised task.
+ml.supervised.q3|3|ml_supervised_3|Supervised learning misunderstanding 3|Supervised learning fits a model using examples with known targets. Choose a target and suitable loss for a supervised task.
+ml.unsupervised.q1|1|ml_unsupervised_1|Unsupervised learning misunderstanding 1|Unsupervised learning seeks patterns without supplied target labels. Interpret discovered groups rather than assuming they are ground truth.
+ml.unsupervised.q2|0|ml_unsupervised_2|Unsupervised learning misunderstanding 2|Unsupervised learning seeks patterns without supplied target labels. Interpret discovered groups rather than assuming they are ground truth.
+ml.unsupervised.q3|0|ml_unsupervised_3|Unsupervised learning misunderstanding 3|Unsupervised learning seeks patterns without supplied target labels. Interpret discovered groups rather than assuming they are ground truth.
+ml.regression.q1|2|ml_regression_1|Regression misunderstanding 1|Regression predicts numeric target values. Measure numeric prediction errors using appropriate metrics.
+ml.regression.q2|1|ml_regression_2|Regression misunderstanding 2|Regression predicts numeric target values. Measure numeric prediction errors using appropriate metrics.
+ml.regression.q3|1|ml_regression_3|Regression misunderstanding 3|Regression predicts numeric target values. Measure numeric prediction errors using appropriate metrics.
+ml.classification.q1|1|ml_classification_1|Classification misunderstanding 1|Classification predicts membership in defined categories. Compare predicted categories against known labels.
+ml.classification.q2|3|ml_classification_2|Classification misunderstanding 2|Classification predicts membership in defined categories. Compare predicted categories against known labels.
+ml.classification.q3|3|ml_classification_3|Classification misunderstanding 3|Classification predicts membership in defined categories. Compare predicted categories against known labels.
+ml.validation.q1|2|ml_validation_1|Model validation misunderstanding 1|Model validation estimates performance on data not used to fit the model. Keep evaluation data separate from training and preprocessing fits.
+ml.validation.q2|3|ml_validation_2|Model validation misunderstanding 2|Model validation estimates performance on data not used to fit the model. Keep evaluation data separate from training and preprocessing fits.
+ml.validation.q3|0|ml_validation_3|Model validation misunderstanding 3|Model validation estimates performance on data not used to fit the model. Keep evaluation data separate from training and preprocessing fits.
+ml.overfitting.q1|0|ml_overfitting_1|Overfitting misunderstanding 1|Overfitting occurs when a model fits training-specific patterns that generalize poorly. Compare training and validation performance to detect generalization gaps.
+ml.overfitting.q2|3|ml_overfitting_2|Overfitting misunderstanding 2|Overfitting occurs when a model fits training-specific patterns that generalize poorly. Compare training and validation performance to detect generalization gaps.
+ml.overfitting.q3|3|ml_overfitting_3|Overfitting misunderstanding 3|Overfitting occurs when a model fits training-specific patterns that generalize poorly. Compare training and validation performance to detect generalization gaps.
+ml.metrics.q1|1|ml_metrics_1|Evaluation metrics misunderstanding 1|Evaluation metrics quantify model performance for a specified task. Select metrics that reflect the costs of different errors.
+ml.metrics.q2|2|ml_metrics_2|Evaluation metrics misunderstanding 2|Evaluation metrics quantify model performance for a specified task. Select metrics that reflect the costs of different errors.
+ml.metrics.q3|1|ml_metrics_3|Evaluation metrics misunderstanding 3|Evaluation metrics quantify model performance for a specified task. Select metrics that reflect the costs of different errors.
+sec.cia.q1|1|sec_cia_1|CIA triad misunderstanding 1|Confidentiality limits disclosure, integrity protects accuracy, and availability supports access. Identify which security property a control protects.
+sec.cia.q2|1|sec_cia_2|CIA triad misunderstanding 2|Confidentiality limits disclosure, integrity protects accuracy, and availability supports access. Identify which security property a control protects.
+sec.cia.q3|3|sec_cia_3|CIA triad misunderstanding 3|Confidentiality limits disclosure, integrity protects accuracy, and availability supports access. Identify which security property a control protects.
+sec.risks.q1|3|sec_risks_1|Risk misunderstanding 1|Risk combines uncertainty about harmful events with their potential consequences. Prioritize risks using likelihood and impact.
+sec.risks.q2|0|sec_risks_2|Risk misunderstanding 2|Risk combines uncertainty about harmful events with their potential consequences. Prioritize risks using likelihood and impact.
+sec.risks.q3|2|sec_risks_3|Risk misunderstanding 3|Risk combines uncertainty about harmful events with their potential consequences. Prioritize risks using likelihood and impact.
+sec.auth.q1|1|sec_auth_1|Authentication misunderstanding 1|Authentication establishes the identity of a requesting party. Use multiple independent authentication factors.
+sec.auth.q2|0|sec_auth_2|Authentication misunderstanding 2|Authentication establishes the identity of a requesting party. Use multiple independent authentication factors.
+sec.auth.q3|1|sec_auth_3|Authentication misunderstanding 3|Authentication establishes the identity of a requesting party. Use multiple independent authentication factors.
+sec.access.q1|1|sec_access_1|Authorization misunderstanding 1|Authorization determines which actions an identity may perform. Grant only the permissions needed for a task.
+sec.access.q2|1|sec_access_2|Authorization misunderstanding 2|Authorization determines which actions an identity may perform. Grant only the permissions needed for a task.
+sec.access.q3|3|sec_access_3|Authorization misunderstanding 3|Authorization determines which actions an identity may perform. Grant only the permissions needed for a task.
+sec.crypto.q1|2|sec_crypto_1|Encryption misunderstanding 1|Encryption transforms plaintext into ciphertext using a cryptographic algorithm and key. Protect encryption keys separately from encrypted data.
+sec.crypto.q2|1|sec_crypto_2|Encryption misunderstanding 2|Encryption transforms plaintext into ciphertext using a cryptographic algorithm and key. Protect encryption keys separately from encrypted data.
+sec.crypto.q3|3|sec_crypto_3|Encryption misunderstanding 3|Encryption transforms plaintext into ciphertext using a cryptographic algorithm and key. Protect encryption keys separately from encrypted data.
+sec.hashing.q1|3|sec_hashing_1|Hashing misunderstanding 1|Cryptographic hashing produces a fixed-length digest for a given input. Compare digests against trusted reference values.
+sec.hashing.q2|1|sec_hashing_2|Hashing misunderstanding 2|Cryptographic hashing produces a fixed-length digest for a given input. Compare digests against trusted reference values.
+sec.hashing.q3|2|sec_hashing_3|Hashing misunderstanding 3|Cryptographic hashing produces a fixed-length digest for a given input. Compare digests against trusted reference values.
+sec.patching.q1|0|sec_patching_1|Patch management misunderstanding 1|Patch management identifies, tests and deploys software updates to address defects. Prioritize security fixes and verify deployment.
+sec.patching.q2|2|sec_patching_2|Patch management misunderstanding 2|Patch management identifies, tests and deploys software updates to address defects. Prioritize security fixes and verify deployment.
+sec.patching.q3|2|sec_patching_3|Patch management misunderstanding 3|Patch management identifies, tests and deploys software updates to address defects. Prioritize security fixes and verify deployment.
+sec.incident.q1|2|sec_incident_1|Incident response misunderstanding 1|Incident response coordinates detection, containment, recovery and learning from security incidents. Follow a documented response plan and preserve relevant evidence.
+sec.incident.q2|2|sec_incident_2|Incident response misunderstanding 2|Incident response coordinates detection, containment, recovery and learning from security incidents. Follow a documented response plan and preserve relevant evidence.
+sec.incident.q3|0|sec_incident_3|Incident response misunderstanding 3|Incident response coordinates detection, containment, recovery and learning from security incidents. Follow a documented response plan and preserve relevant evidence.
+nsec.boundaries.q1|3|nsec_boundaries_1|Trust boundaries misunderstanding 1|Trust boundaries separate areas with different security assumptions. Validate requests crossing a trust boundary.
+nsec.boundaries.q2|1|nsec_boundaries_2|Trust boundaries misunderstanding 2|Trust boundaries separate areas with different security assumptions. Validate requests crossing a trust boundary.
+nsec.boundaries.q3|1|nsec_boundaries_3|Trust boundaries misunderstanding 3|Trust boundaries separate areas with different security assumptions. Validate requests crossing a trust boundary.
+nsec.firewalls.q1|3|nsec_firewalls_1|Firewalls misunderstanding 1|Firewalls enforce rules governing network traffic. Permit only required traffic and review rules regularly.
+nsec.firewalls.q2|0|nsec_firewalls_2|Firewalls misunderstanding 2|Firewalls enforce rules governing network traffic. Permit only required traffic and review rules regularly.
+nsec.firewalls.q3|0|nsec_firewalls_3|Firewalls misunderstanding 3|Firewalls enforce rules governing network traffic. Permit only required traffic and review rules regularly.
+nsec.segmentation.q1|3|nsec_segmentation_1|Segmentation misunderstanding 1|Network segmentation divides networks into controlled zones. Restrict communication between zones according to need.
+nsec.segmentation.q2|0|nsec_segmentation_2|Segmentation misunderstanding 2|Network segmentation divides networks into controlled zones. Restrict communication between zones according to need.
+nsec.segmentation.q3|3|nsec_segmentation_3|Segmentation misunderstanding 3|Network segmentation divides networks into controlled zones. Restrict communication between zones according to need.
+nsec.tls.q1|1|nsec_tls_1|TLS misunderstanding 1|TLS protects communication in transit and can authenticate peers using certificates. Validate certificates and use supported protocol versions.
+nsec.tls.q2|0|nsec_tls_2|TLS misunderstanding 2|TLS protects communication in transit and can authenticate peers using certificates. Validate certificates and use supported protocol versions.
+nsec.tls.q3|1|nsec_tls_3|TLS misunderstanding 3|TLS protects communication in transit and can authenticate peers using certificates. Validate certificates and use supported protocol versions.
+nsec.vpn.q1|2|nsec_vpn_1|VPNs misunderstanding 1|A VPN creates a protected tunnel across an underlying network. Apply access controls to tunnel users and devices.
+nsec.vpn.q2|1|nsec_vpn_2|VPNs misunderstanding 2|A VPN creates a protected tunnel across an underlying network. Apply access controls to tunnel users and devices.
+nsec.vpn.q3|2|nsec_vpn_3|VPNs misunderstanding 3|A VPN creates a protected tunnel across an underlying network. Apply access controls to tunnel users and devices.
+nsec.monitoring.q1|1|nsec_monitoring_1|Network monitoring misunderstanding 1|Network monitoring collects traffic and event information to identify operational or security issues. Investigate alerts using contextual evidence.
+nsec.monitoring.q2|1|nsec_monitoring_2|Network monitoring misunderstanding 2|Network monitoring collects traffic and event information to identify operational or security issues. Investigate alerts using contextual evidence.
+nsec.monitoring.q3|2|nsec_monitoring_3|Network monitoring misunderstanding 3|Network monitoring collects traffic and event information to identify operational or security issues. Investigate alerts using contextual evidence.
+nsec.ids.q1|0|nsec_ids_1|Intrusion detection misunderstanding 1|Intrusion detection systems identify activity matching suspicious patterns or behaviors. Distinguish detection from prevention capabilities.
+nsec.ids.q2|2|nsec_ids_2|Intrusion detection misunderstanding 2|Intrusion detection systems identify activity matching suspicious patterns or behaviors. Distinguish detection from prevention capabilities.
+nsec.ids.q3|0|nsec_ids_3|Intrusion detection misunderstanding 3|Intrusion detection systems identify activity matching suspicious patterns or behaviors. Distinguish detection from prevention capabilities.
+nsec.response.q1|3|nsec_response_1|Network incident response misunderstanding 1|Network incident response investigates and contains harmful network activity. Document containment actions and verify restored connectivity.
+nsec.response.q2|1|nsec_response_2|Network incident response misunderstanding 2|Network incident response investigates and contains harmful network activity. Document containment actions and verify restored connectivity.
+nsec.response.q3|0|nsec_response_3|Network incident response misunderstanding 3|Network incident response investigates and contains harmful network activity. Document containment actions and verify restored connectivity.
+cloud.models.q1|3|cloud_models_1|Service models misunderstanding 1|Cloud service models divide operational responsibilities between providers and customers. Identify responsibility boundaries before deployment.
+cloud.models.q2|2|cloud_models_2|Service models misunderstanding 2|Cloud service models divide operational responsibilities between providers and customers. Identify responsibility boundaries before deployment.
+cloud.models.q3|2|cloud_models_3|Service models misunderstanding 3|Cloud service models divide operational responsibilities between providers and customers. Identify responsibility boundaries before deployment.
+cloud.compute.q1|0|cloud_compute_1|Cloud compute misunderstanding 1|Cloud compute supplies processing resources on demand. Choose compute capacity based on workload requirements.
+cloud.compute.q2|3|cloud_compute_2|Cloud compute misunderstanding 2|Cloud compute supplies processing resources on demand. Choose compute capacity based on workload requirements.
+cloud.compute.q3|3|cloud_compute_3|Cloud compute misunderstanding 3|Cloud compute supplies processing resources on demand. Choose compute capacity based on workload requirements.
+cloud.storage.q1|2|cloud_storage_1|Cloud storage misunderstanding 1|Cloud storage provides remotely managed data storage with different access models. Select storage according to access and durability requirements.
+cloud.storage.q2|0|cloud_storage_2|Cloud storage misunderstanding 2|Cloud storage provides remotely managed data storage with different access models. Select storage according to access and durability requirements.
+cloud.storage.q3|3|cloud_storage_3|Cloud storage misunderstanding 3|Cloud storage provides remotely managed data storage with different access models. Select storage according to access and durability requirements.
+cloud.network.q1|0|cloud_network_1|Cloud networking misunderstanding 1|Cloud networking connects resources through configurable virtual networks. Restrict network exposure to required services.
+cloud.network.q2|3|cloud_network_2|Cloud networking misunderstanding 2|Cloud networking connects resources through configurable virtual networks. Restrict network exposure to required services.
+cloud.network.q3|3|cloud_network_3|Cloud networking misunderstanding 3|Cloud networking connects resources through configurable virtual networks. Restrict network exposure to required services.
+cloud.iam.q1|3|cloud_iam_1|Cloud identity misunderstanding 1|Cloud identity and access management controls identities and their permissions. Use scoped roles and short-lived credentials where possible.
+cloud.iam.q2|0|cloud_iam_2|Cloud identity misunderstanding 2|Cloud identity and access management controls identities and their permissions. Use scoped roles and short-lived credentials where possible.
+cloud.iam.q3|1|cloud_iam_3|Cloud identity misunderstanding 3|Cloud identity and access management controls identities and their permissions. Use scoped roles and short-lived credentials where possible.
+cloud.scaling.q1|3|cloud_scaling_1|Scaling misunderstanding 1|Scaling adjusts resource capacity to workload demand. Measure demand and bottlenecks before choosing scaling policies.
+cloud.scaling.q2|1|cloud_scaling_2|Scaling misunderstanding 2|Scaling adjusts resource capacity to workload demand. Measure demand and bottlenecks before choosing scaling policies.
+cloud.scaling.q3|2|cloud_scaling_3|Scaling misunderstanding 3|Scaling adjusts resource capacity to workload demand. Measure demand and bottlenecks before choosing scaling policies.
+cloud.resilience.q1|1|cloud_resilience_1|Resilience misunderstanding 1|Resilience is the ability to withstand disruption and recover service. Test recovery procedures against defined recovery objectives.
+cloud.resilience.q2|1|cloud_resilience_2|Resilience misunderstanding 2|Resilience is the ability to withstand disruption and recover service. Test recovery procedures against defined recovery objectives.
+cloud.resilience.q3|0|cloud_resilience_3|Resilience misunderstanding 3|Resilience is the ability to withstand disruption and recover service. Test recovery procedures against defined recovery objectives.
+cloud.cost.q1|1|cloud_cost_1|Cloud costs misunderstanding 1|Cloud costs depend on resource usage, pricing and service configuration. Monitor usage and remove unnecessary resources safely.
+cloud.cost.q2|2|cloud_cost_2|Cloud costs misunderstanding 2|Cloud costs depend on resource usage, pricing and service configuration. Monitor usage and remove unnecessary resources safely.
+cloud.cost.q3|0|cloud_cost_3|Cloud costs misunderstanding 3|Cloud costs depend on resource usage, pricing and service configuration. Monitor usage and remove unnecessary resources safely.
+docker.images.q1|1|docker_images_1|Images misunderstanding 1|A container image packages application files and runtime dependencies. Use versioned images from trusted sources.
+docker.images.q2|2|docker_images_2|Images misunderstanding 2|A container image packages application files and runtime dependencies. Use versioned images from trusted sources.
+docker.images.q3|2|docker_images_3|Images misunderstanding 3|A container image packages application files and runtime dependencies. Use versioned images from trusted sources.
+docker.containers.q1|1|docker_containers_1|Containers misunderstanding 1|A container is an isolated running or stopped instance created from an image. Understand the isolation boundary and shared host kernel model.
+docker.containers.q2|2|docker_containers_2|Containers misunderstanding 2|A container is an isolated running or stopped instance created from an image. Understand the isolation boundary and shared host kernel model.
+docker.containers.q3|2|docker_containers_3|Containers misunderstanding 3|A container is an isolated running or stopped instance created from an image. Understand the isolation boundary and shared host kernel model.
+docker.dockerfile.q1|3|docker_dockerfile_1|Dockerfiles misunderstanding 1|A Dockerfile describes instructions used to build an image. Keep build instructions reproducible and avoid embedding secrets.
+docker.dockerfile.q2|0|docker_dockerfile_2|Dockerfiles misunderstanding 2|A Dockerfile describes instructions used to build an image. Keep build instructions reproducible and avoid embedding secrets.
+docker.dockerfile.q3|1|docker_dockerfile_3|Dockerfiles misunderstanding 3|A Dockerfile describes instructions used to build an image. Keep build instructions reproducible and avoid embedding secrets.
+docker.volumes.q1|3|docker_volumes_1|Volumes misunderstanding 1|Volumes provide storage whose lifecycle can be independent of a container. Plan persistent storage and backups explicitly.
+docker.volumes.q2|0|docker_volumes_2|Volumes misunderstanding 2|Volumes provide storage whose lifecycle can be independent of a container. Plan persistent storage and backups explicitly.
+docker.volumes.q3|1|docker_volumes_3|Volumes misunderstanding 3|Volumes provide storage whose lifecycle can be independent of a container. Plan persistent storage and backups explicitly.
+docker.networking.q1|3|docker_networking_1|Container networking misunderstanding 1|Container networking enables controlled communication between containers and other systems. Publish only ports that require external access.
+docker.networking.q2|3|docker_networking_2|Container networking misunderstanding 2|Container networking enables controlled communication between containers and other systems. Publish only ports that require external access.
+docker.networking.q3|3|docker_networking_3|Container networking misunderstanding 3|Container networking enables controlled communication between containers and other systems. Publish only ports that require external access.
+docker.compose.q1|2|docker_compose_1|Compose misunderstanding 1|Docker Compose describes and manages multi-container applications. Declare service dependencies and configuration explicitly.
+docker.compose.q2|2|docker_compose_2|Compose misunderstanding 2|Docker Compose describes and manages multi-container applications. Declare service dependencies and configuration explicitly.
+docker.compose.q3|1|docker_compose_3|Compose misunderstanding 3|Docker Compose describes and manages multi-container applications. Declare service dependencies and configuration explicitly.
+docker.registry.q1|1|docker_registry_1|Registries misunderstanding 1|A registry stores and distributes container images. Authenticate to private registries and verify image provenance.
+docker.registry.q2|3|docker_registry_2|Registries misunderstanding 2|A registry stores and distributes container images. Authenticate to private registries and verify image provenance.
+docker.registry.q3|2|docker_registry_3|Registries misunderstanding 3|A registry stores and distributes container images. Authenticate to private registries and verify image provenance.
+docker.security.q1|1|docker_security_1|Container security misunderstanding 1|Container security reduces risks in images, configuration and runtime isolation. Scan images and minimize privileges and dependencies.
+docker.security.q2|1|docker_security_2|Container security misunderstanding 2|Container security reduces risks in images, configuration and runtime isolation. Scan images and minimize privileges and dependencies.
+docker.security.q3|2|docker_security_3|Container security misunderstanding 3|Container security reduces risks in images, configuration and runtime isolation. Scan images and minimize privileges and dependencies.
+cicd.versioning.q1|1|cicd_versioning_1|Version control misunderstanding 1|Version control records changes to files and supports collaboration. Use meaningful commits and review changes before merging.
+cicd.versioning.q2|1|cicd_versioning_2|Version control misunderstanding 2|Version control records changes to files and supports collaboration. Use meaningful commits and review changes before merging.
+cicd.versioning.q3|0|cicd_versioning_3|Version control misunderstanding 3|Version control records changes to files and supports collaboration. Use meaningful commits and review changes before merging.
+cicd.ci.q1|1|cicd_ci_1|Continuous integration misunderstanding 1|Continuous integration frequently combines changes with automated verification. Run repeatable checks on proposed changes.
+cicd.ci.q2|0|cicd_ci_2|Continuous integration misunderstanding 2|Continuous integration frequently combines changes with automated verification. Run repeatable checks on proposed changes.
+cicd.ci.q3|3|cicd_ci_3|Continuous integration misunderstanding 3|Continuous integration frequently combines changes with automated verification. Run repeatable checks on proposed changes.
+cicd.builds.q1|1|cicd_builds_1|Build automation misunderstanding 1|Build automation converts source and dependencies into usable artifacts. Pin dependencies and retain build metadata.
+cicd.builds.q2|0|cicd_builds_2|Build automation misunderstanding 2|Build automation converts source and dependencies into usable artifacts. Pin dependencies and retain build metadata.
+cicd.builds.q3|0|cicd_builds_3|Build automation misunderstanding 3|Build automation converts source and dependencies into usable artifacts. Pin dependencies and retain build metadata.
+cicd.tests.q1|2|cicd_tests_1|Automated testing misunderstanding 1|Automated testing checks specified behavior using repeatable assertions. Cover important behavior and failure paths.
+cicd.tests.q2|1|cicd_tests_2|Automated testing misunderstanding 2|Automated testing checks specified behavior using repeatable assertions. Cover important behavior and failure paths.
+cicd.tests.q3|1|cicd_tests_3|Automated testing misunderstanding 3|Automated testing checks specified behavior using repeatable assertions. Cover important behavior and failure paths.
+cicd.artifacts.q1|1|cicd_artifacts_1|Artifacts misunderstanding 1|Build artifacts are outputs retained for later use or deployment. Promote the same verified artifact between environments.
+cicd.artifacts.q2|3|cicd_artifacts_2|Artifacts misunderstanding 2|Build artifacts are outputs retained for later use or deployment. Promote the same verified artifact between environments.
+cicd.artifacts.q3|3|cicd_artifacts_3|Artifacts misunderstanding 3|Build artifacts are outputs retained for later use or deployment. Promote the same verified artifact between environments.
+cicd.delivery.q1|2|cicd_delivery_1|Continuous delivery misunderstanding 1|Continuous delivery keeps changes in a releasable state with controlled release decisions. Use explicit release gates where required.
+cicd.delivery.q2|3|cicd_delivery_2|Continuous delivery misunderstanding 2|Continuous delivery keeps changes in a releasable state with controlled release decisions. Use explicit release gates where required.
+cicd.delivery.q3|0|cicd_delivery_3|Continuous delivery misunderstanding 3|Continuous delivery keeps changes in a releasable state with controlled release decisions. Use explicit release gates where required.
+cicd.deployment.q1|0|cicd_deployment_1|Deployment misunderstanding 1|Deployment installs or activates a release in a target environment. Verify service health and expected behavior after deployment.
+cicd.deployment.q2|3|cicd_deployment_2|Deployment misunderstanding 2|Deployment installs or activates a release in a target environment. Verify service health and expected behavior after deployment.
+cicd.deployment.q3|3|cicd_deployment_3|Deployment misunderstanding 3|Deployment installs or activates a release in a target environment. Verify service health and expected behavior after deployment.
+cicd.rollback.q1|1|cicd_rollback_1|Rollback misunderstanding 1|Rollback restores a previous compatible release or configuration after a problem. Plan recovery and data compatibility before release.
+cicd.rollback.q2|2|cicd_rollback_2|Rollback misunderstanding 2|Rollback restores a previous compatible release or configuration after a problem. Plan recovery and data compatibility before release.
+cicd.rollback.q3|1|cicd_rollback_3|Rollback misunderstanding 3|Rollback restores a previous compatible release or configuration after a problem. Plan recovery and data compatibility before release.
+econ.scarcity.q1|2|econ_scarcity_1|Scarcity misunderstanding 1|Scarcity means available resources are limited relative to competing wants. Identify tradeoffs when allocating limited resources.
+econ.scarcity.q2|3|econ_scarcity_2|Scarcity misunderstanding 2|Scarcity means available resources are limited relative to competing wants. Identify tradeoffs when allocating limited resources.
+econ.scarcity.q3|0|econ_scarcity_3|Scarcity misunderstanding 3|Scarcity means available resources are limited relative to competing wants. Identify tradeoffs when allocating limited resources.
+econ.opportunity.q1|3|econ_opportunity_1|Opportunity cost misunderstanding 1|Opportunity cost is the value of the next best alternative forgone. Compare the chosen option with the best forgone alternative.
+econ.opportunity.q2|0|econ_opportunity_2|Opportunity cost misunderstanding 2|Opportunity cost is the value of the next best alternative forgone. Compare the chosen option with the best forgone alternative.
+econ.opportunity.q3|3|econ_opportunity_3|Opportunity cost misunderstanding 3|Opportunity cost is the value of the next best alternative forgone. Compare the chosen option with the best forgone alternative.
+econ.demand.q1|1|econ_demand_1|Demand misunderstanding 1|Demand describes quantities buyers are willing and able to purchase at different prices. Distinguish a demand shift from movement along a demand curve.
+econ.demand.q2|1|econ_demand_2|Demand misunderstanding 2|Demand describes quantities buyers are willing and able to purchase at different prices. Distinguish a demand shift from movement along a demand curve.
+econ.demand.q3|3|econ_demand_3|Demand misunderstanding 3|Demand describes quantities buyers are willing and able to purchase at different prices. Distinguish a demand shift from movement along a demand curve.
+econ.supply.q1|0|econ_supply_1|Supply misunderstanding 1|Supply describes quantities sellers are willing and able to offer at different prices. Consider production costs when analyzing supply changes.
+econ.supply.q2|0|econ_supply_2|Supply misunderstanding 2|Supply describes quantities sellers are willing and able to offer at different prices. Consider production costs when analyzing supply changes.
+econ.supply.q3|2|econ_supply_3|Supply misunderstanding 3|Supply describes quantities sellers are willing and able to offer at different prices. Consider production costs when analyzing supply changes.
+econ.equilibrium.q1|0|econ_equilibrium_1|Market equilibrium misunderstanding 1|Market equilibrium occurs where quantity demanded equals quantity supplied in a simple market model. Distinguish market clearing from fairness judgments.
+econ.equilibrium.q2|3|econ_equilibrium_2|Market equilibrium misunderstanding 2|Market equilibrium occurs where quantity demanded equals quantity supplied in a simple market model. Distinguish market clearing from fairness judgments.
+econ.equilibrium.q3|3|econ_equilibrium_3|Market equilibrium misunderstanding 3|Market equilibrium occurs where quantity demanded equals quantity supplied in a simple market model. Distinguish market clearing from fairness judgments.
+econ.elasticity.q1|0|econ_elasticity_1|Elasticity misunderstanding 1|Elasticity measures responsiveness of one variable to percentage changes in another. Use percentage changes when comparing responsiveness.
+econ.elasticity.q2|3|econ_elasticity_2|Elasticity misunderstanding 2|Elasticity measures responsiveness of one variable to percentage changes in another. Use percentage changes when comparing responsiveness.
+econ.elasticity.q3|0|econ_elasticity_3|Elasticity misunderstanding 3|Elasticity measures responsiveness of one variable to percentage changes in another. Use percentage changes when comparing responsiveness.
+econ.inflation.q1|1|econ_inflation_1|Inflation misunderstanding 1|Inflation is a sustained increase in the general price level. Use broad price measures and distinguish levels from rates.
+econ.inflation.q2|0|econ_inflation_2|Inflation misunderstanding 2|Inflation is a sustained increase in the general price level. Use broad price measures and distinguish levels from rates.
+econ.inflation.q3|2|econ_inflation_3|Inflation misunderstanding 3|Inflation is a sustained increase in the general price level. Use broad price measures and distinguish levels from rates.
+econ.gdp.q1|0|econ_gdp_1|GDP misunderstanding 1|Gross domestic product measures final production within an economy over a period. Distinguish real GDP from nominal GDP when comparing output over time.
+econ.gdp.q2|2|econ_gdp_2|GDP misunderstanding 2|Gross domestic product measures final production within an economy over a period. Distinguish real GDP from nominal GDP when comparing output over time.
+econ.gdp.q3|0|econ_gdp_3|GDP misunderstanding 3|Gross domestic product measures final production within an economy over a period. Distinguish real GDP from nominal GDP when comparing output over time.
+biz.value.q1|0|biz_value_1|Value proposition misunderstanding 1|A value proposition explains the benefit a product offers its intended customers. Identify a customer problem and the benefit offered.
+biz.value.q2|3|biz_value_2|Value proposition misunderstanding 2|A value proposition explains the benefit a product offers its intended customers. Identify a customer problem and the benefit offered.
+biz.value.q3|2|biz_value_3|Value proposition misunderstanding 3|A value proposition explains the benefit a product offers its intended customers. Identify a customer problem and the benefit offered.
+biz.market.q1|0|biz_market_1|Market research misunderstanding 1|Market research gathers evidence about customers, competitors and demand. Validate assumptions with relevant customer evidence.
+biz.market.q2|1|biz_market_2|Market research misunderstanding 2|Market research gathers evidence about customers, competitors and demand. Validate assumptions with relevant customer evidence.
+biz.market.q3|2|biz_market_3|Market research misunderstanding 3|Market research gathers evidence about customers, competitors and demand. Validate assumptions with relevant customer evidence.
+biz.model.q1|1|biz_model_1|Business model misunderstanding 1|A business model describes how an organization creates, delivers and captures value. Identify customers, costs and revenue mechanisms.
+biz.model.q2|0|biz_model_2|Business model misunderstanding 2|A business model describes how an organization creates, delivers and captures value. Identify customers, costs and revenue mechanisms.
+biz.model.q3|0|biz_model_3|Business model misunderstanding 3|A business model describes how an organization creates, delivers and captures value. Identify customers, costs and revenue mechanisms.
+biz.revenue.q1|1|biz_revenue_1|Revenue misunderstanding 1|Revenue is income earned from ordinary business activities before deducting expenses. Separate sales income from operating costs.
+biz.revenue.q2|0|biz_revenue_2|Revenue misunderstanding 2|Revenue is income earned from ordinary business activities before deducting expenses. Separate sales income from operating costs.
+biz.revenue.q3|3|biz_revenue_3|Revenue misunderstanding 3|Revenue is income earned from ordinary business activities before deducting expenses. Separate sales income from operating costs.
+biz.costs.q1|3|biz_costs_1|Costs misunderstanding 1|Business costs are resources consumed in producing or delivering goods and services. Distinguish fixed and variable costs within a defined period.
+biz.costs.q2|3|biz_costs_2|Costs misunderstanding 2|Business costs are resources consumed in producing or delivering goods and services. Distinguish fixed and variable costs within a defined period.
+biz.costs.q3|1|biz_costs_3|Costs misunderstanding 3|Business costs are resources consumed in producing or delivering goods and services. Distinguish fixed and variable costs within a defined period.
+biz.profit.q1|3|biz_profit_1|Profit misunderstanding 1|Profit is the excess of relevant revenue over expenses for a period. Compare revenue and expenses on a consistent accounting basis.
+biz.profit.q2|2|biz_profit_2|Profit misunderstanding 2|Profit is the excess of relevant revenue over expenses for a period. Compare revenue and expenses on a consistent accounting basis.
+biz.profit.q3|0|biz_profit_3|Profit misunderstanding 3|Profit is the excess of relevant revenue over expenses for a period. Compare revenue and expenses on a consistent accounting basis.
+biz.cashflow.q1|1|biz_cashflow_1|Cash flow misunderstanding 1|Cash flow measures actual cash entering and leaving a business. Forecast payment timing and cash obligations.
+biz.cashflow.q2|0|biz_cashflow_2|Cash flow misunderstanding 2|Cash flow measures actual cash entering and leaving a business. Forecast payment timing and cash obligations.
+biz.cashflow.q3|1|biz_cashflow_3|Cash flow misunderstanding 3|Cash flow measures actual cash entering and leaving a business. Forecast payment timing and cash obligations.
+biz.operations.q1|3|biz_operations_1|Operations misunderstanding 1|Operations coordinate resources and processes to deliver products or services. Measure quality, capacity and delivery reliability.
+biz.operations.q2|1|biz_operations_2|Operations misunderstanding 2|Operations coordinate resources and processes to deliver products or services. Measure quality, capacity and delivery reliability.
+biz.operations.q3|3|biz_operations_3|Operations misunderstanding 3|Operations coordinate resources and processes to deliver products or services. Measure quality, capacity and delivery reliability.

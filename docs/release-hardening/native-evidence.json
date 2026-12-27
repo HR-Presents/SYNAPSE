@@ -1,0 +1,81 @@
+{
+  "native_evidence_archive_sha256": "f4fef7af2446e3b288ea8eb3018402155376204e4d2df0942a7ee65b10559d3d",
+  "python_license_sha256": "e502c6b880ff58d614901495a9009c136539cd0b1e2a2abb8fc00b934c203419",
+  "python_license_bytes": 36874,
+  "packaging_freeze_sha256": "32b86832b57b3ba82116594a7c39b6b272568ab0b7f2681843386878cef041d1",
+  "configuration_sha256": {
+    "desktop/SYNAPSE.spec": "d07aae726233499f6fdacf16142260dd3aca1322f124b59765df54b797537872",
+    "installer/SYNAPSE.nsi": "8bd5f590865d70c5c362ca884501dcbbe6dab0708b1985f1c065d1c3e9b659cb",
+    "backend/requirements.lock.txt": "abd38dd0dadba64e9dce62d0651667fb0ef9b5c79de0d86edef959a125f87697",
+    "frontend/package-lock.json": "f7bee49c8bf3b5e8322ce88c980844f39f03bd7463829623c7a3fa876dbafeea"
+  },
+  "native_dlls": [
+    {
+      "Name": "libcrypto-3.dll",
+      "Version": "3.0.16",
+      "SHA256": "CCFFFDDCD3DEFB8D899026298AF9AF43BC186130F8483D77E97C93233D5F27D7",
+      "PythonDistributionMatch": "True",
+      "OriginalPath": "DLLs/libcrypto-3.dll",
+      "SignatureStatus": "Valid"
+    },
+    {
+      "Name": "libffi-8.dll",
+      "Version": "",
+      "SHA256": "EFF52743773EB550FCC6CE3EFC37C85724502233B6B002A35496D828BD7B280A",
+      "PythonDistributionMatch": "True",
+      "OriginalPath": "DLLs/libffi-8.dll",
+      "SignatureStatus": "Valid"
+    },
+    {
+      "Name": "libssl-3.dll",
+      "Version": "3.0.16",
+      "SHA256": "007142039F04D04E0ED607BDA53DE095E5BC6A8A10D26ECEDDE94EA7D2D7EEFE",
+      "PythonDistributionMatch": "True",
+      "OriginalPath": "DLLs/libssl-3.dll",
+      "SignatureStatus": "Valid"
+    },
+    {
+      "Name": "python3.dll",
+      "Version": "3.12.10",
+      "SHA256": "FB975A606E7FBF74F64260E3F60C3490B4F74A183C0926FD6ED1AC4C52AC7B1C",
+      "PythonDistributionMatch": "True",
+      "OriginalPath": "python3.dll",
+      "SignatureStatus": "Valid"
+    },
+    {
+      "Name": "python312.dll",
+      "Version": "3.12.10",
+      "SHA256": "9A0E3435AAA680D868150F87AB3E388AD2EEBC22F87E036155C7B4EDA8CD2120",
+      "PythonDistributionMatch": "True",
+      "OriginalPath": "python312.dll",
+      "SignatureStatus": "Valid"
+    },
+    {
+      "Name": "sqlite3.dll",
+      "Version": "3.49.1.0",
+      "SHA256": "8DAA45684BF6688FCA28D956B2E8942F2FA98F656675CE68E6D61DD869848A7A",
+      "PythonDistributionMatch": "True",
+      "OriginalPath": "DLLs/sqlite3.dll",
+      "SignatureStatus": "Valid"
+    },
+    {
+      "Name": "VCRUNTIME140.dll",
+      "Version": "14.42.34438.0",
+      "SHA256": "052AD6A20D375957E82AA6A3C441EA548D89BE0981516CA7EB306E063D5027F4",
+      "PythonDistributionMatch": "True",
+      "OriginalPath": "vcruntime140.dll",
+      "SignatureStatus": "Valid"
+    },
+    {
+      "Name": "VCRUNTIME140_1.dll",
+      "Version": "14.42.34438.0",
+      "SHA256": "6A99BC0128E0C7D6CBBF615FCC26909565E17D4CA3451B97F8987F9C6ACBC6C8",
+      "PythonDistributionMatch": "True",
+      "OriginalPath": "vcruntime140_1.dll",
+      "SignatureStatus": "Valid"
+    }
+  ],
+  "prior_desktop_sha256": "EBCE46DB9F33170F0CD2DC0A09C59A58E165B392379A4A57E928A5DF2E7129A9",
+  "prior_internal_installer_sha256": "D3DEA9E13E18EBE3656EBE23319D70029962EEF3E52FEF56C049BC1DADB116BC",
+  "metadata_scope": "Reported Windows provenance; originals match bytes, signature status reported, no independent Windows signature test."
+}
