@@ -1,129 +1,119 @@
 
+# SYNAPSE
+
 <div align="center">
 
-# S Y N A P S E
+<img src="frontend/public/synapse.svg" width="112" alt="SYNAPSE logo" />
 
-### Adaptive Educational Intelligence
+<h1>S Y N A P S E</h1>
 
-**Beyond answers. Build understanding.**
+<h3>Adaptive Educational Intelligence</h3>
+
+<strong>Beyond answers. Build understanding.</strong>
 
 A local-first intelligence platform for personalized learning,
 knowledge discovery and verified mastery.
 
-<br />
+<a href="https://github.com/HR-Presents/SYNAPSE/releases/tag/v0.1.0"><img src="https://img.shields.io/badge/RELEASE-v0.1.0-8B5CF6?style=for-the-badge" alt="Release v0.1.0" /></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/LICENSE-Apache_2.0-475569?style=for-the-badge" alt="Apache License 2.0" /></a>
+<a href="#project-overview"><img src="https://img.shields.io/badge/CONSTRUCTED-2026-8B5CF6?style=for-the-badge" alt="ConstructEd 2026" /></a>
 
-[![Release](https://img.shields.io/badge/RELEASE-v0.1.0-8B5CF6?style=for-the-badge)](https://github.com/HR-Presents/SYNAPSE/releases/tag/v0.1.0)
-[![License](https://img.shields.io/badge/LICENSE-APACHE_2.0-475569?style=for-the-badge)](LICENSE)
-[![ConstructEd](https://img.shields.io/badge/CONSTRUCTED-2026-8B5CF6?style=for-the-badge)](#project-overview)
+<a href="https://github.com/HR-Presents/SYNAPSE/actions/workflows/synapse-quality.yml"><img src="https://github.com/HR-Presents/SYNAPSE/actions/workflows/synapse-quality.yml/badge.svg?branch=main" alt="Current GitHub quality gate status" /></a>
 
-[![Quality Gate](https://github.com/HR-Presents/SYNAPSE/actions/workflows/synapse-quality.yml/badge.svg)](https://github.com/HR-Presents/SYNAPSE/actions/workflows/synapse-quality.yml)
-![Architecture](https://img.shields.io/badge/Architecture-Local_First-64748B)
-![Intelligence](https://img.shields.io/badge/Intelligence-Hybrid-8B5CF6)
-![Platform](https://img.shields.io/badge/Platform-Web_%26_Desktop-64748B)
-
-<br />
+<img src="https://img.shields.io/badge/Architecture-Local_First-8B5CF6" alt="Local-first architecture" />
+<img src="https://img.shields.io/badge/Intelligence-Hybrid-64748B" alt="Hybrid intelligence" />
+<img src="https://img.shields.io/badge/Platform-Web_%26_Desktop-8B5CF6" alt="Web and desktop" />
 
 [Overview](#project-overview) &nbsp;·&nbsp;
 [Capabilities](#core-capabilities) &nbsp;·&nbsp;
 [Architecture](#system-architecture) &nbsp;·&nbsp;
-[Technology](#technology-stack)
+[Subjects](#subject-coverage)
 
+[Technology](#technology-stack) &nbsp;·&nbsp;
 [Installation](#getting-started) &nbsp;·&nbsp;
 [Quality](#engineering-quality) &nbsp;·&nbsp;
 [Documentation](#documentation) &nbsp;·&nbsp;
 [Team](#development-team)
 
-<br />
-
 **Developed by [HR-Presents](https://github.com/HR-Presents)**
 
-Independent Software Engineering & AI Development Team
+*Independent Software Engineering & AI Development Team*
 
 </div>
 
 ---
 
+<div align="center">
+
 ## Project Overview
 
-SYNAPSE is an adaptive educational intelligence platform that
-combines structured learning, knowledge graphs, personalized
-assessment and local artificial intelligence.
+SYNAPSE is an adaptive educational intelligence platform combining structured learning, knowledge graphs, personalized assessment and local artificial intelligence.
 
-Instead of simply providing answers, SYNAPSE builds a structured
-representation of what a learner understands, identifies gaps
-in prerequisite knowledge and creates a personalized pathway
-toward demonstrated mastery.
+Instead of simply providing answers, SYNAPSE builds a structured representation of what a learner understands, identifies gaps in prerequisite knowledge and constructs personalized pathways toward demonstrated mastery.
 
-Developed by **HR-Presents** for **ConstructEd 2026**, the platform
-explores how educational reasoning and artificial intelligence
-can work together without making learning decisions entirely
-dependent on language-model judgment.
+Developed by **HR-Presents** for **ConstructEd 2026**, SYNAPSE explores how educational reasoning and artificial intelligence can work together without making learning decisions entirely dependent on language-model judgment.
 
-> **Our principle**
->
-> Education should measure understanding, not merely the ability
-> to reproduce an answer.
+### Our Principle
+
+**Education should measure understanding, not merely the ability to reproduce an answer.**
 
 ### Engineering Snapshot
-
-<div align="center">
 
 <table>
 <tr>
 <td align="center" width="25%">
+<img src="https://img.shields.io/badge/SUBJECTS-8B5CF6?style=flat-square" alt="Subjects" />
 <h2>20</h2>
-<strong>Learning Subjects</strong>
+Learning Subjects
 </td>
 <td align="center" width="25%">
+<img src="https://img.shields.io/badge/TESTS-8B5CF6?style=flat-square" alt="Tests" />
 <h2>1,689</h2>
-<strong>Distinct Tests Passed</strong>
+Recorded Test Passes
 </td>
 <td align="center" width="25%">
+<img src="https://img.shields.io/badge/API-8B5CF6?style=flat-square" alt="API" />
 <h2>21</h2>
-<strong>Documented API Paths</strong>
+Documented API Paths
 </td>
 <td align="center" width="25%">
+<img src="https://img.shields.io/badge/QUALITY-8B5CF6?style=flat-square" alt="Quality" />
 <h2>4</h2>
-<strong>CI Quality Gates</strong>
+CI Quality Gates
 </td>
 </tr>
 </table>
 
-</div>
-
 | Project Identity | Details |
-|:---|:---|
+| :---: | :---: |
 | Project | SYNAPSE |
-| Development Team | HR-Presents |
+| Development team | HR-Presents |
 | Category | Adaptive Educational Intelligence |
 | Event | ConstructEd 2026 |
-| Current Release | v0.1.0 |
+| Official release | v0.1.0 |
 | Architecture | Modular, local-first |
 | Intelligence | Deterministic educational engines + local AI |
 | Distribution | Open-source software |
-| License | Apache License 2.0 |
+| Source license | Apache License 2.0 |
 
-*Engineering figures reflect release-development verification.
-They do not represent independent measurements of student
-learning effectiveness.*
+*Engineering figures reflect recorded release-development verification, not independent measurements of student learning effectiveness.*
+
+</div>
 
 ---
 
+<div align="center">
+
 ## The Educational Challenge
 
-Conventional learning platforms often deliver identical content
-to learners with different backgrounds, abilities and levels
-of understanding.
+Conventional learning platforms often deliver identical content to learners with different backgrounds, abilities and levels of understanding.
 
-General-purpose AI assistants provide flexible explanations,
-but may lack a persistent representation of prerequisite
-knowledge and demonstrated mastery.
+General-purpose AI assistants provide flexible explanations, but may lack persistent representations of prerequisite knowledge and demonstrated mastery.
 
-SYNAPSE addresses these challenges through a connected
-educational intelligence architecture.
+SYNAPSE addresses these challenges through a connected educational intelligence architecture.
 
 | Conventional Approach | SYNAPSE Approach |
-|:---|:---|
+| :---: | :---: |
 | Fixed learning sequence | Adaptive learning roadmap |
 | Generic explanations | Context-aware tutoring |
 | Correct or incorrect answers | Structured misconception analysis |
@@ -133,132 +123,98 @@ educational intelligence architecture.
 | AI-dependent evaluation | Deterministic mastery verification |
 | Cloud-dependent tutoring | Supported local inference |
 
+</div>
+
 ---
+
+<div align="center">
 
 ## Core Capabilities
 
 <table>
 <tr>
-<td width="50%" valign="top">
-
-### Diagnostic Intelligence
-
-Establishes existing subject knowledge through structured
-assessments and identifies concepts requiring further study.
-
+<td align="center" valign="top" width="50%">
+<h3>Diagnostic Intelligence</h3>
+Establishes existing subject knowledge through structured assessments and identifies concepts requiring further study.
 </td>
-<td width="50%" valign="top">
-
-### Misconception Analysis
-
-Connects incorrect responses to mapped misunderstandings,
-helping identify why a learner may struggle with a concept.
-
+<td align="center" valign="top" width="50%">
+<h3>Misconception Analysis</h3>
+Connects incorrect responses to mapped misunderstandings and helps identify gaps in conceptual understanding.
 </td>
 </tr>
 <tr>
-<td valign="top">
-
-### Adaptive Knowledge Graph
-
-Represents concepts through prerequisite relationships,
-supporting dependency-aware learning and progress visualization.
-
+<td align="center" valign="top" width="50%">
+<h3>Adaptive Knowledge Graph</h3>
+Represents concepts through prerequisite relationships, supporting dependency-aware learning and progress visualization.
 </td>
-<td valign="top">
-
-### Personalized Roadmaps
-
-Constructs learning sequences according to diagnostic results,
-prerequisites and demonstrated mastery.
-
+<td align="center" valign="top" width="50%">
+<h3>Personalized Roadmaps</h3>
+Constructs learning sequences based on diagnostic evidence, prerequisites and demonstrated mastery.
 </td>
 </tr>
 <tr>
-<td valign="top">
-
-### Contextual AI Tutoring
-
-Combines structured educational content with local
-language-model explanations through Ollama and Qwen.
-
+<td align="center" valign="top" width="50%">
+<h3>Contextual AI Tutoring</h3>
+Combines structured educational content with optional local language-model explanations through Ollama and Qwen.
 </td>
-<td valign="top">
-
-### Mastery Verification
-
-Evaluates understanding through deterministic assessment
-logic rather than unrestricted AI judgment.
-
+<td align="center" valign="top" width="50%">
+<h3>Mastery Verification</h3>
+Evaluates understanding through deterministic assessment logic rather than unrestricted AI judgment.
 </td>
 </tr>
 <tr>
-<td valign="top">
-
-### Persistent Learning
-
-Preserves subject progress, diagnostic answers and mastery
-attempts across application restarts and subject switching.
-
+<td align="center" valign="top" width="50%">
+<h3>Persistent Learning</h3>
+Preserves supported learner progress, diagnostic answers and mastery attempts across learning sessions.
 </td>
-<td valign="top">
-
-### Revision & Retention
-
-Schedules opportunities to revisit previously mastered
-concepts and reinforce understanding over time.
-
+<td align="center" valign="top" width="50%">
+<h3>Revision &amp; Retention</h3>
+Schedules opportunities to revisit mastered concepts and reinforce understanding over time.
 </td>
 </tr>
 </table>
 
+</div>
+
 ---
+
+<div align="center">
 
 ## Learning Intelligence Lifecycle
 
-<div align="center">
-
-<img src="docs/readme-assets/learning-cycle.svg"
-     alt="SYNAPSE adaptive educational intelligence lifecycle"
-     width="100%" />
-
-</div>
-
-<br />
+<img src="docs/readme-assets/learning-cycle.svg" width="100%" alt="SYNAPSE adaptive educational intelligence lifecycle" />
 
 | Stage | Process | Educational Purpose |
-|:---:|:---|:---|
-| 01 | **Diagnose** | Establish existing understanding |
-| 02 | **Identify** | Detect knowledge gaps and misconceptions |
-| 03 | **Plan** | Construct a personalized learning pathway |
-| 04 | **Learn** | Deliver structured lessons and contextual tutoring |
-| 05 | **Verify** | Assess demonstrated understanding |
-| 06 | **Reinforce** | Preserve progress and schedule revision |
+| :---: | :---: | :---: |
+| 01 | Diagnose | Establish existing understanding |
+| 02 | Identify | Detect knowledge gaps and misconceptions |
+| 03 | Plan | Construct a personalized learning pathway |
+| 04 | Learn | Deliver structured lessons and contextual tutoring |
+| 05 | Verify | Assess demonstrated understanding |
+| 06 | Reinforce | Preserve progress and schedule revision |
 
 The lifecycle is continuous rather than strictly linear.
-Assessment results and mastery records inform subsequent
-learning decisions.
+Assessment results and mastery records inform subsequent learning decisions.
+
+[Explore the Learning Model](docs/LEARNING_MODEL.md)
+
+</div>
 
 ---
 
-## System Architecture
-
 <div align="center">
 
-<img src="docs/readme-assets/architecture.svg"
-     alt="SYNAPSE modular full-stack system architecture"
-     width="100%" />
+## System Architecture
 
-</div>
+SYNAPSE separates the application interface, educational decision-making,
+AI inference and persistent storage into distinct architectural responsibilities.
 
-SYNAPSE separates the application interface, educational
-decision-making, AI inference and persistent storage into
-distinct architectural responsibilities.
+<img src="docs/readme-assets/architecture.svg" width="100%" alt="SYNAPSE modular full-stack system architecture" />
 
 ### Architectural Layers
 
 | Layer | Responsibility | Implementation |
-|:---|:---|:---|
+| :---: | :---: | :---: |
 | Presentation | Learning workspace and visualization | React, TypeScript |
 | Communication | Typed application interfaces | REST, FastAPI |
 | Educational Intelligence | Diagnostics and adaptive reasoning | Python |
@@ -270,24 +226,53 @@ distinct architectural responsibilities.
 
 ### Architectural Principles
 
-- Separation of educational logic from AI-generated content.
-- Explicit prerequisite relationships between concepts.
-- Deterministic assessment and mastery decisions.
-- Persistent, subject-specific learner state.
-- Local-first inference and storage.
-- Typed interfaces between application components.
-- Graceful fallback when local AI is unavailable.
-- Testable and modular engineering.
+<table>
+<tr>
+<td width="50%" align="center">
+<strong>Modular Engineering</strong><br />
+Independent, testable architectural responsibilities.
+</td>
+<td width="50%" align="center">
+<strong>Educational Integrity</strong><br />
+Explicit prerequisites and assessment-based mastery.
+</td>
+</tr>
+<tr>
+<td width="50%" align="center">
+<strong>Local-First Operation</strong><br />
+Supported local inference and persistent learner storage.
+</td>
+<td width="50%" align="center">
+<strong>Resilient Learning</strong><br />
+Curated fallback when local AI is unavailable.
+</td>
+</tr>
+<tr>
+<td width="50%" align="center">
+<strong>Typed Communication</strong><br />
+Structured interfaces and validated application data.
+</td>
+<td width="50%" align="center">
+<strong>Learning Continuity</strong><br />
+Persistent, subject-specific educational state.
+</td>
+</tr>
+</table>
+
+[Read the Architecture Documentation](ARCHITECTURE.md)
+
+</div>
 
 ---
 
+<div align="center">
+
 ## Educational Intelligence Engines
 
-SYNAPSE combines multiple educational capabilities into a
-coordinated learning system.
+SYNAPSE combines multiple educational capabilities into a coordinated learning system.
 
 | Intelligence Component | Function |
-|:---|:---|
+| :---: | :---: |
 | Diagnostic Assessment | Evaluates existing knowledge |
 | Misconception Analysis | Identifies mapped misunderstandings |
 | Prerequisite Reasoning | Resolves concept dependencies |
@@ -299,116 +284,103 @@ coordinated learning system.
 
 ### Deterministic Intelligence + Generative AI
 
-SYNAPSE deliberately separates educational decisions from
-generative assistance.
+SYNAPSE deliberately separates educational decisions from generative assistance.
 
 <table>
 <tr>
-<td width="50%" valign="top">
-
-#### Deterministic Intelligence
-
-- Diagnostic scoring
-- Prerequisite validation
-- Learning-path generation
-- Mastery decisions
-- Progress calculations
-- Revision scheduling
-
+<th width="50%" align="center">Deterministic Intelligence</th>
+<th width="50%" align="center">Generative Intelligence</th>
+</tr>
+<tr>
+<td align="center" valign="top">
+Diagnostic scoring<br />
+Prerequisite validation<br />
+Learning-path generation<br />
+Mastery decisions<br />
+Progress calculations<br />
+Revision scheduling
 </td>
-<td width="50%" valign="top">
-
-#### Generative Intelligence
-
-- Contextual explanations
-- Alternative explanations
-- Educational examples
-- Concept clarification
-- Learning assistance
-
+<td align="center" valign="top">
+Contextual explanations<br />
+Alternative explanations<br />
+Educational examples<br />
+Concept clarification<br />
+Learning assistance
 </td>
 </tr>
 </table>
 
-> [!IMPORTANT]
-> AI-generated explanations cannot independently grant
-> verified mastery. Mastery decisions remain governed by
-> structured assessment logic.
+<strong>AI-generated explanations cannot independently grant verified mastery.</strong>
+
+Mastery decisions remain governed by structured assessment logic.
+
+</div>
 
 ---
+
+<div align="center">
 
 ## Subject Coverage
 
-SYNAPSE provides structured curriculum content across
-**20 learning subjects**.
+SYNAPSE provides structured curriculum content across **20 learning subjects**.
 
 <table>
 <tr>
-<td width="50%" valign="top">
-
-### Computing & Engineering
-
-- Linux
-- Networking
-- Programming
-- Data Structures
-- Algorithms
-- Cloud Computing
-- Docker
-- CI/CD
-
+<td width="50%" align="center" valign="top">
+<h3>Computing &amp; Engineering</h3>
+Linux Fundamentals<br />
+Networking Fundamentals<br />
+Programming<br />
+Data Structures<br />
+Algorithms<br />
+Cloud Computing<br />
+Docker<br />
+CI/CD
 </td>
-<td width="50%" valign="top">
-
-### AI & Cybersecurity
-
-- Artificial Intelligence
-- Machine Learning
-- Cybersecurity
-- Network Security
-
+<td width="50%" align="center" valign="top">
+<h3>AI &amp; Cybersecurity</h3>
+AI Fundamentals<br />
+Machine Learning<br />
+Security Fundamentals<br />
+Network Security
 </td>
 </tr>
 <tr>
-<td valign="top">
-
-### Mathematics & Science
-
-- Algebra
-- Geometry
-- Statistics
-- Physics
-- Chemistry
-- Biology
-
+<td width="50%" align="center" valign="top">
+<h3>Mathematics &amp; Science</h3>
+Algebra<br />
+Geometry<br />
+Statistics<br />
+Physics<br />
+Chemistry<br />
+Biology
 </td>
-<td valign="top">
-
-### Business & Economics
-
-- Economics
-- Business
-
+<td width="50%" align="center" valign="top">
+<h3>Business &amp; Economics</h3>
+Economics<br />
+Business Fundamentals
 </td>
 </tr>
 </table>
 
-Curriculum content incorporates concepts, prerequisite
-relationships, diagnostic questions, learning materials,
-misconception mappings and mastery assessments.
+Curriculum content incorporates concepts, prerequisite relationships,
+diagnostic questions, learning materials, misconception mappings
+and mastery assessments.
 
-Independent curriculum accuracy review remains a future
-validation priority.
+*Independent curriculum accuracy review remains a future validation priority.*
+
+</div>
 
 ---
 
+<div align="center">
+
 ## Application Experience
 
-The learning workspace brings educational intelligence and
-interactive learning tools into a unified application.
+The learning workspace combines educational intelligence and interactive learning tools into a unified application.
 
 | Workspace | Purpose |
-|:---|:---|
+| :---: | :---: |
 | Learner Dashboard | View progress and resume learning |
 | Subject Library | Explore available learning domains |
 | Diagnostic Workspace | Establish existing understanding |
@@ -423,104 +395,107 @@ interactive learning tools into a unified application.
 
 ### Learning Continuity
 
-SYNAPSE is designed around a fundamental product requirement:
+**Learners should not have to restart their educational journey after refreshing the application, restarting the system or switching subjects.**
 
-**Learners should not have to restart their educational journey
-after refreshing the application, restarting the system or
-switching subjects.**
+SYNAPSE preserves supported learning state and provides recovery mechanisms for ongoing learning activities.
 
-The application preserves supported learning state and
-provides recovery mechanisms for ongoing learning activities.
+</div>
 
 ---
 
+<div align="center">
+
 ## Local Artificial Intelligence
 
-SYNAPSE integrates local language models through Ollama,
-allowing supported AI tutoring operations to run without
-mandatory paid cloud inference.
+SYNAPSE integrates local language models through Ollama, allowing supported AI tutoring operations to run without mandatory paid cloud inference.
+
+<img src="https://img.shields.io/badge/Ollama-Local_Inference-8B5CF6?style=for-the-badge" alt="Ollama local inference" />
+<img src="https://img.shields.io/badge/Qwen-3.5-64748B?style=for-the-badge" alt="Qwen 3.5" />
 
 ### Supported Inference Configurations
 
 | Configuration | Purpose |
-|:---|:---|
+| :---: | :---: |
 | Qwen 3.5 2B | Lower-resource local AI tutoring |
 | Qwen 3.5 4B | Higher-capacity local AI tutoring |
-| Curated Mode | Structured learning without model inference |
+| Curated Tutor | Structured learning without model inference |
 
 ### Inference Architecture
 
 ```mermaid
-flowchart LR
-    A[Learner Request] --> B[Educational Context]
-    B --> C{Local AI Available?}
-    C -->|Yes| D[Ollama / Qwen]
-    C -->|No| E[Curated Learning Content]
-    D --> F[Tutor Response]
+flowchart TD
+    A["Learner Request"] --> B["Educational Context"]
+    B --> C{"Local AI Available?"}
+    C -->|Yes| D["Ollama / Qwen"]
+    C -->|No| E["Curated Learning Content"]
+    D --> F["Tutor Response"]
     E --> F
-    F --> G[Learning Workspace]
+    F --> G["Learning Workspace"]
+
+    classDef lavender fill:#8B5CF6,stroke:#C4B5FD,color:#FFFFFF
+    classDef slate fill:#334155,stroke:#64748B,color:#FFFFFF
+    class A,B,F,G lavender
+    class C,D,E slate
 ```
 
-The AI tutoring layer uses structured educational context
-to support explanations while maintaining separation from
-mastery verification.
+The AI tutoring layer uses structured educational context to support explanations while maintaining separation from mastery verification.
 
-Model performance depends on hardware, model availability
-and runtime configuration.
+Model performance depends on hardware, model availability and runtime configuration.
 
-> [!NOTE]
-> Ollama is optional for the curated learning experience.
-> Local AI models must be obtained separately.
-
----
-
-## Technology Stack
-
-<div align="center">
-
-### Backend & Intelligence
-
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
-![Pydantic](https://img.shields.io/badge/Pydantic-E92063?style=for-the-badge)
-![NetworkX](https://img.shields.io/badge/NetworkX-475569?style=for-the-badge)
-![Ollama](https://img.shields.io/badge/Ollama-181717?style=for-the-badge)
-![Qwen](https://img.shields.io/badge/Qwen-8B5CF6?style=for-the-badge)
-
-### Frontend & Experience
-
-![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
-![Radix UI](https://img.shields.io/badge/Radix_UI-181717?style=for-the-badge)
-![React Flow](https://img.shields.io/badge/React_Flow-8B5CF6?style=for-the-badge)
-
-### Data & Infrastructure
-
-![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
-![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-64748B?style=for-the-badge)
-![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
-
-### Verification & Distribution
-
-![Pytest](https://img.shields.io/badge/Pytest-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white)
-![Vitest](https://img.shields.io/badge/Vitest-475569?style=for-the-badge&logo=vitest&logoColor=white)
-![Playwright](https://img.shields.io/badge/Playwright-475569?style=for-the-badge)
-![Ruff](https://img.shields.io/badge/Ruff-8B5CF6?style=for-the-badge)
-![PyInstaller](https://img.shields.io/badge/PyInstaller-475569?style=for-the-badge)
-![NSIS](https://img.shields.io/badge/NSIS-475569?style=for-the-badge)
+**Ollama is optional. Local AI models must be obtained separately.**
 
 </div>
 
+---
+
+<div align="center">
+
+## Technology Stack
+
+### Backend & Intelligence
+
+<img src="https://img.shields.io/badge/Python-8B5CF6?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
+<img src="https://img.shields.io/badge/FastAPI-475569?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" />
+<img src="https://img.shields.io/badge/Pydantic-8B5CF6?style=for-the-badge" alt="Pydantic" />
+<img src="https://img.shields.io/badge/NetworkX-475569?style=for-the-badge" alt="NetworkX" />
+
+<img src="https://img.shields.io/badge/Ollama-475569?style=for-the-badge" alt="Ollama" />
+<img src="https://img.shields.io/badge/Qwen-8B5CF6?style=for-the-badge" alt="Qwen" />
+
+### Frontend & Experience
+
+<img src="https://img.shields.io/badge/React-8B5CF6?style=for-the-badge&logo=react&logoColor=white" alt="React" />
+<img src="https://img.shields.io/badge/TypeScript-475569?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
+<img src="https://img.shields.io/badge/Vite-8B5CF6?style=for-the-badge&logo=vite&logoColor=white" alt="Vite" />
+
+<img src="https://img.shields.io/badge/Tailwind_CSS-475569?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
+<img src="https://img.shields.io/badge/Radix_UI-8B5CF6?style=for-the-badge" alt="Radix UI" />
+<img src="https://img.shields.io/badge/React_Flow-475569?style=for-the-badge" alt="React Flow" />
+
+### Data & Infrastructure
+
+<img src="https://img.shields.io/badge/SQLite-8B5CF6?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite" />
+<img src="https://img.shields.io/badge/SQLAlchemy-475569?style=for-the-badge" alt="SQLAlchemy" />
+<img src="https://img.shields.io/badge/Git-8B5CF6?style=for-the-badge&logo=git&logoColor=white" alt="Git" />
+<img src="https://img.shields.io/badge/GitHub_Actions-475569?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions" />
+
+### Verification & Distribution
+
+<img src="https://img.shields.io/badge/Pytest-8B5CF6?style=for-the-badge" alt="Pytest" />
+<img src="https://img.shields.io/badge/Vitest-475569?style=for-the-badge" alt="Vitest" />
+<img src="https://img.shields.io/badge/Playwright-8B5CF6?style=for-the-badge" alt="Playwright" />
+<img src="https://img.shields.io/badge/Ruff-475569?style=for-the-badge" alt="Ruff" />
+
+<img src="https://img.shields.io/badge/PyInstaller-475569?style=for-the-badge" alt="PyInstaller" />
+<img src="https://img.shields.io/badge/NSIS-8B5CF6?style=for-the-badge" alt="NSIS" />
+
 <details>
-<summary><strong>Detailed technology inventory</strong></summary>
+<summary><strong>View detailed technology inventory</strong></summary>
 
 <br />
 
 | Category | Technologies |
-|:---|:---|
+| :---: | :---: |
 | Backend Framework | FastAPI, Uvicorn |
 | Data Validation | Pydantic, Pydantic Settings |
 | Database | SQLite, SQLAlchemy, aiosqlite |
@@ -545,33 +520,65 @@ and runtime configuration.
 
 </details>
 
+</div>
+
 ---
+
+<div align="center">
 
 ## Data Persistence
 
-SYNAPSE uses SQLite-backed persistent storage to maintain
-learning continuity.
+SYNAPSE uses SQLite-backed persistent storage to maintain learning continuity.
 
-Supported persistent records include:
+<table>
+<tr>
+<td width="50%" align="center">
 
-- Subject-specific learning sessions.
-- Diagnostic answers and assessment results.
-- Learning roadmap progress.
-- Concept mastery.
-- Active mastery attempts.
-- Completed assessment history.
-- Revision schedules.
+**Learning State**
 
-Persistence was verified through dedicated restart and
-subject-switching acceptance scenarios.
+Subject-specific sessions<br />
+Diagnostic answers<br />
+Assessment results<br />
+Learning roadmap progress
 
-The backend maintains authoritative educational progress,
-while the frontend supports recovery of relevant learning
-interactions and drafts.
+</td>
+<td width="50%" align="center">
+
+**Mastery State**
+
+Verified concepts<br />
+Active mastery attempts<br />
+Completed assessment history<br />
+Revision schedules
+
+</td>
+</tr>
+</table>
+
+The backend maintains authoritative educational progress, while the frontend supports recovery of relevant learning interactions and drafts.
+
+### Recorded Persistence Verification
+
+| Verification | Result |
+| :---: | :---: |
+| Backend restart recovery | 2 subjects recovered |
+| Production learner-state comparison | 36 / 36 fields matched |
+| Completed mastery recovery | Verified |
+| Installer lifecycle data preservation | Verified |
+| SQLite database integrity | Passed |
+
+The verification results relate to the tested learner fixtures
+and release candidates.
+
+</div>
 
 ---
 
+<div align="center">
+
 ## Repository Structure
+
+</div>
 
 ```text
 SYNAPSE/
@@ -583,19 +590,24 @@ SYNAPSE/
 │   ├── app/                    # Educational intelligence and API
 │   ├── tests/                  # Backend verification
 │   ├── pyproject.toml          # Python project configuration
-│   └── requirements.lock.txt  # Locked Python dependencies
+│   └── requirements.lock.txt  # Locked dependencies
 │
 ├── frontend/
 │   ├── src/                    # Application interface
-│   ├── package.json            # Frontend dependencies
-│   └── vite.config.ts          # Build configuration
+│   ├── public/                 # Public assets and branding
+│   ├── e2e/                    # Browser regression tests
+│   ├── package.json
+│   └── vite.config.ts
 │
-├── desktop/                    # Desktop runtime
+├── desktop/                    # Desktop runtime and packaging
 ├── installer/                  # Installer engineering
 │
 ├── docs/
 │   ├── api/                    # OpenAPI specification
-│   └── readme-assets/          # Architecture illustrations
+│   ├── readme-assets/          # Architecture illustrations
+│   ├── release-hardening/      # Release hardening documentation
+│   ├── final-release313/       # Python 3.13 candidate evidence
+│   └── tools/                  # Documentation validation
 │
 ├── licenses/                   # Third-party license materials
 │
@@ -612,12 +624,14 @@ SYNAPSE/
 
 ---
 
+<div align="center">
+
 ## Getting Started
 
 ### System Requirements
 
 | Component | Requirement |
-|:---|:---|
+| :---: | :---: |
 | Git | Required |
 | Python | 3.12 recommended for source setup |
 | Node.js | 26.14.0 release-validation version |
@@ -626,19 +640,20 @@ SYNAPSE/
 | GPU | Optional for local inference |
 | Operating System | Windows was the primary validation environment |
 
-Hardware requirements vary according to the selected AI model
-and inference configuration.
+Hardware requirements vary according to the selected AI model and inference configuration.
+
+[Full Installation Guide](docs/INSTALLATION.md)
 
 ### Quick Start — Windows
 
-The following commands use Windows PowerShell and install
-the application from source.
+The following commands use Windows PowerShell to prepare and launch SYNAPSE from source.
+
+</div>
 
 #### 01 — Clone the repository
 
 ```powershell
 git clone https://github.com/HR-Presents/SYNAPSE.git
-
 Set-Location SYNAPSE
 ```
 
@@ -662,7 +677,6 @@ Set-Location ..
 Set-Location frontend
 
 npm.cmd ci
-
 npm.cmd run build
 
 Set-Location ..
@@ -670,23 +684,21 @@ Set-Location ..
 
 #### 04 — Configure local AI (optional)
 
-Install Ollama from its official website:
+Install Ollama from [ollama.com](https://ollama.com/).
 
-[ollama.com](https://ollama.com/)
-
-Download a supported model:
+Choose a supported model:
 
 ```powershell
 ollama pull qwen3.5:2b
 ```
 
-For the higher-capacity configuration:
+Or use the higher-capacity model:
 
 ```powershell
 ollama pull qwen3.5:4b
 ```
 
-Confirm available models:
+Confirm availability:
 
 ```powershell
 ollama list
@@ -704,18 +716,18 @@ Alternatively:
 .\Start-SYNAPSE.ps1
 ```
 
-The source runtime serves the application locally and
-opens the learning workspace.
+<div align="center">
+
+The source runtime serves the application locally and opens the learning workspace.
 
 ### Runtime Modes
+
+</div>
 
 <details>
 <summary><strong>Advanced runtime configuration</strong></summary>
 
-<br />
-
-Run these commands from the repository root after completing
-the backend and frontend setup.
+Run these commands from the repository root after completing setup.
 
 **Automatic configuration**
 
@@ -723,19 +735,19 @@ the backend and frontend setup.
 .\backend\.venv\Scripts\python.exe runtime.py --mode auto
 ```
 
-**Curated learning mode**
+**Lightweight configuration**
 
 ```powershell
 .\backend\.venv\Scripts\python.exe runtime.py --mode lite
 ```
 
-**Standard inference configuration**
+**Standard configuration**
 
 ```powershell
 .\backend\.venv\Scripts\python.exe runtime.py --mode standard
 ```
 
-**Performance inference configuration**
+**Performance configuration**
 
 ```powershell
 .\backend\.venv\Scripts\python.exe runtime.py --mode performance
@@ -747,17 +759,18 @@ the backend and frontend setup.
 .\backend\.venv\Scripts\python.exe runtime.py --inspect
 ```
 
-Model availability and hardware capabilities influence
-the selected inference configuration.
+Model availability and hardware capabilities influence the selected inference configuration.
 
 </details>
 
+<div align="center">
+
 ### Linux & macOS
+
+</div>
 
 <details>
 <summary><strong>Unix source setup</strong></summary>
-
-<br />
 
 A Unix-compatible launcher is included in the repository.
 
@@ -778,90 +791,91 @@ cd ..
 bash start-synapse.sh
 ```
 
-Compatible Python, Node.js and platform dependencies
-must be installed beforehand.
+Compatible Python, Node.js and platform dependencies must be installed beforehand.
 
 > [!NOTE]
-> Windows was the primary release-validation environment.
-> Equivalent Linux and macOS compatibility has not been
-> independently established.
+> Windows was the primary release-validation environment. Equivalent Linux and macOS compatibility has not been independently established.
 
 </details>
 
 ---
 
+<div align="center">
+
 ## API Architecture
 
-SYNAPSE provides a typed REST API through FastAPI.
-
-The API separates learning operations, educational intelligence,
-tutoring, assessment and persistent progress.
+SYNAPSE provides a typed REST API through FastAPI, separating learning operations, educational intelligence, tutoring, assessment and persistent progress.
 
 ### API Reference
 
 | Method | Endpoint | Purpose |
-|:---:|:---|:---|
+| :---: | :--- | :--- |
 | GET | `/api/v1/health` | Application health |
 | GET | `/api/v1/health/intelligence` | AI availability |
+| GET | `/api/v1/topics` | Available subjects |
+| GET | `/api/v1/topics/{topic_id}/lessons` | Subject lessons |
+| GET | `/api/v1/topics/{topic_id}/lessons/{concept_id}` | Concept lesson |
 | POST | `/api/v1/sessions` | Create learning session |
 | GET | `/api/v1/sessions/{session_id}` | Retrieve session |
 | POST | `/api/v1/diagnostics/start` | Start diagnostic |
 | POST | `/api/v1/diagnostics/answer` | Submit diagnostic answer |
 | GET | `/api/v1/diagnostics/{session_id}/results` | Retrieve results |
+| GET | `/api/v1/misconceptions/{session_id}` | Retrieve misconceptions |
 | GET | `/api/v1/learning-path/{session_id}` | Retrieve learning roadmap |
 | GET | `/api/v1/knowledge-graph/{session_id}` | Retrieve knowledge graph |
 | POST | `/api/v1/tutor/explain` | Request explanation |
-| GET | `/api/v1/progress/{session_id}` | Retrieve learner progress |
+| GET | `/api/v1/progress/{session_id}` | Retrieve progress |
 | POST | `/api/v1/mastery/start` | Start mastery assessment |
 | POST | `/api/v1/mastery/submit` | Submit mastery assessment |
 | POST | `/api/v1/mastery/retention/start` | Start retention assessment |
+| GET | `/api/v1/mastery/{session_id}/attempts/{attempt_id}` | Retrieve mastery attempt |
+| POST | `/api/v1/studio/ask` | Study Studio assistance |
+| POST | `/api/v1/studio/evaluation` | Study Studio evaluation |
 
-The table highlights selected endpoints. The complete
-OpenAPI specification documents 21 API paths.
+**21 documented API paths**
 
-[Explore the OpenAPI Specification](docs/api/openapi.json)
+<a href="docs/api/openapi.json"><img src="https://img.shields.io/badge/Explore_OpenAPI_Specification-8B5CF6?style=for-the-badge&logo=swagger&logoColor=white" alt="OpenAPI specification" /></a>
+
+[API Contract](API_CONTRACT.md)
+
+</div>
 
 ---
 
+<div align="center">
+
 ## Engineering Quality
 
-SYNAPSE incorporates automated verification across
-backend logic, frontend behavior, browser interactions,
-persistence and release engineering.
+SYNAPSE incorporates automated verification across backend logic, frontend behavior, browser interactions, persistence and release engineering.
 
-<div align="center">
+### Release-Development Test Results
 
 <table>
 <tr>
 <td width="33%" align="center">
-<h2>1,041</h2>
-<strong>Backend Tests</strong>
-<br />
-<img src="https://img.shields.io/badge/Result-Passed-238636" alt="Passed" />
+<h1>1,041</h1>
+<strong>Backend Tests</strong><br />
+<img src="https://img.shields.io/badge/Recorded-Passed-238636?style=flat-square" alt="Backend tests passed" />
 </td>
 <td width="33%" align="center">
-<h2>618</h2>
-<strong>Frontend Tests</strong>
-<br />
-<img src="https://img.shields.io/badge/Result-Passed-238636" alt="Passed" />
+<h1>618</h1>
+<strong>Frontend Tests</strong><br />
+<img src="https://img.shields.io/badge/Recorded-Passed-238636?style=flat-square" alt="Frontend tests passed" />
 </td>
 <td width="33%" align="center">
-<h2>30</h2>
-<strong>Browser Tests</strong>
-<br />
-<img src="https://img.shields.io/badge/Result-Passed-238636" alt="Passed" />
+<h1>30</h1>
+<strong>Browser Tests</strong><br />
+<img src="https://img.shields.io/badge/Recorded-Passed-238636?style=flat-square" alt="Browser tests passed" />
 </td>
 </tr>
 </table>
 
-**1,689 distinct automated tests passed during release validation.**
-
-</div>
+**1,689 recorded automated test passes across the three release-development suites.**
 
 ### Verification Matrix
 
 | Verification Area | Recorded Release Result |
-|:---|:---:|
+| :---: | :---: |
 | Backend automated tests | 1,041 / 1,041 |
 | Frontend automated tests | 618 / 618 |
 | Development browser tests | 30 / 30 |
@@ -872,52 +886,59 @@ persistence and release engineering.
 | Frontend linting | Passed |
 | Production frontend build | Passed |
 | Source secret scanning | Passed |
-| Documentation validation | Passed |
+| Release documentation validation | Passed |
 | Persistent progress recovery | Verified |
 | Local AI integration | Verified |
 | Private installer lifecycle | Verified |
 
-Production-compatible browser tests overlap with the
-development browser suite and are not counted as
-additional distinct tests.
+Production-compatible browser tests overlap with the development browser suite and are not counted as additional tests.
 
-Private installer lifecycle verification does not constitute
-public distribution clearance.
+Private installer lifecycle verification does not constitute public distribution clearance.
 
 ### Continuous Integration
 
-The GitHub Actions quality workflow includes four principal
-verification jobs.
+<table>
+<tr>
+<td width="50%" align="center" valign="top">
+<h3>Backend</h3>
+Dependencies, linting, formatting and automated tests
+</td>
+<td width="50%" align="center" valign="top">
+<h3>Frontend</h3>
+Type checking, linting, tests and production build
+</td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top">
+<h3>Documentation</h3>
+Documentation structure and OpenAPI validation
+</td>
+<td width="50%" align="center" valign="top">
+<h3>Dependencies</h3>
+Python and npm vulnerability auditing
+</td>
+</tr>
+</table>
 
-| Quality Gate | Verification |
-|:---|:---|
-| Backend | Dependencies, linting, formatting and automated tests |
-| Frontend | Type checking, linting, tests and production build |
-| Documentation | Documentation structure and API specification |
-| Dependencies | Python and npm security auditing |
+<a href="https://github.com/HR-Presents/SYNAPSE/actions/runs/52085004058"><img src="https://img.shields.io/badge/v0.1.0_Release_CI-4%2F4_Passed-238636?style=for-the-badge" alt="Original release CI results" /></a>
 
-<div align="center">
+<a href="https://github.com/HR-Presents/SYNAPSE/actions/workflows/synapse-quality.yml"><img src="https://img.shields.io/badge/View_Latest_Quality_Workflow-8B5CF6?style=for-the-badge&logo=githubactions&logoColor=white" alt="Latest quality workflow" /></a>
 
-[![View Quality Workflow](https://img.shields.io/badge/View_Quality_Workflow-475569?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/HR-Presents/SYNAPSE/actions/workflows/synapse-quality.yml)
-
-</div>
+Historical release verification and the latest branch workflow status are separate results.
 
 ### Run Verification Locally
 
+</div>
+
 <details>
 <summary><strong>Backend verification</strong></summary>
-
-<br />
 
 ```powershell
 Set-Location backend
 
 .\.venv\Scripts\python.exe -m pip check
-
 .\.venv\Scripts\python.exe -m ruff check app tests
-
 .\.venv\Scripts\python.exe -m ruff format --check app tests
-
 .\.venv\Scripts\python.exe -m pytest
 
 Set-Location ..
@@ -928,17 +949,12 @@ Set-Location ..
 <details>
 <summary><strong>Frontend verification</strong></summary>
 
-<br />
-
 ```powershell
 Set-Location frontend
 
 npm.cmd run typecheck
-
 npm.cmd run lint
-
 npm.cmd test
-
 npm.cmd run build
 
 Set-Location ..
@@ -947,44 +963,56 @@ Set-Location ..
 </details>
 
 <details>
-<summary><strong>Dependency security auditing</strong></summary>
+<summary><strong>Documentation verification</strong></summary>
 
-<br />
+From the repository root:
+
+```powershell
+.\backend\.venv\Scripts\python.exe docs/tools/validate_docs.py
+```
+
+</details>
+
+<details>
+<summary><strong>Dependency security auditing</strong></summary>
 
 Frontend dependency audit:
 
 ```powershell
 Set-Location frontend
-
 npm.cmd audit --omit=dev
-
 Set-Location ..
 ```
 
-Python dependency audit requires pip-audit to be
-installed in an appropriate auditing environment.
+Python dependency audit, using pip-audit installed in an appropriate auditing environment:
 
 ```powershell
 pip-audit -r backend/requirements.lock.txt
 ```
 
-Audit findings may change as new vulnerability
-information becomes available.
+Audit findings may change as new vulnerability information becomes available.
 
 </details>
 
+<div align="center">
+
+[Testing Documentation](docs/TESTING.md) &nbsp;·&nbsp;
+[Audit Evidence](docs/AUDIT_EVIDENCE.md)
+
+</div>
+
 ---
+
+<div align="center">
 
 ## Security & Privacy
 
-SYNAPSE adopts a local-first architectural approach,
-reducing dependence on external inference services and
-remote learner-data storage.
+SYNAPSE adopts a local-first architectural approach, reducing dependence on external inference services and remote learner-data storage.
 
 ### Security-Oriented Design
 
 | Area | Approach |
-|:---|:---|
+| :---: | :---: |
 | AI Inference | Supported local execution through Ollama |
 | Learner Storage | Local SQLite database |
 | Application Serving | Loopback runtime in validated configurations |
@@ -992,63 +1020,111 @@ remote learner-data storage.
 | Educational Decisions | Deterministic mastery logic |
 | Source Security | Secret scanning |
 | Dependencies | Security auditing |
-| Redistribution | Third-party license documentation |
+| Redistribution | Third-party licensing documentation |
 
 ### Trust Boundaries
 
-- AI-generated explanations are not treated as verified mastery.
-- Educational progress is maintained through structured records.
-- Local AI availability is not required for curated learning.
-- Security findings are specific to audited dependency versions.
-- Desktop distribution requires separate runtime and licensing review.
+AI-generated explanations are not treated as verified mastery.
 
-> [!IMPORTANT]
-> Local-first architecture does not eliminate all security
-> or privacy risks. SYNAPSE does not claim formal security
-> certification or universal vulnerability-free operation.
+Educational progress is maintained through structured records.
+
+Local AI availability is not required for curated learning.
+
+Security findings are specific to audited dependency versions.
+
+Desktop distribution requires separate runtime and licensing review.
+
+**Local-first architecture does not eliminate all security or privacy risks.**
+
+SYNAPSE does not claim formal security certification or universal vulnerability-free operation.
+
+### Windows Distribution Requirements
+
+| Requirement | Status |
+| :---: | :---: |
+| Private installer acceptance | Verified |
+| Learner data preservation | Verified |
+| Native runtime security review | Further work required |
+| LGPL and MPL distribution obligations | Further review required |
+| Modified-library rebuild verification | Further evidence required |
+| Public binary redistribution clearance | Pending |
+| Code signing | Pending |
+| Independent clean-machine validation | Pending |
+
+[Security Policy](SECURITY.md) &nbsp;·&nbsp;
+[Privacy Documentation](docs/PRIVACY.md) &nbsp;·&nbsp;
+[Native Security Assessment](docs/final-release313/SECURITY.md)
+
+</div>
 
 ---
-
-## Documentation
-
-| Resource | Description |
-|:---|:---|
-| [Documentation Directory](docs/) | Technical and engineering documentation |
-| [OpenAPI Specification](docs/api/openapi.json) | Complete documented API contract |
-| [System Architecture](docs/readme-assets/architecture.svg) | Architectural overview |
-| [Learning Lifecycle](docs/readme-assets/learning-cycle.svg) | Educational intelligence workflow |
-| [Quality Workflows](https://github.com/HR-Presents/SYNAPSE/actions) | Continuous integration results |
-| [Official Releases](https://github.com/HR-Presents/SYNAPSE/releases) | Published versions |
-| [Source License](LICENSE) | Apache 2.0 licensing terms |
-| [Copyright Notices](NOTICE) | Project attribution |
-| [Third-Party Notices](THIRD_PARTY_NOTICES.md) | Dependency attribution and licensing |
-| [License Materials](licenses/) | Third-party license records |
-
----
-
-## Official Release
 
 <div align="center">
 
-### SYNAPSE v0.1.0
+## Documentation
+
+### Project & Architecture
+
+| Resource | Description |
+| :---: | :---: |
+| [Project Specification](PROJECT_SPEC.md) | Product scope and objectives |
+| [Architecture](ARCHITECTURE.md) | System design and responsibilities |
+| [Learning Model](docs/LEARNING_MODEL.md) | Educational intelligence workflow |
+| [API Contract](API_CONTRACT.md) | Interface and integration contract |
+| [OpenAPI](docs/api/openapi.json) | Machine-readable API specification |
+
+### Engineering & Operations
+
+| Resource | Description |
+| :---: | :---: |
+| [Installation](docs/INSTALLATION.md) | Setup and runtime instructions |
+| [Testing](docs/TESTING.md) | Verification procedures |
+| [Audit Evidence](docs/AUDIT_EVIDENCE.md) | Recorded engineering evidence |
+| [Quality Workflows](https://github.com/HR-Presents/SYNAPSE/actions) | Continuous integration |
+| [Release Engineering](docs/RELEASE.md) | Release requirements |
+| [Changelog](CHANGELOG.md) | Version history |
+| [Project Progress](PROGRESS.md) | Development progress |
+| [Project Tasks](TASKS.md) | Engineering tasks |
+
+### Security & Compliance
+
+| Resource | Description |
+| :---: | :---: |
+| [Security Policy](SECURITY.md) | Security reporting and limitations |
+| [Privacy](docs/PRIVACY.md) | Learner-data considerations |
+| [Third-Party Compliance](docs/THIRD_PARTY_COMPLIANCE.md) | Dependency obligations |
+| [Rebuild Compliance](docs/REBUILD_COMPLIANCE.md) | Rebuild considerations |
+| [Python 3.13 Acceptance](docs/final-release313/ACCEPTANCE.md) | Private candidate verification |
+| [Source and Rebuild](docs/final-release313/SOURCE-AND-REBUILD.md) | Corresponding-source requirements |
+| [Native Security](docs/final-release313/SECURITY.md) | Candidate security assessment |
+| [License Materials](licenses/) | Third-party license records |
+| [Third-Party Notices](THIRD_PARTY_NOTICES.md) | Dependency attribution |
+
+</div>
+
+---
+
+<div align="center">
+
+## Official Release
+
+<img src="frontend/public/synapse.svg" width="85" alt="SYNAPSE release logo" />
+
+<h2>SYNAPSE v0.1.0</h2>
 
 **Official Open-Source Release**
 
 December 27, 2026
 
-<br />
+<a href="https://github.com/HR-Presents/SYNAPSE/releases/tag/v0.1.0"><img src="https://img.shields.io/badge/View_Official_Release-8B5CF6?style=for-the-badge&logo=github&logoColor=white" alt="View official release" /></a>
 
-[![View Release](https://img.shields.io/badge/View_Official_Release-8B5CF6?style=for-the-badge&logo=github&logoColor=white)](https://github.com/HR-Presents/SYNAPSE/releases/tag/v0.1.0)
-
-[![Download ZIP](https://img.shields.io/badge/Download_Source_ZIP-475569?style=for-the-badge&logo=github&logoColor=white)](https://github.com/HR-Presents/SYNAPSE/archive/refs/tags/v0.1.0.zip)
-[![Download TAR](https://img.shields.io/badge/Download_Source_TAR.GZ-475569?style=for-the-badge)](https://github.com/HR-Presents/SYNAPSE/archive/refs/tags/v0.1.0.tar.gz)
-
-</div>
+<a href="https://github.com/HR-Presents/SYNAPSE/archive/refs/tags/v0.1.0.zip"><img src="https://img.shields.io/badge/Download_Source_ZIP-475569?style=for-the-badge" alt="Download source ZIP" /></a>
+<a href="https://github.com/HR-Presents/SYNAPSE/archive/refs/tags/v0.1.0.tar.gz"><img src="https://img.shields.io/badge/Download_Source_TAR.GZ-475569?style=for-the-badge" alt="Download source TAR.GZ" /></a>
 
 ### Distribution Status
 
 | Component | Status |
-|:---|:---|
+| :---: | :---: |
 | Public source code | Published |
 | Official version tag | Published |
 | Technical documentation | Available |
@@ -1061,21 +1137,28 @@ December 27, 2026
 
 The official release is distributed as source code.
 
-Windows desktop packaging has undergone private acceptance
-testing. Public executable and installer distribution
-remain subject to additional security and licensing review.
+Windows desktop packaging has undergone private acceptance testing.
+Public executable and installer distribution remain subject to additional security and licensing review.
+
+**Source release identity**
+
+`c24e4199669aea9cf914a173049c55e0ea9ac645`
+
+[View Original Release Commit](https://github.com/HR-Presents/SYNAPSE/commit/c24e4199669aea9cf914a173049c55e0ea9ac645)
+
+</div>
 
 ---
 
+<div align="center">
+
 ## Development Outlook
 
-SYNAPSE represents an early-stage educational intelligence
-platform with an implemented and tested engineering foundation.
-
-Further development and validation priorities include:
+SYNAPSE represents an early-stage educational intelligence platform
+with an implemented and tested engineering foundation.
 
 | Area | Future Direction |
-|:---|:---|
+| :---: | :---: |
 | Educational Content | Independent curriculum accuracy review |
 | Learning Effectiveness | Student-centered evaluation studies |
 | Accessibility | Broader accessibility validation |
@@ -1087,105 +1170,76 @@ Further development and validation priorities include:
 These priorities represent future validation opportunities,
 not completed capabilities or guaranteed delivery commitments.
 
----
+</div>
 
-## Development Team
+---
 
 <div align="center">
 
-### HR-Presents
+## Development Team
+
+<h1>HR-Presents</h1>
 
 **Independent Software Engineering & AI Development Team**
 
 *Shared vision. Complementary expertise. Collaborative engineering.*
 
-[![GitHub](https://img.shields.io/badge/Explore_HR--Presents-181717?style=for-the-badge&logo=github)](https://github.com/HR-Presents)
+<a href="https://github.com/HR-Presents"><img src="https://img.shields.io/badge/Explore_HR--Presents-8B5CF6?style=for-the-badge&logo=github&logoColor=white" alt="HR-Presents GitHub" /></a>
 
-</div>
+HR-Presents is an independent development team working across artificial intelligence, software engineering, intelligent automation,
+cybersecurity, infrastructure and research-driven technology solutions.
 
-HR-Presents is an independent development team working across
-artificial intelligence, software engineering, intelligent
-automation, cybersecurity, infrastructure and research-driven
-technology solutions.
-
-SYNAPSE was collaboratively designed, engineered, tested and
-delivered by two teammates with complementary engineering
-responsibilities.
-
-<br />
+SYNAPSE was collaboratively designed, engineered, tested and delivered by two teammates with complementary engineering responsibilities.
 
 <table>
 <tr>
-<td width="50%" align="center" valign="top">
-
-<img src="https://github.com/HaziqBinAfzal.png"
-     width="120"
-     alt="Haziq Afzal" />
-
+<td align="center" valign="top" width="50%">
+<br />
+<a href="https://github.com/HaziqBinAfzal">
+<img src="https://github.com/HaziqBinAfzal.png" width="120" height="120" alt="Haziq Afzal" />
+</a>
 <h3>Haziq Afzal</h3>
-
-<strong>Backend & AI Engineering</strong>
-
+<strong>Backend &amp; AI Engineering</strong>
+<br />
 <sub>HR-Presents · Teammate</sub>
-
 <br /><br />
-
 Backend Architecture<br />
 Artificial Intelligence<br />
 Educational Intelligence Engines<br />
 API Engineering<br />
 Data Persistence<br />
-Security & Release Engineering
-
-<br />
-
-<a href="https://github.com/HaziqBinAfzal">
-<img src="https://img.shields.io/badge/GitHub-HaziqBinAfzal-181717?style=flat-square&logo=github"
-     alt="Haziq's GitHub" />
-</a>
-
-</td>
-<td width="50%" align="center" valign="top">
-
-<img src="https://github.com/ruveeha33.png"
-     width="120"
-     alt="Ruveeha Ashfaq" />
-
-<h3>Ruveeha Ashfaq</h3>
-
-<strong>Frontend & Product Engineering</strong>
-
-<sub>HR-Presents · Teammate</sub>
-
+Security &amp; Release Engineering
 <br /><br />
-
+<a href="https://github.com/HaziqBinAfzal"><img src="https://img.shields.io/badge/GitHub-HaziqBinAfzal-8B5CF6?style=for-the-badge&logo=github&logoColor=white" alt="Haziq's GitHub profile" /></a>
+<br /><br />
+</td>
+<td align="center" valign="top" width="50%">
+<br />
+<a href="https://github.com/ruveeha33">
+<img src="https://github.com/ruveeha33.png" width="120" height="120" alt="Ruveeha Ashfaq" />
+</a>
+<h3>Ruveeha Ashfaq</h3>
+<strong>Frontend &amp; Product Engineering</strong>
+<br />
+<sub>HR-Presents · Teammate</sub>
+<br /><br />
 Frontend Architecture<br />
 Product Development<br />
 User Experience<br />
 Interactive Knowledge Graphs<br />
 Learning Interfaces<br />
-Visual & Interaction Design
-
-<br />
-
-<a href="https://github.com/ruveeha33">
-<img src="https://img.shields.io/badge/GitHub-ruveeha33-181717?style=flat-square&logo=github"
-     alt="Ruveeha's GitHub" />
-</a>
-
+Visual &amp; Interaction Design
+<br /><br />
+<a href="https://github.com/ruveeha33"><img src="https://img.shields.io/badge/GitHub-ruveeha33-8B5CF6?style=for-the-badge&logo=github&logoColor=white" alt="Ruveeha's GitHub profile" /></a>
+<br /><br />
 </td>
 </tr>
 </table>
 
-<br />
-
 ### Shared Engineering Responsibilities
 
-Both teammates contribute to technical research, system
-architecture, product strategy, quality assurance,
-documentation and collaborative project delivery.
-
-<div align="center">
+Both teammates contribute to technical research, system architecture,
+product strategy, quality assurance, documentation and collaborative project delivery.
 
 **Two teammates. One shared vision.**
 
@@ -1193,62 +1247,66 @@ documentation and collaborative project delivery.
 
 ---
 
+<div align="center">
+
 ## Contributing
 
-Constructive technical feedback, issue reports and
-open-source contributions are welcome.
+Constructive technical feedback, issue reports and open-source contributions are welcome.
 
-When proposing a change:
+| Step | Contribution Workflow |
+| :---: | :---: |
+| 01 | Open an issue describing the proposed improvement |
+| 02 | Create a dedicated development branch |
+| 03 | Preserve educational and architectural behavior |
+| 04 | Add or update relevant automated tests |
+| 05 | Validate the affected components |
+| 06 | Submit a documented pull request |
 
-1. Open an issue describing the proposed improvement.
-2. Create a dedicated development branch.
-3. Preserve established educational and architectural behavior.
-4. Add or update relevant automated tests.
-5. Validate the affected components.
-6. Submit a documented pull request.
+Educational content contributions should include appropriate references and accuracy verification.
 
-Educational content contributions should include appropriate
-references and accuracy verification.
+[Contribution Guidelines](CONTRIBUTING.md)
 
-[Open an Issue](https://github.com/HR-Presents/SYNAPSE/issues)
-&nbsp;·&nbsp;
-[View Pull Requests](https://github.com/HR-Presents/SYNAPSE/pulls)
+<a href="https://github.com/HR-Presents/SYNAPSE/issues"><img src="https://img.shields.io/badge/Open_an_Issue-8B5CF6?style=for-the-badge&logo=github&logoColor=white" alt="Open an issue" /></a>
+<a href="https://github.com/HR-Presents/SYNAPSE/pulls"><img src="https://img.shields.io/badge/Pull_Requests-475569?style=for-the-badge&logo=github&logoColor=white" alt="View pull requests" /></a>
 
----
-
-## License
-
-SYNAPSE is released under the **Apache License, Version 2.0**.
-
-Copyright © 2026 HR-Presents.
-
-Third-party libraries, fonts, dependencies and other materials
-remain subject to their respective licensing terms.
-
-Refer to the following resources for licensing information:
-
-- [LICENSE](LICENSE)
-- [NOTICE](NOTICE)
-- [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
-- [Third-Party License Materials](licenses/)
+</div>
 
 ---
 
 <div align="center">
 
-<br />
+## License
 
-# S Y N A P S E
+SYNAPSE project source code is released under the **Apache License, Version 2.0**.
+
+Copyright © 2026 HR-Presents.
+
+Third-party libraries, fonts, dependencies and other materials remain subject to their respective licensing terms.
+
+[LICENSE](LICENSE) &nbsp;·&nbsp;
+[NOTICE](NOTICE) &nbsp;·&nbsp;
+[Third-Party Notices](THIRD_PARTY_NOTICES.md) &nbsp;·&nbsp;
+[License Materials](licenses/)
+
+<img src="https://img.shields.io/badge/Source_License-Apache_2.0-8B5CF6?style=for-the-badge" alt="Apache License 2.0" />
+
+</div>
+
+---
+
+<div align="center">
+
+<img src="frontend/public/synapse.svg" width="76" alt="SYNAPSE logo" />
+
+<h2>S Y N A P S E</h2>
 
 **Beyond answers. Build understanding.**
 
 *Intelligence for understanding. Engineering for impact.*
 
-<br />
-
 Developed by
 
-### HR-Presents
+<h3>HR-Presents</h3>
 
 Independent Software Engineering & AI Development Team
 
@@ -1256,18 +1314,11 @@ Independent Software Engineering & AI Development Team
 
 ConstructEd 2026
 
-<br />
-
-[HR-Presents](https://github.com/HR-Presents)
-&nbsp;·&nbsp;
-[Repository](https://github.com/HR-Presents/SYNAPSE)
-&nbsp;·&nbsp;
-[Releases](https://github.com/HR-Presents/SYNAPSE/releases)
-&nbsp;·&nbsp;
+[HR-Presents](https://github.com/HR-Presents) &nbsp;·&nbsp;
+[Repository](https://github.com/HR-Presents/SYNAPSE) &nbsp;·&nbsp;
+[Releases](https://github.com/HR-Presents/SYNAPSE/releases) &nbsp;·&nbsp;
 [Documentation](docs/)
 
 <sub>Copyright © 2026 HR-Presents · Apache License 2.0</sub>
-
-<br />
 
 </div>
