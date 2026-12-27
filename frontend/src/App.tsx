@@ -1,9 +1,13 @@
+import { AskSynapse, EvaluationDashboard } from './features/studio/StudyStudio'
 import { VerifiedProgress } from './features/adaptive/VerifiedProgress'
 import { AdaptiveLearningPlan } from './features/adaptive/AdaptiveLearningPlan'
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import {
   ArrowRight,
   BookOpen,
+  ChevronRight,
+  Search,
+  X,
   ChartNoAxesCombined,
   ClipboardCheck,
   History,
@@ -31,6 +35,8 @@ import './styles/brand.css'
 import './styles/product-workspace.css'
 import './styles/unified-shell.css'
 import './styles/student-product.css'
+import './styles/synapse-experience.css'
+import './styles/accessibility.css'
 
 const LazyLessonReader = lazy(() =>
   import('./features/learning-library/LessonReader').then((module) => ({
@@ -72,6 +78,8 @@ const navigation = [
     items: [
       { label: 'Learning plan', Icon: Target },
       { label: 'My notebook', Icon: NotebookPen },
+      { label: 'Ask SYNAPSE', Icon: BookOpen },
+      { label: 'Learning evidence', Icon: ChartNoAxesCombined },
     ],
   },
 ] as const
@@ -188,6 +196,14 @@ function App() {
   const [query, setQuery] = useState('')
   const [domainFilter, setDomainFilter] = useState('all')
   const [menuOpen, setMenuOpen] = useState(false)
+  const [compactNavigation, setCompactNavigation] = useState(
+    () => window.matchMedia('(max-width: 760px)').matches,
+  )
+  const drawerOpen = compactNavigation && menuOpen
+  const drawerRef = useRef<HTMLElement>(null)
+  const menuButtonRef = useRef<HTMLButtonElement>(null)
+  const drawerWasOpen = useRef(false)
+  const drawerExit = useRef<'menu' | 'content'>('menu')
   const [selectedTopic, setSelectedTopic] = useState<Subject | null>(
     () => available.find((subject) => subject.id === restored?.subjectId) ?? null,
   )
@@ -204,7 +220,6 @@ function App() {
     () => !(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false),
   )
   const mainRef = useRef<HTMLElement>(null)
-  const selectionRef = useRef<HTMLElement>(null)
   const startButtonRef = useRef<HTMLButtonElement>(null)
   const learnButtonRef = useRef<HTMLButtonElement>(null)
   const previousWorkspace = useRef<Workspace['kind'] | null>(null)
@@ -217,16 +232,75 @@ function App() {
       previousWorkspace.current = 'learning'
     } else if (previousWorkspace.current) {
       const target = previousWorkspace.current === 'learning' ? learnButtonRef : startButtonRef
-      target.current?.focus()
+      if (target.current) target.current.focus()
+      else mainRef.current?.focus()
       previousWorkspace.current = null
     }
   }, [workspace])
 
   useEffect(() => {
-    if (selectedTopic && !workspace) {
-      selectionRef.current?.scrollIntoView?.({ behavior: 'auto', block: 'nearest' })
+    const compact = window.matchMedia('(max-width: 760px)')
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const onViewportChange = (event: MediaQueryListEvent) => {
+      if (event.matches && drawerRef.current?.contains(document.activeElement)) {
+        menuButtonRef.current?.focus()
+      }
+      setCompactNavigation(event.matches)
+      if (!event.matches) setMenuOpen(false)
     }
-  }, [selectedTopic, workspace])
+    const onMotionChange = (event: MediaQueryListEvent) => {
+      if (event.matches) setMotionEnabled(false)
+    }
+    compact.addEventListener('change', onViewportChange)
+    motion.addEventListener('change', onMotionChange)
+    return () => {
+      compact.removeEventListener('change', onViewportChange)
+      motion.removeEventListener('change', onMotionChange)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!drawerOpen) {
+      if (drawerWasOpen.current) {
+        if (drawerExit.current === 'content' || !compactNavigation) {
+          mainRef.current?.focus()
+        } else {
+          menuButtonRef.current?.focus()
+        }
+        drawerWasOpen.current = false
+      }
+      return
+    }
+    drawerWasOpen.current = true
+    drawerExit.current = 'menu'
+    const focusable = () =>
+      Array.from(
+        drawerRef.current?.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), a[href], select:not([disabled]), input:not([disabled])',
+        ) ?? [],
+      ).filter((element) => element.tabIndex >= 0)
+    focusable()[0]?.focus()
+    const keepFocus = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        setMenuOpen(false)
+        return
+      }
+      if (event.key !== 'Tab') return
+      const items = focusable()
+      const first = items[0]
+      const last = items[items.length - 1]
+      const active = document.activeElement
+      if (!items.includes(active as HTMLElement) ||
+          (event.shiftKey ? active === first : active === last)) {
+        event.preventDefault()
+        const target = event.shiftKey ? last : first
+        target?.focus()
+      }
+    }
+    window.addEventListener('keydown', keepFocus)
+    return () => window.removeEventListener('keydown', keepFocus)
+  }, [drawerOpen, compactNavigation])
 
   useEffect(() => {
     const navigationState: SavedNavigation = {
@@ -342,6 +416,10 @@ function App() {
   }
 
   function navigate(next: Page) {
+    if (drawerOpen) {
+      drawerExit.current = 'content'
+      setMenuOpen(false)
+    }
     go({ page: next, subject: selectedTopic })
   }
 
@@ -380,18 +458,54 @@ function App() {
 
   const view =
     page === 'Knowledge map' ? 'graph' : page === 'Mistake journal' ? 'answers' : 'overview'
-  const studySummary = selected?.study
+  const filteredDomains = searchDomains(query, domainFilter)
+  const visibleCount = filteredDomains.reduce(
+    (count, domain) =>
+      count + domain.subjects.filter((subject) => subject.status === 'available').length,
+    0,
+  )
 
   return (
     <div
       className={`app-shell product-workspace unified-app ${motionEnabled ? '' : 'motion-paused'}`}
     >
-      <a className="skip-link" href="#main">
+      <a
+        className="skip-link"
+        href="#main"
+        inert={drawerOpen}
+        onClick={(event) => {
+          event.preventDefault()
+          mainRef.current?.focus()
+        }}
+      >
         Skip to content
       </a>
-      <aside className="unified-sidebar" data-open={menuOpen}>
+      {drawerOpen && (
+        <div
+          className="navigation-overlay"
+          aria-hidden="true"
+          onClick={() => setMenuOpen(false)}
+        />
+      )}
+      <aside
+        className="unified-sidebar"
+        data-open={drawerOpen}
+        id="workspace-navigation"
+        ref={drawerRef}
+        role={drawerOpen ? 'dialog' : undefined}
+        aria-modal={drawerOpen ? true : undefined}
+        aria-label={drawerOpen ? 'Workspace navigation' : undefined}
+        inert={compactNavigation && !drawerOpen}
+      >
         <div className="unified-brand">
           <SynapseLogo />
+          <button
+            className="navigation-close"
+            aria-label="Close navigation menu"
+            onClick={() => setMenuOpen(false)}
+          >
+            <X size={21} aria-hidden="true" />
+          </button>
         </div>
         <nav aria-label="Main navigation">
           {navigation.map((group) => (
@@ -416,30 +530,38 @@ function App() {
           <strong>HR-Presents</strong>
         </div>
       </aside>
-      <div className="unified-body">
+      <div className="unified-body" inert={drawerOpen}>
         <header className="app-header">
           <button
             type="button"
             className="unified-menu"
+            ref={menuButtonRef}
             aria-label="Toggle navigation"
-            aria-expanded={menuOpen}
+            aria-expanded={drawerOpen}
+            aria-controls="workspace-navigation"
             onClick={() => setMenuOpen(!menuOpen)}
           >
             <Menu size={20} />
           </button>
           <span className="workspace-mode">
-            Workspace <span aria-hidden="true">/</span>{' '}
-            {workspace?.kind === 'learning' ? 'Lessons' : activePage}
+            <span>Workspace</span>
+            <ChevronRight size={14} aria-hidden="true" />
+            <strong>{workspace?.kind === 'learning' ? 'Lessons' : activePage}</strong>
           </span>
           <select
             aria-label="Current subject"
             value={selectedTopic?.id ?? ''}
-            onChange={(event) =>
+            onChange={(event) => {
+              const subject = available.find((item) => item.id === event.target.value) ?? null
               go({
                 page: workspace ? activePage : page,
-                subject: available.find((subject) => subject.id === event.target.value) ?? null,
+                subject,
+                workspace:
+                  workspace?.kind === 'learning' && subject
+                    ? { kind: 'learning', subject }
+                    : undefined,
               })
-            }
+            }}
           >
             <option value="">Choose subject</option>
             {available.map((subject) => (
@@ -520,6 +642,17 @@ function App() {
             </WorkspaceErrorBoundary>
           ) : (
             <>
+              {page === 'Ask SYNAPSE' && (
+                <AskSynapse
+                  key={selectedTopic?.id ?? 'all'}
+                  subjects={available}
+                  selected={selectedTopic}
+                  sessions={verifiedSessions}
+                />
+              )}
+              {page === 'Learning evidence' && (
+                <EvaluationDashboard sessions={verifiedSessions} />
+              )}
               {page === 'Overview' && (
                 <>
                   <div className="student-heading">
@@ -528,7 +661,6 @@ function App() {
                   </div>
                   <section className="student-hero">
                     <div className="student-hero-copy">
-                      <span className="student-kicker">Your next step</span>
                       <h2>
                         {incomplete[0]
                           ? 'Finish what you started.'
@@ -623,9 +755,17 @@ function App() {
                           </div>
                         ))
                       ) : (
-                        <p className="student-empty-copy">
-                          Your recently studied subjects will appear here.
-                        </p>
+                        <div className="start-learning-empty">
+                          <BookOpen size={30} aria-hidden="true" />
+                          <h3>Start with a subject you enjoy</h3>
+                          <p>Open any course and study at your own pace.</p>
+                          <button
+                            className="secondary-button"
+                            onClick={() => navigate('My subjects')}
+                          >
+                            Browse courses <ArrowRight size={16} aria-hidden="true" />
+                          </button>
+                        </div>
                       )}
                     </section>
                     <section className="student-card student-focus">
@@ -663,6 +803,52 @@ function App() {
                       )}
                     </section>
                   </div>
+                  <section className="overview-domains">
+                    <div className="student-section-title">
+                      <div>
+                        <h2>Explore by interest</h2>
+                        <p>All {available.length} subjects are available to study.</p>
+                      </div>
+                      <button
+                        className="student-link"
+                        onClick={() => {
+                          setDomainFilter('all')
+                          setQuery('')
+                          navigate('My subjects')
+                        }}
+                      >
+                        View all subjects <ArrowRight size={15} aria-hidden="true" />
+                      </button>
+                    </div>
+                    <div className="domain-shortcuts">
+                      {domains.map((domain) => (
+                        <button
+                          key={domain.id}
+                          className="domain-shortcut"
+                          onClick={() => {
+                            setQuery('')
+                            setDomainFilter(domain.id)
+                            navigate('My subjects')
+                          }}
+                        >
+                          <span className={`student-subject-icon tone-${domain.color}`}>
+                            <domain.icon size={22} aria-hidden="true" />
+                          </span>
+                          <span>
+                            <strong>{domain.title}</strong>
+                            <small>
+                              {
+                                domain.subjects.filter((subject) => subject.status === 'available')
+                                  .length
+                              }{' '}
+                              subjects
+                            </small>
+                          </span>
+                          <ChevronRight size={16} aria-hidden="true" />
+                        </button>
+                      ))}
+                    </div>
+                  </section>
                 </>
               )}
               {page === 'My subjects' && (
@@ -671,60 +857,18 @@ function App() {
                     <h1>My subjects</h1>
                     <p>Choose a subject to view lessons and assess your understanding.</p>
                   </div>
-                  {selectedTopic && (
-                    <section
-                      className="student-selection"
-                      ref={selectionRef}
-                      aria-label="Selected learning domain"
-                      aria-live="polite"
-                    >
-                      <div>
-                        <h2>{selectedTopic.title}</h2>
-                        <p>{selectedTopic.description}</p>
-                        {studySummary?.started && (
-                          <p>
-                            Continue with {studySummary.currentConcept} ({studySummary.percentage}%
-                            completed).
-                          </p>
-                        )}
-                      </div>
-                      <div className="selection-actions student-actions">
-                        <button
-                          className="primary-button learn-entry-button"
-                          type="button"
-                          ref={learnButtonRef}
-                          onClick={() => launchLearning(selectedTopic)}
-                        >
-                          {studySummary?.finished
-                            ? 'Review lessons'
-                            : studySummary?.started
-                              ? 'Resume learning'
-                              : 'Learn from scratch'}
-                        </button>
-                        <button
-                          className="secondary-button"
-                          ref={startButtonRef}
-                          onClick={() => launchAssessment(selectedTopic)}
-                        >
-                          {resumeDraft?.phase === 'answering'
-                            ? 'Resume assessment'
-                            : 'Start assessment'}
-                        </button>
-                        <button className="student-link" onClick={() => setSelectedTopic(null)}>
-                          Clear selection
-                        </button>
-                      </div>
-                    </section>
-                  )}
                   <div className="student-toolbar">
-                    <input
-                      className="student-search"
-                      type="search"
-                      aria-label="Search subjects"
-                      placeholder="Search subjects..."
-                      value={query}
-                      onChange={(event) => setQuery(event.target.value)}
-                    />
+                    <div className="subject-search-field">
+                      <Search size={19} aria-hidden="true" />
+                      <input
+                        className="student-search"
+                        type="search"
+                        aria-label="Search subjects"
+                        placeholder="Search by subject or skill"
+                        value={query}
+                        onChange={(event) => setQuery(event.target.value)}
+                      />
+                    </div>
                     <select
                       aria-label="Subject category"
                       value={domainFilter}
@@ -738,38 +882,119 @@ function App() {
                       ))}
                     </select>
                   </div>
-                  {searchDomains(query, domainFilter).map((domain) => (
+                  <div className="library-summary">
+                    <span aria-live="polite">
+                      {visibleCount} of {available.length} subjects
+                    </span>
+                    {(query || domainFilter !== 'all') && (
+                      <button
+                        className="student-link"
+                        onClick={() => {
+                          setQuery('')
+                          setDomainFilter('all')
+                        }}
+                      >
+                        Clear filters
+                      </button>
+                    )}
+                  </div>
+                  {filteredDomains.map((domain) => (
                     <section className="student-domain" key={domain.id}>
                       <h2>{domain.title}</h2>
                       <div className="student-grid">
                         {domain.subjects
                           .filter((subject) => subject.status === 'available')
-                          .map((subject) => (
-                            <button
-                              className="student-card student-subject"
-                              key={subject.id}
-                              aria-pressed={selectedTopic?.id === subject.id}
-                              onClick={() => {
-                                setSelectedTopic(subject)
-                                setSelectedAttemptId(null)
-                              }}
-                            >
-                              <span className={`student-subject-icon tone-${domain.color}`}>
-                                <domain.icon size={22} aria-hidden="true" />
-                              </span>
-                              <h3>{subject.title}</h3>
-                              <p>{subject.description}</p>
-                              <span className="student-subject-link">
-                                Open subject <ArrowRight size={15} />
-                              </span>
-                            </button>
-                          ))}
+                          .map((subject) => {
+                            const item = progress.find((entry) => entry.subject.id === subject.id)
+                            const study = item?.study
+                            const draft = item?.draft.status === 'ready' ? item.draft.draft : null
+                            const assessmentLabel =
+                              draft?.phase === 'answering'
+                                ? 'Resume assessment'
+                                : draft
+                                  ? 'Open assessment'
+                                  : 'Start assessment'
+                            const lessonLabel = study?.finished
+                              ? 'Review lessons'
+                              : study?.started
+                                ? 'Resume learning'
+                                : 'Open subject'
+                            return (
+                              <article className="student-card student-subject" key={subject.id}>
+                                <div className="subject-card-top">
+                                  <span className={`student-subject-icon tone-${domain.color}`}>
+                                    <domain.icon size={24} aria-hidden="true" />
+                                  </span>
+                                  <span className="subject-course-length">
+                                    <BookOpen size={14} aria-hidden="true" />{' '}
+                                    {study?.total ??
+                                      getLessons(resolveCurriculumTopic(subject.id) ?? subject.id)
+                                        .length}{' '}
+                                    lessons
+                                  </span>
+                                </div>
+                                <h3>{subject.title}</h3>
+                                <p>{subject.description}</p>
+                                <div className="subject-progress">
+                                  <div>
+                                    <span>
+                                      {study?.started ? 'Lesson completion' : 'Not started'}
+                                    </span>
+                                    <strong>{study?.percentage ?? 0}%</strong>
+                                  </div>
+                                  <progress
+                                    value={study?.percentage ?? 0}
+                                    max={100}
+                                    aria-label={`${subject.title} lesson completion`}
+                                  />
+                                </div>
+                                <div className="subject-card-actions">
+                                  <button
+                                    type="button"
+                                    className="primary-button subject-open"
+                                    aria-label={`${lessonLabel}: ${subject.title}`}
+                                    ref={
+                                      selectedTopic?.id === subject.id ? learnButtonRef : undefined
+                                    }
+                                    onClick={() => launchLearning(subject)}
+                                  >
+                                    {lessonLabel}
+                                    <ArrowRight size={15} aria-hidden="true" />
+                                  </button>
+                                  <button
+                                    type="button"
+                                    className="secondary-button subject-assess"
+                                    aria-label={`${assessmentLabel}: ${subject.title}`}
+                                    ref={
+                                      selectedTopic?.id === subject.id ? startButtonRef : undefined
+                                    }
+                                    onClick={() => launchAssessment(subject)}
+                                  >
+                                    {assessmentLabel}
+                                  </button>
+                                </div>
+                              </article>
+                            )
+                          })}
                       </div>
                     </section>
                   ))}
-                  {!searchDomains(query, domainFilter).some((domain) =>
-                    domain.subjects.some((subject) => subject.status === 'available'),
-                  ) && <p className="student-empty">No subjects match your search.</p>}
+                  {visibleCount === 0 && (
+                    <section className="student-empty">
+                      <Search size={28} aria-hidden="true" />
+                      <h2>No subjects match your search.</h2>
+                      <p>Try another topic or clear your filters.</p>
+                      <button
+                        className="secondary-button"
+                        onClick={() => {
+                          setQuery('')
+                          setDomainFilter('all')
+                        }}
+                      >
+                        Clear filters
+                      </button>
+                    </section>
+                  )}
                 </section>
               )}
               {page === 'Assessment' && (
@@ -1119,7 +1344,11 @@ function App() {
                     <section className="student-empty">
                       <Target size={30} />
                       <h2>{selectedTopic ? 'Complete an assessment first' : 'Choose a subject'}</h2>
-                      <p>Results will appear here when your first completed diagnostic is saved.</p>
+                      <p>
+                        {selectedTopic
+                          ? `Complete the diagnostic for ${selectedTopic.title} to unlock your personal results and learning plan.`
+                          : 'Choose a subject and take a diagnostic to see your knowledge map, mistakes and recommended next steps.'}
+                      </p>
                       <button className="primary-button" onClick={() => navigate('Assessment')}>
                         Go to assessment
                       </button>

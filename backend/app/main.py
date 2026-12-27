@@ -1,3 +1,4 @@
+import sys
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -72,7 +73,15 @@ def create_app(
     )
 
     if serve_frontend:
-        frontend = Path(__file__).resolve().parents[2] / "frontend" / "dist"
+        frontend = (
+            (
+                Path(sys._MEIPASS)
+                if getattr(sys, "frozen", False)
+                else Path(__file__).resolve().parents[2]
+            )
+            / "frontend"
+            / "dist"
+        )
 
         if not (frontend / "index.html").is_file():
             raise RuntimeError("Production frontend has not been built")

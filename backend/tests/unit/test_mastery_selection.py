@@ -12,7 +12,7 @@ CONCEPT = "linux.os"
 
 @pytest.fixture
 def expanded_bank(monkeypatch):
-    original = get_mastery_questions(TOPIC, CONCEPT)
+    original = get_mastery_questions(TOPIC, CONCEPT)[:5]
 
     additional = tuple(
         replace(
@@ -166,3 +166,24 @@ def test_invalid_question_count_rejected(expanded_bank):
             bank_version=attempt.bank_version,
             option_orders=orders,
         )
+
+
+def test_real_expanded_pool_restores_original_bank_attempt():
+    engine = MasteryEngine(TOPIC)
+    legacy_orders = {f"{CONCEPT}.m{i}": [0, 1, 2, 3] for i in range(1, 6)}
+    restored = engine.restore(
+        attempt_id="legacy-attempt",
+        session_id="legacy-session",
+        concept_id=CONCEPT,
+        bank_version=module.MASTERY_BANK_VERSION,
+        option_orders=legacy_orders,
+    )
+    assert restored.option_orders() == legacy_orders
+    retry = engine.prepare(
+        "legacy-session",
+        CONCEPT,
+        set(),
+        seen_questions=set(legacy_orders),
+    )
+    assert len(identities(retry)) == 5
+    assert f"{CONCEPT}.m6" in identities(retry)

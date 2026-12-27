@@ -1,3 +1,4 @@
+from datetime import datetime
 from typing import Literal
 
 from pydantic import Field
@@ -10,6 +11,17 @@ class AttemptSummary(APIModel):
     concept_id: str
     status: Literal["active", "passed", "failed"]
     score: float | None = Field(default=None, ge=0, le=1)
+    completed_at: datetime | None = None
+
+
+class RevisionSummary(APIModel):
+    concept_id: str
+    attempt_id: str
+    score: float = Field(ge=0, le=1)
+    completed_at: datetime
+    due_at: datetime
+    interval_days: int = Field(ge=0, le=30)
+    reason: str
 
 
 class LearnerProgress(APIModel):
@@ -49,3 +61,4 @@ class LearnerProgress(APIModel):
     passed_attempts: int = Field(ge=0)
     failed_attempts: int = Field(ge=0)
     attempts: list[AttemptSummary]
+    revision_schedule: list[RevisionSummary] = Field(default_factory=list)

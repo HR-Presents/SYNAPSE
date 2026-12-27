@@ -100,14 +100,35 @@ class MasteryEngine:
         if missing:
             raise MasteryError("Unverified prerequisites: " + ", ".join(missing))
 
+    def require_retention_eligible(
+        self,
+        concept_id: str,
+        mastered: set[str],
+    ) -> None:
+        missing = self.missing_prerequisites(
+            concept_id,
+            mastered,
+        )
+
+        if concept_id not in mastered:
+            raise MasteryError("Retention requires previously verified mastery.")
+
+        if missing:
+            raise MasteryError("Unverified prerequisites: " + ", ".join(missing))
+
     def prepare(
         self,
         session_id: str,
         concept_id: str,
         mastered: set[str],
         seen_questions: set[str] | None = None,
+        *,
+        retention: bool = False,
     ) -> PreparedAttempt:
-        self.require_eligible(concept_id, mastered)
+        if retention:
+            self.require_retention_eligible(concept_id, mastered)
+        else:
+            self.require_eligible(concept_id, mastered)
 
         random = SystemRandom()
         questions = get_mastery_questions(
@@ -197,6 +218,8 @@ class MasteryEngine:
         attempt: PreparedAttempt,
         submission: MasterySubmit,
         mastered: set[str],
+        *,
+        retention: bool = False,
     ) -> MasteryResult:
         if submission.session_id != attempt.session_id:
             raise MasteryError("Session mismatch.")
@@ -204,10 +227,16 @@ class MasteryEngine:
         if submission.attempt_id != attempt.attempt_id:
             raise MasteryError("Attempt mismatch.")
 
-        self.require_eligible(
-            attempt.concept_id,
-            mastered,
-        )
+        if retention:
+            self.require_retention_eligible(
+                attempt.concept_id,
+                mastered,
+            )
+        else:
+            self.require_eligible(
+                attempt.concept_id,
+                mastered,
+            )
 
         attempt = self.restore(
             attempt_id=attempt.attempt_id,

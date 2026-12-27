@@ -454,6 +454,7 @@ def test_openapi_contract(client):
 
     expected = {
         f"{BASE}/mastery/start": "post",
+        f"{BASE}/mastery/retention/start": "post",
         f"{BASE}/mastery/submit": "post",
         (f"{BASE}/mastery/{{session_id}}/attempts/{{attempt_id}}"): "get",
     }
@@ -477,7 +478,9 @@ def test_openapi_contract(client):
     ):
         assert name in components
 
-    assert len(schema["paths"]) == 18
+    assert "/api/v1/studio/ask" in schema["paths"]
+    assert "/api/v1/studio/evaluation" in schema["paths"]
+    assert len(schema["paths"]) == 21
 
 
 def test_verified_mastery_appears_in_knowledge_graph(client):
@@ -942,3 +945,146 @@ def displayed_index(client, session_id, question_id, canonical_index):
     )
 
     return displayed["options"].index(original.options[canonical_index])
+
+
+def test_studio_evaluation_mastery_restart(tmp_path):
+    url = f"sqlite+aiosqlite:///{tmp_path / 'evaluation.db'}"
+    endpoint = f"{BASE}/studio/evaluation"
+
+    with TestClient(create_app(database_url=url)) as client:
+        session = create_session(client)
+
+        first = assessment(client, session)
+        failed = submit(client, first, correct_count=2)
+        assert failed.status_code == 200
+        assert not failed.json()["passed"]
+
+        second = assessment(client, session)
+        passed = submit(client, second)
+        assert passed.status_code == 200
+        assert passed.json()["passed"]
+
+        progress = read_progress(client, session)
+        active = assessment(client, session, progress["next_concept_id"])
+        assert active["attempt_id"]
+
+        payload = {
+            "consent": True,
+            "session_ids": [session],
+        }
+
+        response = client.post(endpoint, json=payload)
+        assert response.status_code == 200
+
+        expected = response.json()
+        row = expected["sessions"][0]
+
+        assert row["diagnostic_answered"] == 24
+        assert row["diagnostic_total"] == 24
+        assert row["diagnostic_score"] == 1.0
+        assert row["average_confidence"] == pytest.approx(0.95)
+        assert row["mastered_count"] == 1
+        assert row["total_concepts"] == 8
+        assert row["passed_attempts"] == 1
+        assert row["failed_attempts"] == 1
+        assert row["active_attempts"] == 1
+        assert expected["unavailable_count"] == 0
+        assert session not in response.text
+
+    with TestClient(create_app(database_url=url)) as client:
+        recovered = client.post(endpoint, json=payload)
+        assert recovered.status_code == 200
+        assert recovered.json() == expected
+
+
+def test_retention_requires_previous_mastery(client):
+    session_id = create_session(client)
+
+    response = client.post(
+        f"{BASE}/mastery/retention/start",
+        json={
+            "session_id": session_id,
+            "concept_id": "linux.os",
+        },
+    )
+
+    assert response.status_code == 409
+
+
+def test_retention_preserves_mastery(client):
+    session_id = create_session(client)
+
+    original = assessment(client, session_id)
+    submit(client, original, correct_count=5)
+
+    before = client.get(f"{BASE}/progress/{session_id}").json()
+
+    assert "linux.os" in before["mastered_concepts"]
+
+    payload = {
+        "session_id": session_id,
+        "concept_id": "linux.os",
+    }
+
+    assert (
+        client.post(
+            f"{BASE}/mastery/start",
+            json=payload,
+        ).status_code
+        == 409
+    )
+
+    response = client.post(
+        f"{BASE}/mastery/retention/start",
+        json=payload,
+    )
+
+    assert response.status_code == 200, response.text
+    recall = response.json()
+
+    assert recall["attempt_id"] != original["attempt_id"]
+
+    recovered = client.post(
+        f"{BASE}/mastery/retention/start",
+        json=payload,
+    )
+
+    assert recovered.status_code == 200
+    assert recovered.json() == recall
+
+    submit(client, recall, correct_count=2)
+
+    after = client.get(f"{BASE}/progress/{session_id}").json()
+
+    assert after["mastered_count"] == before["mastered_count"]
+    assert "linux.os" in after["mastered_concepts"]
+
+    revision = next(
+        item for item in after["revision_schedule"] if item["concept_id"] == "linux.os"
+    )
+
+    assert revision["attempt_id"] == recall["attempt_id"]
+    assert revision["score"] == 0.4
+    assert revision["interval_days"] == 0
+    assert revision["due_at"] == revision["completed_at"]
+
+    retry = client.post(
+        f"{BASE}/mastery/retention/start",
+        json=payload,
+    )
+
+    assert retry.status_code == 200
+    assert retry.json()["attempt_id"] != recall["attempt_id"]
+
+    submit(client, retry.json(), correct_count=5)
+
+    final = client.get(f"{BASE}/progress/{session_id}").json()
+
+    assert final["mastered_count"] == before["mastered_count"]
+
+    revision = next(
+        item for item in final["revision_schedule"] if item["concept_id"] == "linux.os"
+    )
+
+    assert revision["score"] == 1.0
+    assert revision["interval_days"] == 3

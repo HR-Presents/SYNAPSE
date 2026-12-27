@@ -63,6 +63,8 @@ class MasteryService:
     async def start(
         self,
         request: MasteryStart,
+        *,
+        retention: bool = False,
     ) -> MasteryAssessment:
         try:
             session = await self.lock_session(request.session_id)
@@ -77,10 +79,16 @@ class MasteryService:
 
             mastered = await self.repository.mastered(request.session_id)
 
-            engine.require_eligible(
-                request.concept_id,
-                mastered,
-            )
+            if retention:
+                engine.require_retention_eligible(
+                    request.concept_id,
+                    mastered,
+                )
+            else:
+                engine.require_eligible(
+                    request.concept_id,
+                    mastered,
+                )
 
             existing = await self.repository.active(
                 request.session_id,
@@ -109,6 +117,7 @@ class MasteryService:
                     request.concept_id,
                     mastered,
                     seen_questions=seen_questions,
+                    retention=retention,
                 )
 
                 await self.repository.create(attempt)
@@ -160,6 +169,7 @@ class MasteryService:
                 attempt,
                 request,
                 mastered,
+                retention=record.concept_id in mastered,
             )
 
             await self.repository.complete(

@@ -1,0 +1,8 @@
+# Acceptance evidence and remaining gates
+Supplied ZIP SHA256 c9100839747493103a2f61c0a1453eb6ff85f5a4b1879e4b8e19c3eb32e3cacd; candidate path and hashes in candidate-evidence.json and desktop-inventory.csv. Candidate contains 101 files; seven identified native DLLs match installed runtime bytes per uploaded CSV, signatures not reverified here. 25/25 production browser tests, 36/36 selected learner fields recovered on restart; live Qwen inference and independent mastery reported in prior laptop logs. Earlier 1041 backend tests and 30 browser tests passed on earlier environment; prior installer lifecycle 198 application files and 565 licenses; not transferable to the 101-file new build.
+## Required before release
+- Current exact dependency and complete native security triage/rebuild; no unreviewed risk.
+- Original native and new dependency license texts, verified exact upstream source correspondence, LGPL modified build with runtime proof and reviewed redistribution plan, MPL source access and notices, VC runtime redistribution terms.
+- Clean source snapshot tied to artifact, reproducibility review, secret scans and CI run, review staged diff; no automatic Git operations altering repository.
+- New internal installer compile and upgrade/uninstall/reinstall with backup; clean Windows account/VM with no developer prerequisites; test curated offline path and Ollama-enabled path; verify app/learner data, real inference and all 30 production E2E tests where applicable.
+- Authenticode signing and independently validated final release manifest, approved legal/security review; do not set public compliance define from this package. No GitHub tag/release or publication by scripts.

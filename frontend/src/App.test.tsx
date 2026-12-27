@@ -21,59 +21,41 @@ describe('SYNAPSE learning workspace', () => {
 
     expect(
       screen.getByRole('button', {
-        name: /linux fundamentals/i,
+        name: /open subject: linux fundamentals/i,
       }),
     ).toBeInTheDocument()
 
     expect(
       screen.getByRole('button', {
-        name: /networking fundamentals/i,
-      }),
-    ).toBeInTheDocument()
-  })
-
-  it('allows a learner to select a domain', async () => {
-    const user = userEvent.setup()
-    render(<App />)
-
-    await user.click(screen.getByRole('button', { name: 'My subjects' }))
-    const topic = screen.getByRole('button', {
-      name: /linux fundamentals/i,
-    })
-
-    await user.click(topic)
-
-    expect(topic).toHaveAttribute('aria-pressed', 'true')
-
-    expect(
-      screen.getByRole('region', {
-        name: /selected learning domain/i,
+        name: /open subject: networking fundamentals/i,
       }),
     ).toBeInTheDocument()
   })
 
-  it('allows the selected domain to be cleared', async () => {
+  it('opens a subject directly from the library', async () => {
     const user = userEvent.setup()
     render(<App />)
-
     await user.click(screen.getByRole('button', { name: 'My subjects' }))
-    await user.click(
-      screen.getByRole('button', {
-        name: /networking fundamentals/i,
-      }),
-    )
+    await user.click(screen.getByRole('button', { name: /open subject: linux fundamentals/i }))
+    expect(await screen.findByRole('region', { name: 'Learning workspace' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Operating System Basics' })).toBeInTheDocument()
+  })
 
-    await user.click(
-      screen.getByRole('button', {
-        name: /clear selection/i,
-      }),
-    )
-
+  it('filters subjects and clears filters', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    await user.click(screen.getByRole('button', { name: 'My subjects' }))
+    await user.type(screen.getByRole('searchbox', { name: 'Search subjects' }), 'networking')
     expect(
-      screen.queryByRole('region', {
-        name: /selected learning domain/i,
-      }),
+      screen.getByRole('button', { name: /open subject: networking fundamentals/i }),
+    ).toBeInTheDocument()
+    expect(
+      screen.queryByRole('button', { name: /open subject: linux fundamentals/i }),
     ).not.toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Clear filters' }))
+    expect(
+      screen.getByRole('button', { name: /open subject: linux fundamentals/i }),
+    ).toBeInTheDocument()
   })
 
   it('allows animation to be paused', async () => {

@@ -209,8 +209,22 @@ const progressSchema = z.object({
       concept_id: identifier,
       status: z.enum(['active', 'passed', 'failed']),
       score: ratio.nullish(),
+      completed_at: z.string().datetime({ offset: true }).nullish(),
     }),
   ),
+  revision_schedule: z
+    .array(
+      z.object({
+        concept_id: identifier,
+        attempt_id: identifier,
+        score: ratio,
+        completed_at: z.string().datetime({ offset: true }),
+        due_at: z.string().datetime({ offset: true }),
+        interval_days: z.number().int().min(0).max(30),
+        reason: z.string().min(1),
+      }),
+    )
+    .optional(),
 })
 
 const healthSchema = z.object({
@@ -274,6 +288,21 @@ export const learningEngineApi = {
 
   async startMastery(sessionId: string, conceptId: string, signal?: AbortSignal) {
     const result = await apiRequest('/mastery/start', masteryAssessmentSchema, {
+      method: 'POST',
+      body: {
+        session_id: identifier.parse(sessionId),
+        concept_id: identifier.parse(conceptId),
+      },
+      signal,
+    })
+
+    verifySession(sessionId, result.session_id)
+    verifyConcept(conceptId, result.concept_id)
+    return result
+  },
+
+  async startRetention(sessionId: string, conceptId: string, signal?: AbortSignal) {
+    const result = await apiRequest('/mastery/retention/start', masteryAssessmentSchema, {
       method: 'POST',
       body: {
         session_id: identifier.parse(sessionId),

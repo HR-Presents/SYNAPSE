@@ -22,7 +22,7 @@ CONCEPTS = [
 
 
 def test_total_questions():
-    assert len(MASTERY_QUESTION_BANK) == sum(len(c) * 5 for c in CURRICULA.values())
+    assert len(MASTERY_QUESTION_BANK) == sum(len(c) * 6 for c in CURRICULA.values()) + 8
 
 
 def test_unique_question_ids():
@@ -34,7 +34,10 @@ def test_curriculum_coverage():
     counts = Counter(question.concept_id for question in MASTERY_QUESTION_BANK)
 
     assert set(counts) == {c.id for cs in CURRICULA.values() for c in cs}
-    assert set(counts.values()) == {5}
+    assert all(
+        count == (7 if concept.startswith("linux.") else 6)
+        for concept, count in counts.items()
+    )
 
 
 def test_independent_question_identifiers():
@@ -58,7 +61,7 @@ def test_independent_question_prompts():
 def test_concept_questions(topic, concept):
     questions = get_mastery_questions(topic, concept)
 
-    assert len(questions) == 5
+    assert len(questions) == (7 if concept.startswith("linux.") else 6)
 
     for question in questions:
         assert question.concept_id == concept
@@ -114,7 +117,7 @@ def test_missing_question_rejected():
     lines = SOURCE.strip().splitlines()
 
     with pytest.raises(ValueError):
-        load_mastery_bank("\n".join(lines[1:]))
+        load_mastery_bank("\n".join(lines[3:]))
 
 
 @pytest.mark.parametrize(
@@ -151,3 +154,12 @@ def test_duplicate_options_rejected():
 
 def test_deterministic_loading():
     assert load_mastery_bank(SOURCE) == MASTERY_QUESTION_BANK
+
+
+def test_legacy_questions_and_new_scenario_identifiers():
+    for topic, concept in CONCEPTS:
+        questions = get_mastery_questions(topic, concept)
+        assert {question.id for question in questions} == {
+            f"{concept}.m{index}"
+            for index in range(1, 8 if concept.startswith("linux.") else 7)
+        }

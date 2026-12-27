@@ -74,3 +74,25 @@ async def get_mastery_result(
         session_id,
         attempt_id,
     )
+
+
+@router.post(
+    "/mastery/retention/start",
+    response_model=MasteryAssessment,
+    responses={
+        404: {
+            "description": "Session or concept not found",
+        },
+        409: {
+            "description": "Previously verified mastery required",
+        },
+    },
+)
+async def start_retention(
+    request: MasteryStart,
+    database: DatabaseSession,
+) -> MasteryAssessment:
+    return await MasteryService(database).start(
+        request,
+        retention=True,
+    )

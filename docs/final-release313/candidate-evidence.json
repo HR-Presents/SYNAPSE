@@ -1,0 +1,43 @@
+{
+  "archive_sha256": "c9100839747493103a2f61c0a1453eb6ff85f5a4b1879e4b8e19c3eb32e3cacd",
+  "candidate": "build/release313-20261226-225406/desktop/SYNAPSE",
+  "runtime": "3.13.17",
+  "openssl": "3.5.9",
+  "sqlite": "3.50.4",
+  "historical_source_head": "8f26466a8b97fa6ac70810d2a7d71a07468c36d6",
+  "configuration_sha256": {
+    "desktop/SYNAPSE.spec": "d07aae726233499f6fdacf16142260dd3aca1322f124b59765df54b797537872",
+    "installer/SYNAPSE.nsi": "8bd5f590865d70c5c362ca884501dcbbe6dab0708b1985f1c065d1c3e9b659cb",
+    "backend/requirements.lock.txt": "abd38dd0dadba64e9dce62d0651667fb0ef9b5c79de0d86edef959a125f87697",
+    "frontend/package-lock.json": "f7bee49c8bf3b5e8322ce88c980844f39f03bd7463829623c7a3fa876dbafeea"
+  },
+  "executable_sha256": "fa47b3145363a31add0bc2bc1d95d7bdb5113bb1a2b1004a64257d581b7611d5",
+  "protected_license_sha256": {
+    "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "NOTICE": "9b9cda7c625ba1c32411f131629d110601320466f2c5e40e8cfffc53154f070a"
+  },
+  "archive_facts": {
+    "pystray_modules": 13,
+    "certifi_modules": 2,
+    "pillow_affected_modules_listed": false
+  },
+  "evidence_file_sha256": {
+    "PYTHON313-LICENSE.txt": "62bec384df47b0328307db41455ff6ea2559e5546b394ac69148561b21703120",
+    "SYNAPSE.nsi": "8bd5f590865d70c5c362ca884501dcbbe6dab0708b1985f1c065d1c3e9b659cb",
+    "SYNAPSE.spec": "d07aae726233499f6fdacf16142260dd3aca1322f124b59765df54b797537872",
+    "native-provenance.csv": "34ed8e847bfff8a821574ca8d917ce615f0ecb1a3a1b19dc93386fd58b709480",
+    "restart-comparisons.csv": "efbb52d86ea059b6e7305cfb18660b8dcc1b72879efdc316697fcafe067ff127",
+    "executable-sha256.txt": "8181319707f0a61f6ed018b3cbf0684aa4985ebd87bf7731413c9376f44fccc0",
+    "dependency-audit.json": "87c023e039b4d020da9f94a81619e525376a10055195295e31d139b3df88a293",
+    "runtime-versions.txt": "c8942204c6d4123a1b7a96ca211feb7d3b83c21be8cc53df9aec1ec45ac50bad",
+    "desktop-archive.txt": "1a6d5678896b923d9c0417a16afd1c57ddfe090a1bf477a5ddeb1231e027e27d",
+    "pip-inspect.json": "72df98c0b39a8cc871b9b2f991d5ca7253cd4142fa3a3592d1b4343a8511854e",
+    "desktop-inventory.csv": "854ae66c48560d6b6d710efa34b4972cbed44390af624bfc2fe48973706ed4dd",
+    "packaging-requirements.txt": "2e51cc5506738c232ca6f1e828a1577b2a60eef7e936bb3e34b47c8036208311"
+  },
+  "package_count": 38,
+  "candidate_files": 101,
+  "restart_checks": 36,
+  "production_browser_tests_passed": 25,
+  "distribution_clearance": false
+}

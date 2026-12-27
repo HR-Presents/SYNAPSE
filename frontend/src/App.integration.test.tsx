@@ -91,12 +91,8 @@ async function openAssessment(domain: RegExp = /linux fundamentals/i) {
   render(<App />)
   await user.click(screen.getByRole('button', { name: 'My subjects' }))
 
-  await user.click(screen.getByRole('button', { name: domain }))
-
   await user.click(
-    screen.getByRole('button', {
-      name: /start assessment/i,
-    }),
+    screen.getByRole('button', { name: new RegExp(`start assessment: ${domain.source}`, 'i') }),
   )
 
   await screen.findByRole('region', { name: 'Live diagnostic workspace' }, { timeout: 5000 })
@@ -222,7 +218,9 @@ describe('SYNAPSE application integration', () => {
 
     expect(screen.getByRole('heading', { name: /my subjects/i })).toBeInTheDocument()
 
-    expect(screen.getByRole('button', { name: /start assessment/i })).toHaveFocus()
+    expect(
+      screen.getByRole('button', { name: /open assessment: linux fundamentals/i }),
+    ).toHaveFocus()
   })
   it('keeps sidebar navigation usable and resumes saved answers', async () => {
     const user = await openAssessment()

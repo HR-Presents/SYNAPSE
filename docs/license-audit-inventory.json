@@ -1,0 +1,4316 @@
+{
+  "audit_sha256": "d3a73d24e41e9fb7e26bc13ce6a19d775423a10604099f309c15b28674d18b15",
+  "evidence_sha256": "91510eadb7472a92a5b4cdf8c34beaf45a51244985661dbb3d4be6efe2007d19",
+  "desktop_sha256": "EBCE46DB9F33170F0CD2DC0A09C59A58E165B392379A4A57E928A5DF2E7129A9",
+  "desktop_files": [
+    {
+      "path": "SYNAPSE.exe",
+      "bytes": 15699451
+    },
+    {
+      "path": "_internal/base_library.zip",
+      "bytes": 1333717
+    },
+    {
+      "path": "_internal/libcrypto-3.dll",
+      "bytes": 5231472
+    },
+    {
+      "path": "_internal/libffi-8.dll",
+      "bytes": 39696
+    },
+    {
+      "path": "_internal/libssl-3.dll",
+      "bytes": 794992
+    },
+    {
+      "path": "_internal/pyexpat.pyd",
+      "bytes": 205304
+    },
+    {
+      "path": "_internal/python3.dll",
+      "bytes": 70376
+    },
+    {
+      "path": "_internal/python312.dll",
+      "bytes": 6945272
+    },
+    {
+      "path": "_internal/select.pyd",
+      "bytes": 33136
+    },
+    {
+      "path": "_internal/sqlite3.dll",
+      "bytes": 1583608
+    },
+    {
+      "path": "_internal/unicodedata.pyd",
+      "bytes": 1140592
+    },
+    {
+      "path": "_internal/VCRUNTIME140.dll",
+      "bytes": 120400
+    },
+    {
+      "path": "_internal/VCRUNTIME140_1.dll",
+      "bytes": 49776
+    },
+    {
+      "path": "_internal/_asyncio.pyd",
+      "bytes": 74096
+    },
+    {
+      "path": "_internal/_bz2.pyd",
+      "bytes": 86896
+    },
+    {
+      "path": "_internal/_ctypes.pyd",
+      "bytes": 127480
+    },
+    {
+      "path": "_internal/_decimal.pyd",
+      "bytes": 262000
+    },
+    {
+      "path": "_internal/_elementtree.pyd",
+      "bytes": 135160
+    },
+    {
+      "path": "_internal/_hashlib.pyd",
+      "bytes": 68976
+    },
+    {
+      "path": "_internal/_lzma.pyd",
+      "bytes": 161136
+    },
+    {
+      "path": "_internal/_multiprocessing.pyd",
+      "bytes": 37368
+    },
+    {
+      "path": "_internal/_overlapped.pyd",
+      "bytes": 57336
+    },
+    {
+      "path": "_internal/_queue.pyd",
+      "bytes": 33784
+    },
+    {
+      "path": "_internal/_socket.pyd",
+      "bytes": 85496
+    },
+    {
+      "path": "_internal/_sqlite3.pyd",
+      "bytes": 126184
+    },
+    {
+      "path": "_internal/_ssl.pyd",
+      "bytes": 179432
+    },
+    {
+      "path": "_internal/_uuid.pyd",
+      "bytes": 27128
+    },
+    {
+      "path": "_internal/_wmi.pyd",
+      "bytes": 40304
+    },
+    {
+      "path": "_internal/_zoneinfo.pyd",
+      "bytes": 49656
+    },
+    {
+      "path": "_internal/app/curriculum/lesson_bank.txt",
+      "bytes": 152969
+    },
+    {
+      "path": "_internal/app/curriculum/mastery_bank.txt",
+      "bytes": 313719
+    },
+    {
+      "path": "_internal/app/curriculum/misconception_bank.txt",
+      "bytes": 87076
+    },
+    {
+      "path": "_internal/app/curriculum/question_bank.txt",
+      "bytes": 181090
+    },
+    {
+      "path": "_internal/ast_serialize/ast_serialize.pyd",
+      "bytes": 2580480
+    },
+    {
+      "path": "_internal/certifi/cacert.pem",
+      "bytes": 223646
+    },
+    {
+      "path": "_internal/certifi/py.typed",
+      "bytes": 0
+    },
+    {
+      "path": "_internal/click-8.5.1.dist-info/INSTALLER",
+      "bytes": 4
+    },
+    {
+      "path": "_internal/click-8.5.1.dist-info/METADATA",
+      "bytes": 2567
+    },
+    {
+      "path": "_internal/click-8.5.1.dist-info/RECORD",
+      "bytes": 2620
+    },
+    {
+      "path": "_internal/click-8.5.1.dist-info/REQUESTED",
+      "bytes": 0
+    },
+    {
+      "path": "_internal/click-8.5.1.dist-info/WHEEL",
+      "bytes": 82
+    },
+    {
+      "path": "_internal/click-8.5.1.dist-info/licenses/LICENSE.txt",
+      "bytes": 1475
+    },
+    {
+      "path": "_internal/frontend/dist/favicon.svg",
+      "bytes": 9522
+    },
+    {
+      "path": "_internal/frontend/dist/icons.svg",
+      "bytes": 5055
+    },
+    {
+      "path": "_internal/frontend/dist/index.html",
+      "bytes": 656
+    },
+    {
+      "path": "_internal/frontend/dist/synapse.svg",
+      "bytes": 626
+    },
+    {
+      "path": "_internal/frontend/dist/assets/index-DS8a7YmD.js",
+      "bytes": 600033
+    },
+    {
+      "path": "_internal/frontend/dist/assets/index-Y5Iuz50r.css",
+      "bytes": 75957
+    },
+    {
+      "path": "_internal/frontend/dist/assets/instrument-serif-latin-400-italic-DKMiL14s.woff2",
+      "bytes": 22128
+    },
+    {
+      "path": "_internal/frontend/dist/assets/instrument-serif-latin-400-italic-u__WvvIK.woff",
+      "bytes": 19264
+    },
+    {
+      "path": "_internal/frontend/dist/assets/instrument-serif-latin-400-normal-BVbkICAY.woff",
+      "bytes": 18336
+    },
+    {
+      "path": "_internal/frontend/dist/assets/instrument-serif-latin-400-normal-DnYpCC2O.woff2",
+      "bytes": 21032
+    },
+    {
+      "path": "_internal/frontend/dist/assets/instrument-serif-latin-ext-400-italic-C9HzH3YL.woff2",
+      "bytes": 12384
+    },
+    {
+      "path": "_internal/frontend/dist/assets/instrument-serif-latin-ext-400-italic-D7-lnxEk.woff",
+      "bytes": 10508
+    },
+    {
+      "path": "_internal/frontend/dist/assets/instrument-serif-latin-ext-400-normal-C2je3j2s.woff2",
+      "bytes": 11604
+    },
+    {
+      "path": "_internal/frontend/dist/assets/instrument-serif-latin-ext-400-normal-CFCUzsTy.woff",
+      "bytes": 9860
+    },
+    {
+      "path": "_internal/frontend/dist/assets/IntelligenceWorkspace-Cl576YwR.css",
+      "bytes": 40030
+    },
+    {
+      "path": "_internal/frontend/dist/assets/IntelligenceWorkspace-CPlSdI7I.js",
+      "bytes": 283724
+    },
+    {
+      "path": "_internal/frontend/dist/assets/inter-cyrillic-ext-wght-normal-msQlbvh4.woff2",
+      "bytes": 25988
+    },
+    {
+      "path": "_internal/frontend/dist/assets/inter-cyrillic-wght-normal-2agz58b6.woff2",
+      "bytes": 18780
+    },
+    {
+      "path": "_internal/frontend/dist/assets/inter-greek-ext-wght-normal-B3KD7d9_.woff2",
+      "bytes": 11332
+    },
+    {
+      "path": "_internal/frontend/dist/assets/inter-greek-wght-normal-Cya7PFu9.woff2",
+      "bytes": 18908
+    },
+    {
+      "path": "_internal/frontend/dist/assets/inter-latin-ext-wght-normal-D1UEuuI2.woff2",
+      "bytes": 85164
+    },
+    {
+      "path": "_internal/frontend/dist/assets/inter-latin-wght-normal-B-_oQOMI.woff2",
+      "bytes": 48368
+    },
+    {
+      "path": "_internal/frontend/dist/assets/inter-vietnamese-wght-normal-DhWuCktV.woff2",
+      "bytes": 10300
+    },
+    {
+      "path": "_internal/frontend/dist/assets/LessonReader-B0bWT_LU.js",
+      "bytes": 73496
+    },
+    {
+      "path": "_internal/frontend/dist/assets/LessonReader-DBlH0jSU.css",
+      "bytes": 9368
+    },
+    {
+      "path": "_internal/frontend/dist/assets/lightbulb-DPjrCaBk.js",
+      "bytes": 315
+    },
+    {
+      "path": "_internal/frontend/dist/assets/LiveDiagnosticWorkflow-aJB6387m.css",
+      "bytes": 11035
+    },
+    {
+      "path": "_internal/frontend/dist/assets/LiveDiagnosticWorkflow-BKHtVS5z.js",
+      "bytes": 23513
+    },
+    {
+      "path": "_internal/frontend/dist/assets/manrope-cyrillic-wght-normal-DfGDO6bq.woff2",
+      "bytes": 14352
+    },
+    {
+      "path": "_internal/frontend/dist/assets/manrope-greek-wght-normal-DYTlBpHj.woff2",
+      "bytes": 9268
+    },
+    {
+      "path": "_internal/frontend/dist/assets/manrope-latin-ext-wght-normal-C-cYlMBm.woff2",
+      "bytes": 15160
+    },
+    {
+      "path": "_internal/frontend/dist/assets/manrope-latin-wght-normal-B6Sd7_ZV.woff2",
+      "bytes": 24532
+    },
+    {
+      "path": "_internal/frontend/dist/assets/manrope-vietnamese-wght-normal-CYN2vEce.woff2",
+      "bytes": 8388
+    },
+    {
+      "path": "_internal/greenlet/_greenlet.cp312-win_amd64.pyd",
+      "bytes": 221696
+    },
+    {
+      "path": "_internal/httptools/parser/parser.cp312-win_amd64.pyd",
+      "bytes": 129536
+    },
+    {
+      "path": "_internal/httptools/parser/url_parser.cp312-win_amd64.pyd",
+      "bytes": 54784
+    },
+    {
+      "path": "_internal/librt/internal.cp312-win_amd64.pyd",
+      "bytes": 40448
+    },
+    {
+      "path": "_internal/mypy/applytype.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/argmap.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/binder.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/cache.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/checker.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/checker_shared.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/checker_state.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/checkexpr.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/checkmember.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/checkpattern.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/checkstrformat.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/constant_fold.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/constraints.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/copytype.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/defaults.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/erasetype.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/errorcodes.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/errors.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/error_formatter.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/expandtype.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/exprtotype.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/fastparse.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/fixup.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/graph_utils.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/infer.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/join.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/literals.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/lookup.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/maptype.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/meet.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/messages.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/message_registry.cp312-win_amd64.pyd",
+      "bytes": 10752
+    },
+    {
+      "path": "_internal/mypy/modules_state.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/mro.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/nativeparse.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/nodes.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/operators.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/options.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/parse.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/patterns.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/plugin.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/reachability.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/scope.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/semanal.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/semanal_enum.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/semanal_namedtuple.cp312-win_amd64.pyd",
+      "bytes": 10752
+    },
+    {
+      "path": "_internal/mypy/semanal_newtype.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/semanal_shared.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/semanal_typeddict.cp312-win_amd64.pyd",
+      "bytes": 10752
+    },
+    {
+      "path": "_internal/mypy/sharedparse.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/solve.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/state.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/strconv.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/subtypes.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/traverser.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/treetransform.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/tvar_scope.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/typeanal.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/typeops.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/types.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/typestate.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/types_utils.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/typetraverser.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/typevars.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/typevartuples.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/type_visitor.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/util.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/visitor.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/__init__.cp312-win_amd64.pyd",
+      "bytes": 10240
+    },
+    {
+      "path": "_internal/mypy/plugins/common.cp312-win_amd64.pyd",
+      "bytes": 10752
+    },
+    {
+      "path": "_internal/mypy/plugins/dataclasses.cp312-win_amd64.pyd",
+      "bytes": 10752
+    },
+    {
+      "path": "_internal/mypy/server/trigger.cp312-win_amd64.pyd",
+      "bytes": 10752
+    },
+    {
+      "path": "_internal/opentelemetry_api-1.46.1.dist-info/entry_points.txt",
+      "bytes": 670
+    },
+    {
+      "path": "_internal/opentelemetry_api-1.46.1.dist-info/INSTALLER",
+      "bytes": 4
+    },
+    {
+      "path": "_internal/opentelemetry_api-1.46.1.dist-info/METADATA",
+      "bytes": 1462
+    },
+    {
+      "path": "_internal/opentelemetry_api-1.46.1.dist-info/RECORD",
+      "bytes": 6995
+    },
+    {
+      "path": "_internal/opentelemetry_api-1.46.1.dist-info/REQUESTED",
+      "bytes": 0
+    },
+    {
+      "path": "_internal/opentelemetry_api-1.46.1.dist-info/WHEEL",
+      "bytes": 87
+    },
+    {
+      "path": "_internal/opentelemetry_api-1.46.1.dist-info/licenses/LICENSE",
+      "bytes": 11357
+    },
+    {
+      "path": "_internal/PIL/_avif.cp312-win_amd64.pyd",
+      "bytes": 7893504
+    },
+    {
+      "path": "_internal/PIL/_imaging.cp312-win_amd64.pyd",
+      "bytes": 2662400
+    },
+    {
+      "path": "_internal/PIL/_imagingcms.cp312-win_amd64.pyd",
+      "bytes": 275456
+    },
+    {
+      "path": "_internal/PIL/_imagingft.cp312-win_amd64.pyd",
+      "bytes": 2250752
+    },
+    {
+      "path": "_internal/PIL/_imagingtk.cp312-win_amd64.pyd",
+      "bytes": 14336
+    },
+    {
+      "path": "_internal/PIL/_webp.cp312-win_amd64.pyd",
+      "bytes": 415744
+    },
+    {
+      "path": "_internal/pluggy-1.7.0.dist-info/INSTALLER",
+      "bytes": 4
+    },
+    {
+      "path": "_internal/pluggy-1.7.0.dist-info/METADATA",
+      "bytes": 4966
+    },
+    {
+      "path": "_internal/pluggy-1.7.0.dist-info/RECORD",
+      "bytes": 2231
+    },
+    {
+      "path": "_internal/pluggy-1.7.0.dist-info/REQUESTED",
+      "bytes": 0
+    },
+    {
+      "path": "_internal/pluggy-1.7.0.dist-info/top_level.txt",
+      "bytes": 7
+    },
+    {
+      "path": "_internal/pluggy-1.7.0.dist-info/WHEEL",
+      "bytes": 91
+    },
+    {
+      "path": "_internal/pluggy-1.7.0.dist-info/licenses/LICENSE",
+      "bytes": 1110
+    },
+    {
+      "path": "_internal/pydantic-2.14.4.dist-info/INSTALLER",
+      "bytes": 4
+    },
+    {
+      "path": "_internal/pydantic-2.14.4.dist-info/METADATA",
+      "bytes": 143988
+    },
+    {
+      "path": "_internal/pydantic-2.14.4.dist-info/RECORD",
+      "bytes": 15682
+    },
+    {
+      "path": "_internal/pydantic-2.14.4.dist-info/REQUESTED",
+      "bytes": 0
+    },
+    {
+      "path": "_internal/pydantic-2.14.4.dist-info/WHEEL",
+      "bytes": 87
+    },
+    {
+      "path": "_internal/pydantic-2.14.4.dist-info/licenses/LICENSE",
+      "bytes": 1129
+    },
+    {
+      "path": "_internal/pydantic_core/_pydantic_core.cp312-win_amd64.pyd",
+      "bytes": 5785600
+    },
+    {
+      "path": "_internal/setuptools/_vendor/jaraco/text/Lorem ipsum.txt",
+      "bytes": 1335
+    },
+    {
+      "path": "_internal/sqlalchemy/engine/_processors_cy.cp312-win_amd64.pyd",
+      "bytes": 72192
+    },
+    {
+      "path": "_internal/sqlalchemy/engine/_result_cy.cp312-win_amd64.pyd",
+      "bytes": 175104
+    },
+    {
+      "path": "_internal/sqlalchemy/engine/_row_cy.cp312-win_amd64.pyd",
+      "bytes": 74752
+    },
+    {
+      "path": "_internal/sqlalchemy/engine/_util_cy.cp312-win_amd64.pyd",
+      "bytes": 54784
+    },
+    {
+      "path": "_internal/sqlalchemy/sql/_cache_key_cy.cp312-win_amd64.pyd",
+      "bytes": 109056
+    },
+    {
+      "path": "_internal/sqlalchemy/sql/_util_cy.cp312-win_amd64.pyd",
+      "bytes": 71168
+    },
+    {
+      "path": "_internal/sqlalchemy/util/_collections_cy.cp312-win_amd64.pyd",
+      "bytes": 155648
+    },
+    {
+      "path": "_internal/sqlalchemy/util/_immutabledict_cy.cp312-win_amd64.pyd",
+      "bytes": 94208
+    },
+    {
+      "path": "_internal/watchfiles/_rust_notify.pyd",
+      "bytes": 635904
+    },
+    {
+      "path": "_internal/websockets/speedups.cp312-win_amd64.pyd",
+      "bytes": 11264
+    },
+    {
+      "path": "_internal/websockets-17.4.dist-info/entry_points.txt",
+      "bytes": 51
+    },
+    {
+      "path": "_internal/websockets-17.4.dist-info/INSTALLER",
+      "bytes": 4
+    },
+    {
+      "path": "_internal/websockets-17.4.dist-info/METADATA",
+      "bytes": 6506
+    },
+    {
+      "path": "_internal/websockets-17.4.dist-info/RECORD",
+      "bytes": 8263
+    },
+    {
+      "path": "_internal/websockets-17.4.dist-info/REQUESTED",
+      "bytes": 0
+    },
+    {
+      "path": "_internal/websockets-17.4.dist-info/top_level.txt",
+      "bytes": 11
+    },
+    {
+      "path": "_internal/websockets-17.4.dist-info/WHEEL",
+      "bytes": 101
+    },
+    {
+      "path": "_internal/websockets-17.4.dist-info/licenses/LICENSE",
+      "bytes": 1538
+    },
+    {
+      "path": "_internal/yaml/_yaml.cp312-win_amd64.pyd",
+      "bytes": 252416
+    }
+  ],
+  "frozen_top_level_modules": [
+    "PIL",
+    "__future__",
+    "_aix_support",
+    "_compat_pickle",
+    "_compression",
+    "_distutils_hack",
+    "_osx_support",
+    "_py_abc",
+    "_pydatetime",
+    "_pydecimal",
+    "_pytest",
+    "_sitebuiltins",
+    "_strptime",
+    "_threading_local",
+    "aiosqlite",
+    "annotated_doc",
+    "annotated_types",
+    "anyio",
+    "app",
+    "argparse",
+    "ast",
+    "ast_serialize",
+    "asyncio",
+    "base64",
+    "bdb",
+    "bisect",
+    "bz2",
+    "calendar",
+    "certifi",
+    "click",
+    "cmd",
+    "code",
+    "codeop",
+    "colorama",
+    "colorsys",
+    "concurrent",
+    "configparser",
+    "contextlib",
+    "contextvars",
+    "copy",
+    "csv",
+    "ctypes",
+    "curses",
+    "dataclasses",
+    "datetime",
+    "decimal",
+    "difflib",
+    "dis",
+    "doctest",
+    "dotenv",
+    "email",
+    "fastapi",
+    "fnmatch",
+    "fractions",
+    "ftplib",
+    "getopt",
+    "getpass",
+    "gettext",
+    "glob",
+    "greenlet",
+    "gzip",
+    "h11",
+    "hashlib",
+    "hmac",
+    "html",
+    "http",
+    "httpcore",
+    "httptools",
+    "httpx",
+    "idna",
+    "importlib",
+    "iniconfig",
+    "inspect",
+    "ipaddress",
+    "json",
+    "librt",
+    "logging",
+    "lzma",
+    "mimetypes",
+    "multiprocessing",
+    "mypy",
+    "mypy_extensions",
+    "netrc",
+    "networkx",
+    "nturl2path",
+    "numbers",
+    "opcode",
+    "opentelemetry",
+    "packaging",
+    "pathlib",
+    "pdb",
+    "pickle",
+    "pkgutil",
+    "platform",
+    "pluggy",
+    "pprint",
+    "py",
+    "py_compile",
+    "pydantic",
+    "pydantic_core",
+    "pydantic_settings",
+    "pydoc",
+    "pydoc_data",
+    "pygments",
+    "pystray",
+    "pytest",
+    "queue",
+    "quopri",
+    "random",
+    "rlcompleter",
+    "runpy",
+    "secrets",
+    "selectors",
+    "setuptools",
+    "shlex",
+    "shutil",
+    "signal",
+    "site",
+    "six",
+    "smtplib",
+    "socket",
+    "socketserver",
+    "sqlalchemy",
+    "sqlite3",
+    "ssl",
+    "starlette",
+    "statistics",
+    "string",
+    "stringprep",
+    "subprocess",
+    "sysconfig",
+    "tarfile",
+    "tempfile",
+    "textwrap",
+    "threading",
+    "token",
+    "tokenize",
+    "tomllib",
+    "tracemalloc",
+    "tty",
+    "typing",
+    "typing_extensions",
+    "typing_inspection",
+    "unittest",
+    "urllib",
+    "uuid",
+    "uvicorn",
+    "watchfiles",
+    "webbrowser",
+    "websockets",
+    "wheel",
+    "xml",
+    "xmlrpc",
+    "yaml",
+    "zipfile",
+    "zipimport",
+    "zoneinfo"
+  ],
+  "python_backend": [
+    {
+      "name": "aiosqlite",
+      "version": "0.22.1",
+      "license_expression": null,
+      "license": null,
+      "classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ]
+    },
+    {
+      "name": "alembic",
+      "version": "1.20.1",
+      "license_expression": "MIT",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "annotated-doc",
+      "version": "0.0.7",
+      "license_expression": "MIT",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "license_expression": "MIT",
+      "license": null,
+      "classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ]
+    },
+    {
+      "name": "anyio",
+      "version": "4.16.0",
+      "license_expression": "MIT",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "ast_serialize",
+      "version": "0.13.1",
+      "license_expression": "MIT",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "certifi",
+      "version": "2026.11.20",
+      "license_expression": null,
+      "license": "MPL-2.0",
+      "classifiers": [
+        "License :: OSI Approved :: Mozilla Public License 2.0 (MPL 2.0)"
+      ]
+    },
+    {
+      "name": "click",
+      "version": "8.5.1",
+      "license_expression": "BSD-3-Clause",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "colorama",
+      "version": "0.4.6",
+      "license_expression": null,
+      "license": null,
+      "classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ]
+    },
+    {
+      "name": "coverage",
+      "version": "7.18.0",
+      "license_expression": null,
+      "license": "Apache-2.0",
+      "classifiers": []
+    },
+    {
+      "name": "fastapi",
+      "version": "0.168.1",
+      "license_expression": "MIT",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "greenlet",
+      "version": "3.5.6",
+      "license_expression": "MIT AND PSF-2.0",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "h11",
+      "version": "0.16.0",
+      "license_expression": null,
+      "license": "MIT",
+      "classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ]
+    },
+    {
+      "name": "httpcore",
+      "version": "1.0.9",
+      "license_expression": "BSD-3-Clause",
+      "license": null,
+      "classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ]
+    },
+    {
+      "name": "httptools",
+      "version": "0.9.0",
+      "license_expression": "MIT",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "httpx",
+      "version": "0.29.0",
+      "license_expression": "BSD-3-Clause",
+      "license": null,
+      "classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ]
+    },
+    {
+      "name": "idna",
+      "version": "3.22",
+      "license_expression": "BSD-3-Clause",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "iniconfig",
+      "version": "2.3.1",
+      "license_expression": "MIT",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "librt",
+      "version": "0.17.0",
+      "license_expression": "MIT",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "Mako",
+      "version": "1.4.3",
+      "license_expression": "MIT",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "MarkupSafe",
+      "version": "3.0.4",
+      "license_expression": "BSD-3-Clause",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "mypy",
+      "version": "2.4.1",
+      "license_expression": "MIT",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "mypy_extensions",
+      "version": "1.2.0",
+      "license_expression": "MIT",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "networkx",
+      "version": "3.7",
+      "license_expression": "BSD-3-Clause",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "opentelemetry-api",
+      "version": "1.46.1",
+      "license_expression": "Apache-2.0",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "packaging",
+      "version": "26.4",
+      "license_expression": "Apache-2.0 OR BSD-2-Clause",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "pathspec",
+      "version": "1.1.1",
+      "license_expression": null,
+      "license": null,
+      "classifiers": [
+        "License :: OSI Approved :: Mozilla Public License 2.0 (MPL 2.0)"
+      ]
+    },
+    {
+      "name": "pip",
+      "version": "26.3.1",
+      "license_expression": "MIT",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "pluggy",
+      "version": "1.7.0",
+      "license_expression": null,
+      "license": "MIT",
+      "classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ]
+    },
+    {
+      "name": "pydantic",
+      "version": "2.14.4",
+      "license_expression": "MIT",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "pydantic-settings",
+      "version": "2.16.4",
+      "license_expression": "MIT",
+      "license": null,
+      "classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ]
+    },
+    {
+      "name": "pydantic_core",
+      "version": "2.50.5",
+      "license_expression": "MIT",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "Pygments",
+      "version": "2.21.0",
+      "license_expression": "BSD-2-Clause",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "pytest",
+      "version": "9.2.0",
+      "license_expression": "MIT",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "pytest-asyncio",
+      "version": "1.5.0",
+      "license_expression": "Apache-2.0",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "pytest-cov",
+      "version": "7.1.0",
+      "license_expression": "MIT",
+      "license": null,
+      "classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ]
+    },
+    {
+      "name": "python-dotenv",
+      "version": "1.2.4",
+      "license_expression": null,
+      "license": "BSD-3-Clause",
+      "classifiers": []
+    },
+    {
+      "name": "PyYAML",
+      "version": "6.0.4",
+      "license_expression": null,
+      "license": "MIT",
+      "classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ]
+    },
+    {
+      "name": "ruff",
+      "version": "0.17.7",
+      "license_expression": "MIT",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "setuptools",
+      "version": "84.2.1",
+      "license_expression": "MIT",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "SQLAlchemy",
+      "version": "2.1.10",
+      "license_expression": "MIT",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "starlette",
+      "version": "1.10.0",
+      "license_expression": "BSD-3-Clause",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "synapse-backend",
+      "version": "0.1.0",
+      "license_expression": null,
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "license_expression": "MIT",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "license_expression": "PSF-2.0",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "uvicorn",
+      "version": "0.57.0",
+      "license_expression": "BSD-3-Clause",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "watchfiles",
+      "version": "1.3.0",
+      "license_expression": null,
+      "license": "MIT",
+      "classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ]
+    },
+    {
+      "name": "websockets",
+      "version": "17.4",
+      "license_expression": "BSD-3-Clause",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "wheel",
+      "version": "0.48.0",
+      "license_expression": "MIT",
+      "license": null,
+      "classifiers": []
+    }
+  ],
+  "python_packaging": [
+    {
+      "name": "aiosqlite",
+      "version": "0.22.1",
+      "license_expression": null,
+      "license": null,
+      "classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ]
+    },
+    {
+      "name": "alembic",
+      "version": "1.20.1",
+      "license_expression": "MIT",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "altgraph",
+      "version": "0.17.5",
+      "license_expression": null,
+      "license": "MIT",
+      "classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ]
+    },
+    {
+      "name": "annotated-doc",
+      "version": "0.0.7",
+      "license_expression": "MIT",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "license_expression": "MIT",
+      "license": null,
+      "classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ]
+    },
+    {
+      "name": "anyio",
+      "version": "4.16.0",
+      "license_expression": "MIT",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "ast_serialize",
+      "version": "0.13.1",
+      "license_expression": "MIT",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "bottle",
+      "version": "0.13.5",
+      "license_expression": null,
+      "license": "MIT",
+      "classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ]
+    },
+    {
+      "name": "certifi",
+      "version": "2026.11.20",
+      "license_expression": null,
+      "license": "MPL-2.0",
+      "classifiers": [
+        "License :: OSI Approved :: Mozilla Public License 2.0 (MPL 2.0)"
+      ]
+    },
+    {
+      "name": "cffi",
+      "version": "2.1.1",
+      "license_expression": "MIT-0",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "click",
+      "version": "8.5.1",
+      "license_expression": "BSD-3-Clause",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "clr_loader",
+      "version": "0.3.1",
+      "license_expression": null,
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "colorama",
+      "version": "0.4.6",
+      "license_expression": null,
+      "license": null,
+      "classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ]
+    },
+    {
+      "name": "coverage",
+      "version": "7.18.0",
+      "license_expression": null,
+      "license": "Apache-2.0",
+      "classifiers": []
+    },
+    {
+      "name": "fastapi",
+      "version": "0.168.1",
+      "license_expression": "MIT",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "greenlet",
+      "version": "3.5.6",
+      "license_expression": "MIT AND PSF-2.0",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "h11",
+      "version": "0.16.0",
+      "license_expression": null,
+      "license": "MIT",
+      "classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ]
+    },
+    {
+      "name": "httpcore",
+      "version": "1.0.9",
+      "license_expression": "BSD-3-Clause",
+      "license": null,
+      "classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ]
+    },
+    {
+      "name": "httptools",
+      "version": "0.9.0",
+      "license_expression": "MIT",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "httpx",
+      "version": "0.29.0",
+      "license_expression": "BSD-3-Clause",
+      "license": null,
+      "classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ]
+    },
+    {
+      "name": "idna",
+      "version": "3.22",
+      "license_expression": "BSD-3-Clause",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "iniconfig",
+      "version": "2.3.1",
+      "license_expression": "MIT",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "librt",
+      "version": "0.17.0",
+      "license_expression": "MIT",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "Mako",
+      "version": "1.4.3",
+      "license_expression": "MIT",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "MarkupSafe",
+      "version": "3.0.4",
+      "license_expression": "BSD-3-Clause",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "mypy",
+      "version": "2.4.1",
+      "license_expression": "MIT",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "mypy_extensions",
+      "version": "1.2.0",
+      "license_expression": "MIT",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "networkx",
+      "version": "3.7",
+      "license_expression": "BSD-3-Clause",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "opentelemetry-api",
+      "version": "1.46.1",
+      "license_expression": "Apache-2.0",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "packaging",
+      "version": "26.4",
+      "license_expression": "Apache-2.0 OR BSD-2-Clause",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "pathspec",
+      "version": "1.1.1",
+      "license_expression": null,
+      "license": null,
+      "classifiers": [
+        "License :: OSI Approved :: Mozilla Public License 2.0 (MPL 2.0)"
+      ]
+    },
+    {
+      "name": "pefile",
+      "version": "2024.8.26",
+      "license_expression": null,
+      "license": "MIT",
+      "classifiers": []
+    },
+    {
+      "name": "pillow",
+      "version": "13.0.0",
+      "license_expression": "MIT-CMU",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "pip",
+      "version": "26.3.1",
+      "license_expression": "MIT",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "pluggy",
+      "version": "1.7.0",
+      "license_expression": null,
+      "license": "MIT",
+      "classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ]
+    },
+    {
+      "name": "proxy_tools",
+      "version": "0.1.0",
+      "license_expression": null,
+      "license": "MIT",
+      "classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ]
+    },
+    {
+      "name": "pycparser",
+      "version": "3.12",
+      "license_expression": "BSD-3-Clause",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "pydantic",
+      "version": "2.14.4",
+      "license_expression": "MIT",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "pydantic-settings",
+      "version": "2.16.4",
+      "license_expression": "MIT",
+      "license": null,
+      "classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ]
+    },
+    {
+      "name": "pydantic_core",
+      "version": "2.50.5",
+      "license_expression": "MIT",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "Pygments",
+      "version": "2.21.0",
+      "license_expression": "BSD-2-Clause",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "pyinstaller",
+      "version": "6.22.3",
+      "license_expression": null,
+      "license": "GPLv2-or-later with a special exception which allows to use PyInstaller to build and distribute non-free programs (including commercial ones)",
+      "classifiers": [
+        "License :: OSI Approved :: GNU General Public License v2 (GPLv2)"
+      ]
+    },
+    {
+      "name": "pyinstaller-hooks-contrib",
+      "version": "2026.11",
+      "license_expression": null,
+      "license": null,
+      "classifiers": [
+        "License :: OSI Approved :: Apache Software License",
+        "License :: OSI Approved :: GNU General Public License v2 (GPLv2)"
+      ]
+    },
+    {
+      "name": "pystray",
+      "version": "0.19.5",
+      "license_expression": null,
+      "license": "LGPLv3",
+      "classifiers": [
+        "License :: OSI Approved :: GNU Lesser General Public License v3 (LGPLv3)"
+      ]
+    },
+    {
+      "name": "pytest",
+      "version": "9.2.0",
+      "license_expression": "MIT",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "pytest-asyncio",
+      "version": "1.5.0",
+      "license_expression": "Apache-2.0",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "pytest-cov",
+      "version": "7.1.0",
+      "license_expression": "MIT",
+      "license": null,
+      "classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ]
+    },
+    {
+      "name": "python-dotenv",
+      "version": "1.2.4",
+      "license_expression": null,
+      "license": "BSD-3-Clause",
+      "classifiers": []
+    },
+    {
+      "name": "pythonnet",
+      "version": "3.2.1",
+      "license_expression": "MIT",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "pywebview",
+      "version": "6.2.1",
+      "license_expression": null,
+      "license": "BSD 3-Clause License\n\nCopyright (c) 2014-2017, Roman Sirokov\nAll rights reserved.\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are met:\n\n* Redistributions of source code must retain the above copyright notice, this\n  list of conditions and the following disclaimer.\n\n* Redistributions in binary form must reproduce the above copyright notice,\n  this list of conditions and the following disclaimer in the documentation\n  and/or other materials provided with the distribution.\n\n* Neither the name of the copyright holder nor the names of its\n  contributors may be used to endorse or promote products derived from\n  this software without specific prior written permission.\n\nTHIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\"\nAND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE\nIMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE\nDISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE\nFOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL\nDAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR\nSERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER\nCAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,\nOR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE\nOF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.\n",
+      "classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ]
+    },
+    {
+      "name": "pywin32-ctypes",
+      "version": "0.2.3",
+      "license_expression": null,
+      "license": "BSD-3-Clause",
+      "classifiers": []
+    },
+    {
+      "name": "PyYAML",
+      "version": "6.0.4",
+      "license_expression": null,
+      "license": "MIT",
+      "classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ]
+    },
+    {
+      "name": "ruff",
+      "version": "0.17.7",
+      "license_expression": "MIT",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "setuptools",
+      "version": "84.2.1",
+      "license_expression": "MIT",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "six",
+      "version": "1.17.0",
+      "license_expression": null,
+      "license": "MIT",
+      "classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ]
+    },
+    {
+      "name": "SQLAlchemy",
+      "version": "2.1.10",
+      "license_expression": "MIT",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "starlette",
+      "version": "1.10.0",
+      "license_expression": "BSD-3-Clause",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "license_expression": "MIT",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "license_expression": "PSF-2.0",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "uvicorn",
+      "version": "0.57.0",
+      "license_expression": "BSD-3-Clause",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "watchfiles",
+      "version": "1.3.0",
+      "license_expression": null,
+      "license": "MIT",
+      "classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ]
+    },
+    {
+      "name": "websockets",
+      "version": "17.4",
+      "license_expression": "BSD-3-Clause",
+      "license": null,
+      "classifiers": []
+    },
+    {
+      "name": "wheel",
+      "version": "0.48.0",
+      "license_expression": "MIT",
+      "license": null,
+      "classifiers": []
+    }
+  ],
+  "npm_lock_entries": [
+    {
+      "Package": "node_modules/@adobe/css-tools",
+      "Version": "4.5.0",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@axe-core/playwright",
+      "Version": "4.14.1",
+      "License": "MPL-2.0",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@babel/code-frame",
+      "Version": "7.29.17",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@babel/compat-data",
+      "Version": "7.29.17",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@babel/core",
+      "Version": "7.29.19",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@babel/generator",
+      "Version": "7.29.19",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@babel/helper-compilation-targets",
+      "Version": "7.29.17",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@babel/helper-globals",
+      "Version": "7.29.17",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@babel/helper-module-imports",
+      "Version": "7.29.17",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@babel/helper-module-transforms",
+      "Version": "7.29.17",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@babel/helper-string-parser",
+      "Version": "7.29.17",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@babel/helper-validator-identifier",
+      "Version": "7.29.17",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@babel/helper-validator-option",
+      "Version": "7.29.17",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@babel/helpers",
+      "Version": "7.29.19",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@babel/parser",
+      "Version": "7.29.19",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@babel/runtime",
+      "Version": "7.29.19",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@babel/template",
+      "Version": "7.29.17",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@babel/traverse",
+      "Version": "7.29.18",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@babel/types",
+      "Version": "7.29.18",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@cacheable/memory",
+      "Version": "2.2.0",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@cacheable/utils",
+      "Version": "2.5.0",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@eslint-community/eslint-utils",
+      "Version": "4.10.1",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@eslint-community/eslint-utils/node_modules/eslint-visitor-keys",
+      "Version": "3.4.3",
+      "License": "Apache-2.0",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@eslint-community/regexpp",
+      "Version": "4.12.4",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@eslint/config-array",
+      "Version": "0.23.7",
+      "License": "Apache-2.0",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@eslint/config-helpers",
+      "Version": "0.7.0",
+      "License": "Apache-2.0",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@eslint/core",
+      "Version": "1.2.1",
+      "License": "Apache-2.0",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@eslint/js",
+      "Version": "10.0.1",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@eslint/object-schema",
+      "Version": "3.0.5",
+      "License": "Apache-2.0",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@eslint/plugin-kit",
+      "Version": "0.7.3",
+      "License": "Apache-2.0",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@exodus/bytes",
+      "Version": "1.16.0",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@floating-ui/core",
+      "Version": "1.8.0",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@floating-ui/dom",
+      "Version": "1.8.0",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@floating-ui/react-dom",
+      "Version": "2.1.9",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@floating-ui/utils",
+      "Version": "0.2.12",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@fontsource-variable/inter",
+      "Version": "5.3.2",
+      "License": "OFL-1.1",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@fontsource-variable/manrope",
+      "Version": "5.3.2",
+      "License": "OFL-1.1",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@fontsource/instrument-serif",
+      "Version": "5.3.1",
+      "License": "OFL-1.1",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@humanfs/core",
+      "Version": "0.19.2",
+      "License": "Apache-2.0",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@humanfs/node",
+      "Version": "0.16.8",
+      "License": "Apache-2.0",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@humanfs/types",
+      "Version": "0.15.0",
+      "License": "Apache-2.0",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@humanwhocodes/module-importer",
+      "Version": "1.0.1",
+      "License": "Apache-2.0",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@humanwhocodes/retry",
+      "Version": "0.4.3",
+      "License": "Apache-2.0",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@isaacs/nonrecursive-glob-match",
+      "Version": "1.1.0",
+      "License": "BlueOak-1.0.0",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@jridgewell/gen-mapping",
+      "Version": "0.3.13",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@jridgewell/remapping",
+      "Version": "2.3.5",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@jridgewell/resolve-uri",
+      "Version": "3.1.3",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@jridgewell/sourcemap-codec",
+      "Version": "1.6.0",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@jridgewell/trace-mapping",
+      "Version": "0.3.31",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@keyv/bigmap",
+      "Version": "1.3.1",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@keyv/serialize",
+      "Version": "1.1.1",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@oxc-project/types",
+      "Version": "0.161.0",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@playwright/test",
+      "Version": "1.66.0",
+      "License": "Apache-2.0",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@radix-ui/react-arrow",
+      "Version": "1.1.20",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@radix-ui/react-collection",
+      "Version": "1.2.3",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@radix-ui/react-compose-refs",
+      "Version": "1.1.7",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@radix-ui/react-context",
+      "Version": "1.3.2",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@radix-ui/react-dialog",
+      "Version": "1.3.4",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@radix-ui/react-direction",
+      "Version": "1.2.2",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@radix-ui/react-dismissable-layer",
+      "Version": "1.2.4",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@radix-ui/react-focus-guards",
+      "Version": "1.2.2",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@radix-ui/react-focus-scope",
+      "Version": "1.3.4",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@radix-ui/react-id",
+      "Version": "1.1.6",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@radix-ui/react-popper",
+      "Version": "1.4.3",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@radix-ui/react-portal",
+      "Version": "1.2.3",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@radix-ui/react-presence",
+      "Version": "1.1.13",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@radix-ui/react-primitive",
+      "Version": "2.2.3",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@radix-ui/react-progress",
+      "Version": "1.2.4",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@radix-ui/react-roving-focus",
+      "Version": "1.2.4",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@radix-ui/react-select",
+      "Version": "2.4.4",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@radix-ui/react-slot",
+      "Version": "1.5.3",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@radix-ui/react-tabs",
+      "Version": "1.2.4",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@radix-ui/react-tooltip",
+      "Version": "1.4.4",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@radix-ui/react-use-callback-ref",
+      "Version": "1.1.7",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@radix-ui/react-use-controllable-state",
+      "Version": "1.3.3",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@radix-ui/react-use-effect-event",
+      "Version": "0.0.7",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@radix-ui/react-use-is-hydrated",
+      "Version": "0.1.5",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@radix-ui/react-use-layout-effect",
+      "Version": "1.1.6",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@radix-ui/react-use-size",
+      "Version": "1.1.7",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@radix-ui/react-visually-hidden",
+      "Version": "1.2.16",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@radix-ui/utils",
+      "Version": "0.0.5",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@rolldown/binding-android-arm-eabi",
+      "Version": "1.4.0",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "True"
+    },
+    {
+      "Package": "node_modules/@rolldown/binding-android-arm64",
+      "Version": "1.4.0",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "True"
+    },
+    {
+      "Package": "node_modules/@rolldown/binding-darwin-arm64",
+      "Version": "1.4.0",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "True"
+    },
+    {
+      "Package": "node_modules/@rolldown/binding-darwin-x64",
+      "Version": "1.4.0",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "True"
+    },
+    {
+      "Package": "node_modules/@rolldown/binding-freebsd-x64",
+      "Version": "1.4.0",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "True"
+    },
+    {
+      "Package": "node_modules/@rolldown/binding-linux-arm-gnueabihf",
+      "Version": "1.4.0",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "True"
+    },
+    {
+      "Package": "node_modules/@rolldown/binding-linux-arm64-gnu",
+      "Version": "1.4.0",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "True"
+    },
+    {
+      "Package": "node_modules/@rolldown/binding-linux-arm64-musl",
+      "Version": "1.4.0",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "True"
+    },
+    {
+      "Package": "node_modules/@rolldown/binding-linux-ppc64-gnu",
+      "Version": "1.4.0",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "True"
+    },
+    {
+      "Package": "node_modules/@rolldown/binding-linux-s390x-gnu",
+      "Version": "1.4.0",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "True"
+    },
+    {
+      "Package": "node_modules/@rolldown/binding-linux-x64-gnu",
+      "Version": "1.4.0",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "True"
+    },
+    {
+      "Package": "node_modules/@rolldown/binding-linux-x64-musl",
+      "Version": "1.4.0",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "True"
+    },
+    {
+      "Package": "node_modules/@rolldown/binding-openharmony-arm64",
+      "Version": "1.4.0",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "True"
+    },
+    {
+      "Package": "node_modules/@rolldown/binding-wasm32-wasi",
+      "Version": "1.4.0",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "True"
+    },
+    {
+      "Package": "node_modules/@rolldown/binding-win32-arm64-msvc",
+      "Version": "1.4.0",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "True"
+    },
+    {
+      "Package": "node_modules/@rolldown/binding-win32-x64-msvc",
+      "Version": "1.4.0",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "True"
+    },
+    {
+      "Package": "node_modules/@rolldown/pluginutils",
+      "Version": "1.1.2",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@tailwindcss/node",
+      "Version": "4.3.5",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@tailwindcss/oxide",
+      "Version": "4.3.5",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@tailwindcss/oxide-android-arm64",
+      "Version": "4.3.5",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "True"
+    },
+    {
+      "Package": "node_modules/@tailwindcss/oxide-darwin-arm64",
+      "Version": "4.3.5",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "True"
+    },
+    {
+      "Package": "node_modules/@tailwindcss/oxide-darwin-x64",
+      "Version": "4.3.5",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "True"
+    },
+    {
+      "Package": "node_modules/@tailwindcss/oxide-freebsd-x64",
+      "Version": "4.3.5",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "True"
+    },
+    {
+      "Package": "node_modules/@tailwindcss/oxide-linux-arm-gnueabihf",
+      "Version": "4.3.5",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "True"
+    },
+    {
+      "Package": "node_modules/@tailwindcss/oxide-linux-arm64-gnu",
+      "Version": "4.3.5",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "True"
+    },
+    {
+      "Package": "node_modules/@tailwindcss/oxide-linux-arm64-musl",
+      "Version": "4.3.5",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "True"
+    },
+    {
+      "Package": "node_modules/@tailwindcss/oxide-linux-x64-gnu",
+      "Version": "4.3.5",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "True"
+    },
+    {
+      "Package": "node_modules/@tailwindcss/oxide-linux-x64-musl",
+      "Version": "4.3.5",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "True"
+    },
+    {
+      "Package": "node_modules/@tailwindcss/oxide-wasm32-wasi",
+      "Version": "4.3.5",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "True"
+    },
+    {
+      "Package": "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@emnapi/core",
+      "Version": "1.11.3",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "True"
+    },
+    {
+      "Package": "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@emnapi/runtime",
+      "Version": "1.11.3",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "True"
+    },
+    {
+      "Package": "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@emnapi/wasi-threads",
+      "Version": "1.2.3",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "True"
+    },
+    {
+      "Package": "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@napi-rs/wasm-runtime",
+      "Version": "1.2.2",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "True"
+    },
+    {
+      "Package": "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@tybys/wasm-util",
+      "Version": "0.10.3",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "True"
+    },
+    {
+      "Package": "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/tslib",
+      "Version": "2.8.1",
+      "License": "0BSD",
+      "Development": "False",
+      "Optional": "True"
+    },
+    {
+      "Package": "node_modules/@tailwindcss/oxide-win32-arm64-msvc",
+      "Version": "4.3.5",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "True"
+    },
+    {
+      "Package": "node_modules/@tailwindcss/oxide-win32-x64-msvc",
+      "Version": "4.3.5",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "True"
+    },
+    {
+      "Package": "node_modules/@tailwindcss/vite",
+      "Version": "4.3.5",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@tanstack/query-core",
+      "Version": "5.108.7",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@tanstack/react-query",
+      "Version": "5.108.7",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@testing-library/dom",
+      "Version": "10.4.2",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@testing-library/jest-dom",
+      "Version": "8.0.0",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@testing-library/jest-dom/node_modules/dom-accessibility-api",
+      "Version": "0.6.3",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@testing-library/react",
+      "Version": "16.3.3",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@testing-library/user-event",
+      "Version": "14.6.15",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@types/aria-query",
+      "Version": "5.0.4",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@types/chai",
+      "Version": "5.2.3",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@types/d3-color",
+      "Version": "3.1.3",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@types/d3-drag",
+      "Version": "3.0.7",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@types/d3-interpolate",
+      "Version": "3.0.4",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@types/d3-selection",
+      "Version": "3.0.14",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@types/d3-transition",
+      "Version": "3.0.9",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@types/d3-zoom",
+      "Version": "3.0.9",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@types/deep-eql",
+      "Version": "4.0.2",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@types/estree",
+      "Version": "1.0.11",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@types/json-schema",
+      "Version": "7.0.15",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@types/node",
+      "Version": "26.6.12",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@types/react",
+      "Version": "19.3.4",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@types/react-dom",
+      "Version": "19.3.0",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@typescript-eslint/eslint-plugin",
+      "Version": "8.76.0",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@typescript-eslint/eslint-plugin/node_modules/ignore",
+      "Version": "7.0.17",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@typescript-eslint/parser",
+      "Version": "8.76.0",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@typescript-eslint/project-service",
+      "Version": "8.76.0",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@typescript-eslint/scope-manager",
+      "Version": "8.76.0",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@typescript-eslint/tsconfig-utils",
+      "Version": "8.76.0",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@typescript-eslint/type-utils",
+      "Version": "8.76.0",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@typescript-eslint/types",
+      "Version": "8.76.0",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@typescript-eslint/typescript-estree",
+      "Version": "8.76.0",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@typescript-eslint/typescript-estree/node_modules/semver",
+      "Version": "7.8.6",
+      "License": "ISC",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@typescript-eslint/utils",
+      "Version": "8.76.0",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@typescript-eslint/visitor-keys",
+      "Version": "8.76.0",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@vitejs/plugin-react",
+      "Version": "6.3.1",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@vitest/mocker",
+      "Version": "5.1.2",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@vitest/spy",
+      "Version": "5.1.2",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@xyflow/react",
+      "Version": "13.1.0",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/@xyflow/system",
+      "Version": "1.0.2",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/acorn",
+      "Version": "8.19.2",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/acorn-jsx",
+      "Version": "5.3.2",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/ajv",
+      "Version": "6.15.0",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/ansi-regex",
+      "Version": "5.0.1",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/ansi-styles",
+      "Version": "5.2.0",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/aria-query",
+      "Version": "5.3.0",
+      "License": "Apache-2.0",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/assertion-error",
+      "Version": "2.0.1",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/axe-core",
+      "Version": "4.14.1",
+      "License": "MPL-2.0",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/balanced-match",
+      "Version": "4.0.4",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/baseline-browser-mapping",
+      "Version": "2.11.44",
+      "License": "Apache-2.0",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/bcp-47",
+      "Version": "3.0.1",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/bcp-47-match",
+      "Version": "3.0.0",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/brace-expansion",
+      "Version": "5.1.4",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/browserslist",
+      "Version": "4.29.6",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/cacheable",
+      "Version": "2.5.0",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/caniuse-lite",
+      "Version": "1.0.30001833",
+      "License": "CC-BY-4.0",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/chai",
+      "Version": "6.3.0",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/character-entities",
+      "Version": "2.0.2",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/classcat",
+      "Version": "5.0.5",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/convert-source-map",
+      "Version": "2.0.0",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/cookie",
+      "Version": "1.1.1",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/cross-spawn",
+      "Version": "7.1.2",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/css.escape",
+      "Version": "1.5.1",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/csstype",
+      "Version": "3.2.4",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/d3-color",
+      "Version": "3.1.1",
+      "License": "ISC",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/d3-dispatch",
+      "Version": "3.0.2",
+      "License": "ISC",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/d3-drag",
+      "Version": "3.0.1",
+      "License": "ISC",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/d3-ease",
+      "Version": "3.0.2",
+      "License": "BSD-3-Clause",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/d3-interpolate",
+      "Version": "3.0.2",
+      "License": "ISC",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/d3-selection",
+      "Version": "3.0.1",
+      "License": "ISC",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/d3-timer",
+      "Version": "3.0.2",
+      "License": "ISC",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/d3-transition",
+      "Version": "3.0.2",
+      "License": "ISC",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/d3-zoom",
+      "Version": "3.0.1",
+      "License": "ISC",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/data-urls",
+      "Version": "8.0.0",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/debug",
+      "Version": "4.4.3",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/decimal.js",
+      "Version": "10.6.0",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/deep-is",
+      "Version": "0.1.4",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/dequal",
+      "Version": "2.0.3",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/detect-libc",
+      "Version": "2.1.2",
+      "License": "Apache-2.0",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/detect-node-es",
+      "Version": "1.1.0",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/dom-accessibility-api",
+      "Version": "0.5.16",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/electron-to-chromium",
+      "Version": "1.5.506",
+      "License": "ISC",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/enhanced-resolve",
+      "Version": "5.27.2",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/entities",
+      "Version": "9.0.0",
+      "License": "BSD-2-Clause",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/es-module-lexer",
+      "Version": "2.3.2",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/escalade",
+      "Version": "3.2.0",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/escape-string-regexp",
+      "Version": "4.0.0",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/eslint",
+      "Version": "10.17.0",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/eslint-plugin-react-hooks",
+      "Version": "7.1.1",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/eslint-plugin-react-refresh",
+      "Version": "0.5.8",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/eslint-scope",
+      "Version": "9.1.3",
+      "License": "BSD-2-Clause",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/eslint-visitor-keys",
+      "Version": "5.0.1",
+      "License": "Apache-2.0",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/espree",
+      "Version": "11.2.0",
+      "License": "BSD-2-Clause",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/esquery",
+      "Version": "1.7.0",
+      "License": "BSD-3-Clause",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/estraverse",
+      "Version": "5.3.0",
+      "License": "BSD-2-Clause",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/estree-walker",
+      "Version": "3.0.3",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/esutils",
+      "Version": "2.0.3",
+      "License": "BSD-2-Clause",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/expect-type",
+      "Version": "1.4.0",
+      "License": "Apache-2.0",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/fast-deep-equal",
+      "Version": "3.1.3",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/fast-json-stable-stringify",
+      "Version": "2.1.0",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/fast-levenshtein",
+      "Version": "2.0.6",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/fdir",
+      "Version": "6.5.0",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/file-entry-cache",
+      "Version": "11.1.5",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/find-up",
+      "Version": "5.0.0",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/flat-cache",
+      "Version": "6.1.23",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/flatted",
+      "Version": "3.6.1",
+      "License": "ISC",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/framer-motion",
+      "Version": "15.0.2",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/fsevents",
+      "Version": "2.3.3",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "True"
+    },
+    {
+      "Package": "node_modules/gensync",
+      "Version": "1.0.0-beta.2",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/get-nonce",
+      "Version": "1.0.1",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/glob-parent",
+      "Version": "6.0.2",
+      "License": "ISC",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/globals",
+      "Version": "17.15.0",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/graceful-fs",
+      "Version": "4.2.12",
+      "License": "BlueOak-1.0.0",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/hashery",
+      "Version": "1.5.1",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/hermes-estree",
+      "Version": "0.25.1",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/hermes-parser",
+      "Version": "0.25.1",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/hookified",
+      "Version": "1.15.1",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/html-encoding-sniffer",
+      "Version": "7.0.0",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/ignore",
+      "Version": "5.3.2",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/imurmurhash",
+      "Version": "0.1.4",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/indent-string",
+      "Version": "4.0.0",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/is-alphabetical",
+      "Version": "2.0.1",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/is-alphanumerical",
+      "Version": "2.0.1",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/is-decimal",
+      "Version": "2.0.1",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/is-extglob",
+      "Version": "2.1.1",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/is-glob",
+      "Version": "4.0.3",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/is-potential-custom-element-name",
+      "Version": "1.0.1",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/isexe",
+      "Version": "2.0.0",
+      "License": "ISC",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/jiti",
+      "Version": "2.7.0",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/js-tokens",
+      "Version": "4.0.0",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/jsdom",
+      "Version": "31.3.0",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/jsdom/node_modules/lru-cache",
+      "Version": "11.6.0",
+      "License": "BlueOak-1.0.0",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/jsesc",
+      "Version": "3.1.0",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/json-schema-traverse",
+      "Version": "0.4.1",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/json-stable-stringify-without-jsonify",
+      "Version": "1.0.1",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/json5",
+      "Version": "2.2.3",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/keyv",
+      "Version": "5.6.0",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/levn",
+      "Version": "0.4.1",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/lightningcss",
+      "Version": "1.33.0",
+      "License": "MPL-2.0",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/lightningcss-android-arm64",
+      "Version": "1.33.0",
+      "License": "MPL-2.0",
+      "Development": "False",
+      "Optional": "True"
+    },
+    {
+      "Package": "node_modules/lightningcss-darwin-arm64",
+      "Version": "1.33.0",
+      "License": "MPL-2.0",
+      "Development": "False",
+      "Optional": "True"
+    },
+    {
+      "Package": "node_modules/lightningcss-darwin-x64",
+      "Version": "1.33.0",
+      "License": "MPL-2.0",
+      "Development": "False",
+      "Optional": "True"
+    },
+    {
+      "Package": "node_modules/lightningcss-freebsd-x64",
+      "Version": "1.33.0",
+      "License": "MPL-2.0",
+      "Development": "False",
+      "Optional": "True"
+    },
+    {
+      "Package": "node_modules/lightningcss-linux-arm-gnueabihf",
+      "Version": "1.33.0",
+      "License": "MPL-2.0",
+      "Development": "False",
+      "Optional": "True"
+    },
+    {
+      "Package": "node_modules/lightningcss-linux-arm64-gnu",
+      "Version": "1.33.0",
+      "License": "MPL-2.0",
+      "Development": "False",
+      "Optional": "True"
+    },
+    {
+      "Package": "node_modules/lightningcss-linux-arm64-musl",
+      "Version": "1.33.0",
+      "License": "MPL-2.0",
+      "Development": "False",
+      "Optional": "True"
+    },
+    {
+      "Package": "node_modules/lightningcss-linux-x64-gnu",
+      "Version": "1.33.0",
+      "License": "MPL-2.0",
+      "Development": "False",
+      "Optional": "True"
+    },
+    {
+      "Package": "node_modules/lightningcss-linux-x64-musl",
+      "Version": "1.33.0",
+      "License": "MPL-2.0",
+      "Development": "False",
+      "Optional": "True"
+    },
+    {
+      "Package": "node_modules/lightningcss-win32-arm64-msvc",
+      "Version": "1.33.0",
+      "License": "MPL-2.0",
+      "Development": "False",
+      "Optional": "True"
+    },
+    {
+      "Package": "node_modules/lightningcss-win32-x64-msvc",
+      "Version": "1.33.0",
+      "License": "MPL-2.0",
+      "Development": "False",
+      "Optional": "True"
+    },
+    {
+      "Package": "node_modules/locate-path",
+      "Version": "6.0.0",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/lru-cache",
+      "Version": "5.1.1",
+      "License": "ISC",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/lucide-react",
+      "Version": "1.91.0",
+      "License": "ISC",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/lz-string",
+      "Version": "1.5.0",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/magic-string",
+      "Version": "1.4.5",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/min-indent",
+      "Version": "1.0.1",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/minimatch",
+      "Version": "11.0.13",
+      "License": "BlueOak-1.0.0",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/motion",
+      "Version": "15.0.2",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/motion-dom",
+      "Version": "15.0.2",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/motion-utils",
+      "Version": "15.0.0",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/ms",
+      "Version": "2.1.3",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/nanoid",
+      "Version": "3.3.20",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/napi-windows-process-start-time",
+      "Version": "0.1.0",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "True"
+    },
+    {
+      "Package": "node_modules/natural-compare",
+      "Version": "1.4.0",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/node-releases",
+      "Version": "2.0.69",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/obug",
+      "Version": "3.0.0",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/optionator",
+      "Version": "0.9.4",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/p-limit",
+      "Version": "3.1.0",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/p-locate",
+      "Version": "5.0.0",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/parse5",
+      "Version": "8.1.1",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/parse5-parser-stream",
+      "Version": "8.1.1",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/path-exists",
+      "Version": "4.0.0",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/path-key",
+      "Version": "3.1.1",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/picocolors",
+      "Version": "1.1.1",
+      "License": "ISC",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/picomatch",
+      "Version": "4.0.7",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/playwright",
+      "Version": "1.66.0",
+      "License": "Apache-2.0",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/playwright-core",
+      "Version": "1.66.0",
+      "License": "Apache-2.0",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/postcss",
+      "Version": "8.5.35",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/prelude-ls",
+      "Version": "1.2.1",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/prettier",
+      "Version": "3.10.3",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/pretty-format",
+      "Version": "27.5.1",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/punycode",
+      "Version": "2.3.1",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/qified",
+      "Version": "0.10.1",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/qified/node_modules/hookified",
+      "Version": "2.2.0",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/react",
+      "Version": "19.3.1",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/react-compiler-runtime",
+      "Version": "1.0.0",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/react-dom",
+      "Version": "19.3.1",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/react-is",
+      "Version": "17.0.2",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/react-remove-scroll",
+      "Version": "2.7.2",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/react-remove-scroll-bar",
+      "Version": "2.3.9",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/react-router",
+      "Version": "7.18.7",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/react-router-dom",
+      "Version": "7.18.7",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/react-style-singleton",
+      "Version": "2.2.3",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/redent",
+      "Version": "3.0.0",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/rolldown",
+      "Version": "1.4.0",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/saxes",
+      "Version": "6.0.0",
+      "License": "ISC",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/scheduler",
+      "Version": "0.28.0",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/semver",
+      "Version": "6.3.2",
+      "License": "ISC",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/set-cookie-parser",
+      "Version": "2.7.3",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/shebang-command",
+      "Version": "2.0.0",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/shebang-regex",
+      "Version": "3.0.0",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/source-map-js",
+      "Version": "1.3.0",
+      "License": "BSD-3-Clause",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/std-env",
+      "Version": "4.3.0",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/strip-indent",
+      "Version": "3.0.0",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/tailwindcss",
+      "Version": "4.3.5",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/tapable",
+      "Version": "2.3.6",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/tinybench",
+      "Version": "6.2.5",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/tinyexec",
+      "Version": "1.5.1",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/tinyglobby",
+      "Version": "0.2.17",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/tldts",
+      "Version": "7.6.8",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/tldts-core",
+      "Version": "7.6.8",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/tough-cookie",
+      "Version": "6.1.1",
+      "License": "BSD-3-Clause",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/tr46",
+      "Version": "7.0.0",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/ts-api-utils",
+      "Version": "2.5.0",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/tslib",
+      "Version": "2.9.1",
+      "License": "0BSD",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/type-check",
+      "Version": "0.4.0",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/typescript",
+      "Version": "6.0.3",
+      "License": "Apache-2.0",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/typescript-eslint",
+      "Version": "8.76.0",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/undici",
+      "Version": "8.14.1",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/undici-types",
+      "Version": "8.9.0",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/update-browserslist-db",
+      "Version": "1.4.0",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/uri-js",
+      "Version": "4.4.1",
+      "License": "BSD-2-Clause",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/use-callback-ref",
+      "Version": "1.3.3",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/use-sidecar",
+      "Version": "1.1.3",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/vite",
+      "Version": "8.4.3",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/vitest",
+      "Version": "5.1.2",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/w3c-xmlserializer",
+      "Version": "6.0.0",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/webidl-conversions",
+      "Version": "8.0.1",
+      "License": "BSD-2-Clause",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/whatwg-mimetype",
+      "Version": "5.0.0",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/whatwg-url",
+      "Version": "17.3.2",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/which",
+      "Version": "2.0.2",
+      "License": "ISC",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/why-is-node-running",
+      "Version": "3.2.1",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/word-wrap",
+      "Version": "1.2.5",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/xml-name-validator",
+      "Version": "5.0.0",
+      "License": "Apache-2.0",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/xmlchars",
+      "Version": "2.2.0",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/yallist",
+      "Version": "3.1.1",
+      "License": "ISC",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/yocto-queue",
+      "Version": "0.1.0",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/zod",
+      "Version": "4.6.7",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/zod-validation-error",
+      "Version": "4.0.2",
+      "License": "MIT",
+      "Development": "True",
+      "Optional": "False"
+    },
+    {
+      "Package": "node_modules/zustand",
+      "Version": "5.1.0",
+      "License": "MIT",
+      "Development": "False",
+      "Optional": "False"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "product": "SYNAPSE",
+  "version": "0.1.0",
+  "candidate_sha256": null,
+  "source_commit": null,
+  "reviewer": null,
+  "review_date": null,
+  "gates": {
+    "supported_native_runtime_and_security": {"status": "pending", "evidence": []},
+    "native_provenance_and_redistribution": {"status": "pending", "evidence": []},
+    "lgpl_corresponding_source_and_recombination": {"status": "pending", "evidence": []},
+    "mpl_source_availability": {"status": "pending", "evidence": []},
+    "final_notices_and_content_rights": {"status": "pending", "evidence": []},
+    "reviewed_source_and_reproducible_build": {"status": "pending", "evidence": []},
+    "local_regression_and_clean_machine_lifecycle": {"status": "pending", "evidence": []},
+    "remote_ci_and_secret_scan": {"status": "pending", "evidence": []},
+    "installer_signature_and_distribution_decision": {"status": "pending", "evidence": []}
+  }
+}

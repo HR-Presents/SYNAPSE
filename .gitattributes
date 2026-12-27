@@ -1,0 +1,4 @@
+
+
+# Preserve original third-party license bytes
+licenses/** -text

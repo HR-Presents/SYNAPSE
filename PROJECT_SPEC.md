@@ -1,35 +1,33 @@
-﻿# SYNAPSE Project Specification
+# SYNAPSE v0.1.0 project specification
 
-## Objective
+## Objective and audience
 
-Build an educational intelligence platform that measures
-understanding rather than answer memorization.
+Support learners rebuilding foundational technical, mathematical, scientific and business knowledge. The product prioritizes understanding and independent evidence over conversational answers alone. This release targets a local Windows learner with an optional local LLM.
 
-## Learning Workflow
+## Functional requirements and acceptance
 
-1. Select a learning topic.
-2. Complete diagnostic questions.
-3. Identify knowledge gaps and misconceptions.
-4. Generate a personalized learning path.
-5. Explore targeted explanations.
-6. Complete mastery assessments.
-7. Update the learner knowledge graph.
+| Requirement | Acceptance evidence |
+|---|---|
+| Subject selection and lessons | Curriculum API lists subjects; browser navigation and refresh pass |
+| Diagnostic evidence | Create a session, record all 24 answers for the tested subjects, compute results |
+| Adaptive path | Generate prerequisite-aware roadmap; verify available and locked concepts |
+| AI and curated tutoring | Both return structured explanations; real inference includes provider and generation metadata |
+| Mastery | Independent assessment grades against bank, updates progress only after passing |
+| Revision | Completed assessment generates a review due date; history retrievable |
+| Persistence | Recover active attempts and completed mastery after restart; preserve learner data during upgrade |
+| Accessibility | Automated checks across screens, keyboard/focus, narrow viewport and reduced motion |
+| Distribution | Standalone desktop launch and per-user installer |
+| Study Studio | Structured exploration, notebook, decision and pilot workflows; feature tests exist |
 
-## Constraints
+## Non-functional requirements
 
-- Zero paid-service budget.
-- Local AI inference.
-- Deterministic assessment verification where possible.
-- No fabricated learning or mastery results.
-- Accessible and responsive interface.
-- Initial curriculum: Linux and networking fundamentals.
+- Safe local defaults: loopback-only services, no mandatory cloud provider.
+- Deterministic mastery independent of AI output.
+- Structured API, repeatable test and build instructions.
+- Data preservation during application updates.
+- Accessible layouts and keyboard interaction.
+- Document known limitations, dependencies and evidence rather than claiming universal reliability.
 
-## Ownership
+## Scope exclusions and open acceptance
 
-Haziq:
-Backend, AI, diagnostics, knowledge graph, persistence,
-assessment verification, API and backend tests.
-
-Ruveeha:
-Frontend, product experience, curriculum presentation,
-visualization, API integration and frontend tests.
+Multi-user hosting, cloud synchronization, independent curriculum accreditation, controlled learner outcome studies, signed public distribution and exhaustive cross-platform/clean-machine compatibility are not established by the supplied audits. See [remaining work](TASKS.md).

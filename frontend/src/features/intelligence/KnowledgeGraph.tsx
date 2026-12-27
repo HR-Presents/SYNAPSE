@@ -350,6 +350,30 @@ function GraphCanvas({ graph, selectedId, onSelect, motionEnabled = true }: Know
         </label>
       </div>
 
+      <details className="graph-text-alternative">
+        <summary>Read concept relationships as a list</summary>
+        <ul>
+          {graph.nodes.map((node) => {
+            const prerequisites = graph.edges
+              .filter((edge) => edge.target === node.id)
+              .map((edge) => graph.nodes.find((item) => item.id === edge.source)?.label)
+              .filter((label): label is string => Boolean(label))
+            return (
+              <li key={node.id}>
+                <strong>{node.label}</strong>
+                <span>
+                  {statusLabels[node.status]}
+                  {node.status !== 'unknown' && ` / ${Math.round(node.mastery * 100)}% mastery`}
+                </span>
+                <span>
+                  Prerequisites: {prerequisites.length ? prerequisites.join(', ') : 'None'}
+                </span>
+              </li>
+            )
+          })}
+        </ul>
+      </details>
+
       <footer className="graph-footer">
         <div className="graph-legend">
           {(Object.keys(statusLabels) as Status[]).map((status) => (

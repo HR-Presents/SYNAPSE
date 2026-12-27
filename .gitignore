@@ -39,3 +39,10 @@ Thumbs.db
 .coverage
 .coverage.*
 htmlcov/
+
+# Desktop packaging
+.packaging/
+/build/
+/release-artifacts/
+
+/.packaging313/

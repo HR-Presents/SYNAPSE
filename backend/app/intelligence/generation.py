@@ -39,11 +39,14 @@ class StructuredInferenceClient:
         self,
         prompt: str,
         schema: type[T],
+        *,
+        study_mode: bool = False,
     ) -> tuple[T, GenerationMetadata]:
         if not prompt.strip():
             raise ValueError("Generation prompt cannot be empty.")
 
-        if len(prompt) > 12000:
+        prompt_limit = 18000 if study_mode else 12000
+        if len(prompt) > prompt_limit:
             raise ValueError("Generation prompt exceeds size limit.")
 
         payload = {
@@ -54,12 +57,12 @@ class StructuredInferenceClient:
             "format": schema.model_json_schema(),
             "keep_alive": "5m",
             "options": {
-                "temperature": 0,
+                "temperature": 0.2 if study_mode else 0,
                 "presence_penalty": 0,
                 "top_k": 20,
                 "top_p": 0.9,
-                "num_ctx": 4096,
-                "num_predict": 768,
+                "num_ctx": 8192 if study_mode else 4096,
+                "num_predict": 1536 if study_mode else 768,
             },
         }
 

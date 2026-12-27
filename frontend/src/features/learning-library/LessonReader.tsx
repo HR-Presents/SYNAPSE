@@ -14,6 +14,56 @@ import {
 import { curriculum, getLessons, getCurriculumTitle, type CurriculumTopic } from './curriculum'
 import './lesson-reader.css'
 
+// Preserve the authored prose; only add reading breaks to longer passages.
+function ReadingParagraphs({ text }: { text: string }) {
+  const sentences = text.split(/(?<=[.!?])(?=\s+[A-Z])/)
+  // Keep equations, abbreviations and all original words intact.
+  const paragraphs: string[] = []
+  if (text.length <= 360) paragraphs.push(text)
+  else {
+    let current = ''
+    for (const sentence of sentences) {
+      current += sentence
+      if (current.length >= 240) {
+        paragraphs.push(current.trim())
+        current = ''
+      }
+    }
+    if (current.trim()) paragraphs.push(current.trim())
+  }
+  return (
+    <div className="lesson-prose">
+      {paragraphs.map((paragraph, index) => (
+        <p className="lesson-introduction" key={index}>
+          {paragraph}
+        </p>
+      ))}
+    </div>
+  )
+}
+
+function WorkedExamples({ text }: { text: string }) {
+  const parts = text.split(/(?=Worked example \d+:)/)
+  if (parts.length < 2) return <p>{text}</p>
+  return (
+    <div>
+      {parts
+        .filter((part) => part.trim())
+        .map((part, index) => {
+          const match = part.match(/^(Worked example \d+):\s*([\s\S]*)/)
+          return match ? (
+            <section className="worked-example" key={index}>
+              <h4>{match[1]}</h4>
+              <ReadingParagraphs text={match[2] ?? ''} />
+            </section>
+          ) : (
+            <p key={index}>{part}</p>
+          )
+        })}
+    </div>
+  )
+}
+
 interface LessonReaderProps {
   topicId: CurriculumTopic
   onExit: () => void
@@ -121,7 +171,6 @@ export function LessonReader({
 
         <div className="lesson-header-content">
           <div>
-            <span className="lesson-eyebrow">YOUR LEARNING JOURNEY</span>
             <h1>{title}</h1>
             <p>
               Explore concepts at your own pace and build a foundation for deeper understanding.
@@ -155,6 +204,16 @@ export function LessonReader({
             </p>
           </div>
 
+          <label className="lesson-mobile-picker">
+            Current lesson
+            <select value={index} onChange={(event) => setIndex(Number(event.target.value))}>
+              {lessons.map((item, position) => (
+                <option key={item.concept_id} value={position}>
+                  {position + 1}. {item.title}
+                </option>
+              ))}
+            </select>
+          </label>
           <nav aria-label="Course lessons">
             {lessons.map((item, position) => (
               <button
@@ -194,7 +253,7 @@ export function LessonReader({
               {lesson.title}
             </h2>
 
-            <p className="lesson-introduction">{lesson.explanation}</p>
+            <ReadingParagraphs text={lesson.explanation} />
           </div>
 
           <ConceptDiagram conceptId={lesson.concept_id} />
@@ -211,9 +270,8 @@ export function LessonReader({
           </section>
 
           <section className="lesson-example">
-            <span className="lesson-eyebrow">KNOWLEDGE IN PRACTICE</span>
             <h3>Practical example</h3>
-            <p>{lesson.example}</p>
+            <WorkedExamples text={lesson.example} />
           </section>
 
           <section className="lesson-practice">

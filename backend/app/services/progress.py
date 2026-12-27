@@ -1,3 +1,6 @@
+from dataclasses import asdict
+from datetime import UTC
+
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.engines.adaptive.engine import AdaptiveEngine
@@ -6,6 +9,7 @@ from app.engines.knowledge.graph import KnowledgeEngine
 from app.repositories.mastery import MasteryRepository
 from app.schemas.progress import AttemptSummary, LearnerProgress
 from app.services.diagnostics import DiagnosticService
+from app.services.revision import revision_schedule
 
 
 class ProgressService:
@@ -117,6 +121,11 @@ class ProgressService:
                 attempt_id=record.id,
                 concept_id=record.concept_id,
                 status=record.status,
+                completed_at=(
+                    record.completed_at.replace(tzinfo=UTC)
+                    if record.completed_at is not None
+                    else None
+                ),
                 score=(record.result["score"] if record.result is not None else None),
             )
             for record in records
@@ -149,4 +158,5 @@ class ProgressService:
             passed_attempts=sum(item.status == "passed" for item in attempts),
             failed_attempts=sum(item.status == "failed" for item in attempts),
             attempts=attempts,
+            revision_schedule=[asdict(item) for item in revision_schedule(attempts)],
         )

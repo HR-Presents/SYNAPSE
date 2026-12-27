@@ -9,6 +9,7 @@ interface Props {
   sessionId: string
   conceptId: string
   title: string
+  retention?: boolean
   onClose: () => void
 }
 
@@ -55,7 +56,13 @@ function errorMessage(reason: unknown) {
   return reason instanceof Error ? reason.message : 'Unable to complete the assessment request.'
 }
 
-export function MasteryWorkspace({ sessionId, conceptId, title, onClose }: Props) {
+export function MasteryWorkspace({
+  sessionId,
+  conceptId,
+  title,
+  retention = false,
+  onClose,
+}: Props) {
   const [assessment, setAssessment] = useState<Assessment | null>(null)
   const [result, setResult] = useState<Result | null>(null)
   const [answers, setAnswers] = useState<Answers>({})
@@ -83,7 +90,7 @@ export function MasteryWorkspace({ sessionId, conceptId, title, onClose }: Props
           .reverse()
           .find((item) => item.concept_id === conceptId && item.status !== 'active')
 
-        if (!active && previous && !retryRequested) {
+        if (!active && previous && !retryRequested && !retention) {
           const recovered = await learningEngineApi.getMasteryResult(
             sessionId,
             previous.attempt_id,
@@ -100,7 +107,9 @@ export function MasteryWorkspace({ sessionId, conceptId, title, onClose }: Props
           return
         }
 
-        const opened = await learningEngineApi.startMastery(sessionId, conceptId, controller.signal)
+        const opened = retention
+          ? await learningEngineApi.startRetention(sessionId, conceptId, controller.signal)
+          : await learningEngineApi.startMastery(sessionId, conceptId, controller.signal)
 
         if (controller.signal.aborted) return
 
@@ -128,7 +137,7 @@ export function MasteryWorkspace({ sessionId, conceptId, title, onClose }: Props
       controller.abort()
       request.current?.abort()
     }
-  }, [sessionId, conceptId, revision, retryRequested])
+  }, [sessionId, conceptId, revision, retryRequested, retention])
 
   function selectAnswer(questionId: string, index: number) {
     if (!assessment || busy || submitting.current) return
@@ -238,12 +247,14 @@ export function MasteryWorkspace({ sessionId, conceptId, title, onClose }: Props
     <section className="student-card mastery-workspace">
       <div className="student-section-title">
         <div>
-          <span className="student-kicker">Independent verification</span>
+          <span className="student-kicker">
+            {retention ? 'Retention verification' : 'Independent verification'}
+          </span>
           <h2>{title}</h2>
         </div>
 
         <button className="secondary-button" disabled={busy} onClick={onClose}>
-          Back to roadmap
+          {retention ? 'Back to revision queue' : 'Back to roadmap'}
         </button>
       </div>
 
@@ -272,7 +283,21 @@ export function MasteryWorkspace({ sessionId, conceptId, title, onClose }: Props
         <div className="mastery-result">
           <span className="student-kicker">Backend-verified result</span>
 
-          <h2>{result.mastery_verified ? 'Concept mastered' : 'Further review recommended'}</h2>
+          <h2>
+            {retention
+              ? result.passed
+                ? 'Retention verified'
+                : 'Recall needs reinforcement'
+              : result.mastery_verified
+                ? 'Concept mastered'
+                : 'Further review recommended'}
+          </h2>
+
+          {retention && (
+            <p>
+              Your historical mastery is preserved. Future revision dates reflect this assessment.
+            </p>
+          )}
 
           <strong className="mastery-score">{Math.round(result.score * 100)}%</strong>
 
@@ -301,7 +326,7 @@ export function MasteryWorkspace({ sessionId, conceptId, title, onClose }: Props
 
           <div className="student-actions">
             <button className="primary-button" onClick={onClose}>
-              Return to learning roadmap
+              {retention ? 'Return to revision queue' : 'Return to learning roadmap'}
             </button>
 
             {!result.passed && (
@@ -314,7 +339,8 @@ export function MasteryWorkspace({ sessionId, conceptId, title, onClose }: Props
       ) : assessment ? (
         <>
           <p>
-            Answer all questions independently. Mastery requires{' '}
+            Answer all questions independently.{' '}
+            {retention ? 'Retention verification requires' : 'Mastery requires'}{' '}
             {Math.round(assessment.passing_score * 100)}%.
           </p>
 
@@ -359,7 +385,7 @@ export function MasteryWorkspace({ sessionId, conceptId, title, onClose }: Props
               disabled={busy || answered !== assessment.total_questions}
               onClick={() => void submit()}
             >
-              Submit for mastery verification
+              {retention ? 'Submit retention assessment' : 'Submit for mastery verification'}
             </button>
 
             <button className="secondary-button" disabled={busy} onClick={onClose}>

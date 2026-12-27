@@ -1,3 +1,4 @@
+import { ArrowRight, ClipboardCheck, ChartNoAxesCombined, ShieldCheck } from 'lucide-react'
 import { useDiagnosticRequest } from './useDiagnosticRequest'
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { learningApi } from '../../services/api/learning'
@@ -594,21 +595,46 @@ export function LiveDiagnosticWorkflow({
         Return to workspace
       </button>
 
-      <p className="live-eyebrow">KNOWLEDGE INTELLIGENCE</p>
+      <p className="live-eyebrow">Diagnostic assessment</p>
 
       <h1>{topicTitle}</h1>
 
       {state.stage === 'ready' && (
-        <>
-          <h2>Discover what you understand.</h2>
-          <p>
-            Complete a diagnostic assessment to identify your strengths and areas for improvement.
-            Your responses are evaluated by SYNAPSE.
-          </p>
-          <button className="live-primary" onClick={() => void start()}>
-            Begin live assessment
-          </button>
-        </>
+        <section className="diagnostic-welcome">
+          <div className="diagnostic-welcome-copy">
+            <h2>Discover what you understand.</h2>
+            <p>
+              Identify your strengths and areas for improvement with a backend-scored diagnostic.
+            </p>
+            <button className="live-primary" onClick={() => void start()}>
+              Begin live assessment <ArrowRight size={17} aria-hidden="true" />
+            </button>
+          </div>
+          <div className="diagnostic-welcome-steps">
+            <h3>What to expect</h3>
+            <div>
+              <ClipboardCheck size={22} aria-hidden="true" />
+              <span>
+                <strong>Answer questions</strong>
+                <small>Choose an answer and rate your confidence.</small>
+              </span>
+            </div>
+            <div>
+              <ShieldCheck size={22} aria-hidden="true" />
+              <span>
+                <strong>Study at your pace</strong>
+                <small>Your responses are saved on this device as you work.</small>
+              </span>
+            </div>
+            <div>
+              <ChartNoAxesCombined size={22} aria-hidden="true" />
+              <span>
+                <strong>Understand your results</strong>
+                <small>Review mistakes and follow a personalized learning plan.</small>
+              </span>
+            </div>
+          </div>
+        </section>
       )}
 
       {historyError && (

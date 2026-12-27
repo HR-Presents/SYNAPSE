@@ -1,3 +1,4 @@
+import { RevisionQueue } from './RevisionQueue'
 import { useEffect, useState } from 'react'
 import { learningEngineApi } from '../../services/api/learning-engine'
 
@@ -163,6 +164,15 @@ export function VerifiedProgress({ sessions, onResume }: Props) {
               Some sessions could not be verified. Unavailable progress is excluded from the total.
             </p>
           )}
+
+          <RevisionQueue
+            entries={entries}
+            onResume={onResume}
+            onRefresh={() => {
+              setLoadedKey('')
+              setRevision((value) => value + 1)
+            }}
+          />
 
           {subjects.size > 0 && (
             <section
