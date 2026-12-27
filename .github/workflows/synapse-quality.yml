@@ -1,0 +1,99 @@
+name: SYNAPSE quality gates
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CI: 'true'
+  PYTHONUNBUFFERED: '1'
+
+jobs:
+  backend:
+    name: Backend lint and tests
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: backend/requirements.lock.txt
+      - name: Install locked dependencies
+        run: python -m pip install -r requirements.lock.txt
+      - name: Dependency integrity
+        run: python -m pip check
+      - name: Ruff lint
+        run: python -m ruff check app tests
+      - name: Ruff format
+        run: python -m ruff format --check app tests
+      - name: Backend tests
+        run: python -m pytest
+
+  frontend:
+    name: Frontend quality and build
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26.14.0'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+
+  documentation:
+    name: Documentation and OpenAPI
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python docs/tools/validate_docs.py
+
+  dependencies:
+    name: Dependency vulnerability checks
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26.14.0'
+      - name: Python lockfile vulnerability audit
+        run: |
+          python -m pip install pip-audit==2.10.1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m pip_audit -r backend/requirements.lock.txt
+      - name: Production npm dependency audit
+        working-directory: frontend
+        run: npm audit --omit=dev --audit-level=high

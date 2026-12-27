@@ -1,0 +1,119 @@
+/* Keyboard, reduced motion and reflow improvements. */
+.unified-app :is(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid #5942b8;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 2px #fff;
+}
+.unified-app .unified-sidebar :focus-visible,
+.unified-app .student-hero :focus-visible,
+.unified-app .synapse-knowledge-graph :focus-visible {
+  outline-color: #e4d9ff;
+  box-shadow: 0 0 0 2px #211b39;
+}
+.unified-app .skip-link:focus {
+  position: fixed;
+  z-index: 100;
+  top: 12px;
+  left: 12px;
+}
+.unified-app .main-content:focus-visible {
+  outline: 3px solid #5942b8;
+  outline-offset: -3px;
+}
+.unified-app .student-hero .student-kicker {
+  color: #e4d9ff;
+}
+.unified-app .studio-messages,
+.unified-app .studio-table {
+  min-width: 0;
+  max-width: 100%;
+  overscroll-behavior: contain;
+}
+.unified-app .studio :is(input[type='radio'], input[type='checkbox']) {
+  accent-color: var(--accent);
+  min-width: 18px;
+  min-height: 18px;
+  vertical-align: middle;
+}
+.unified-app .decision-explorer fieldset {
+  min-width: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 12px;
+}
+.unified-app .decision-explorer fieldset legend {
+  max-width: 100%;
+  padding-inline: 4px;
+  font-weight: 600;
+}
+.unified-app .decision-explorer fieldset label {
+  padding-block: 5px;
+  overflow-wrap: anywhere;
+}
+.unified-app .decision-explorer fieldset select {
+  max-width: 100%;
+}
+.unified-app .graph-text-alternative {
+  color: #eeeaf5;
+  background: #262137;
+  padding: 12px 16px;
+  border: 1px solid #655879;
+  border-radius: 8px;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+.unified-app .graph-text-alternative summary {
+  cursor: pointer;
+  font-weight: 600;
+  min-height: 28px;
+}
+.unified-app .graph-text-alternative ul {
+  margin: 12px 0 0;
+  padding-left: 22px;
+}
+.unified-app .graph-text-alternative li {
+  padding-block: 6px;
+}
+.unified-app .graph-text-alternative li span {
+  display: block;
+}
+.unified-app.motion-paused *,
+.unified-app.motion-paused *::before,
+.unified-app.motion-paused *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+@media (max-width: 760px) {
+  body:has(.unified-sidebar[data-open='true']) {
+    overflow: hidden;
+  }
+  .unified-app .navigation-close {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .unified-app .unified-nav-group button {
+    min-height: 44px;
+  }
+}
+@media (max-width: 360px) {
+  .unified-app .app-header {
+    flex-wrap: wrap;
+  }
+  .unified-app .app-header .motion-control {
+    min-height: 36px;
+  }
+  .unified-app .student-stats {
+    grid-template-columns: 1fr;
+  }
+}
+@media (forced-colors: active) {
+  .unified-app :is(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 3px solid Highlight;
+    box-shadow: none;
+  }
+  .unified-app .unified-nav-group button[aria-current='page'] {
+    border: 2px solid Highlight;
+  }
+}

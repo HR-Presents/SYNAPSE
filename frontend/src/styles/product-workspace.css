@@ -1,0 +1,114 @@
+/* Shared product workspace foundation.
+   Public homepage styles remain independent. */
+
+.product-workspace {
+  --background: #f5f6f9;
+  --surface: #ffffff;
+  --surface-raised: #f0f1f5;
+  --surface-lavender: #f0ebf8;
+  --surface-sage: #edf5ef;
+
+  --border: #e1e4eb;
+  --border-strong: #ccd1dc;
+
+  --text-primary: #252438;
+  --text-secondary: #525268;
+  --text-muted: #68697c;
+
+  --accent: #68518e;
+  --accent-hover: #534075;
+  --accent-soft: #ede8f7;
+
+  --success: #397453;
+  --warning: #95621f;
+  --danger: #a84646;
+
+  --radius-card: 12px;
+  --shadow-card: 0 2px 8px rgb(37 36 56 / 4%);
+
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--text-primary);
+}
+
+.product-workspace .app-header {
+  width: 100%;
+  min-height: 64px;
+  padding: 10px clamp(16px, 3vw, 48px);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.product-workspace .synapse-logo img {
+  width: 32px;
+  height: 32px;
+}
+
+.product-workspace .synapse-wordmark {
+  font-size: 23px;
+}
+
+.product-workspace .workspace-mode {
+  font-size: 13px;
+  font-weight: 550;
+}
+
+.product-workspace .main-content {
+  flex: 1;
+  width: min(100%, 1680px);
+  min-width: 0;
+  padding: 24px clamp(16px, 3vw, 48px);
+  margin-inline: auto;
+}
+
+.product-workspace .synapse-product-footer {
+  width: 100%;
+  padding: 18px clamp(16px, 3vw, 48px);
+  margin-top: auto;
+  border-color: var(--border);
+  background: var(--surface);
+}
+
+.product-workspace .spf-brand strong {
+  font-size: 18px;
+}
+
+.product-workspace .spf-brand span,
+.product-workspace .spf-developer span {
+  font-size: 11px;
+}
+
+.product-workspace .spf-developer strong {
+  font-size: 12px;
+}
+
+.product-workspace .primary-button,
+.product-workspace .secondary-button,
+.product-workspace .diagnostic-primary,
+.product-workspace .motion-control {
+  border-radius: 8px;
+  min-height: 44px;
+}
+
+.product-workspace button:focus-visible,
+.product-workspace a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .product-workspace .app-header {
+    gap: 10px;
+  }
+
+  .product-workspace .workspace-mode {
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  .product-workspace .main-content {
+    padding: 16px 12px;
+  }
+}

@@ -1,33 +1,26 @@
-﻿# Engineering Tasks
+# Remaining tasks
 
-## Haziq - Backend
+## Local release acceptance
 
-- [ ] Initialize FastAPI service
-- [ ] Implement typed API schemas
-- [ ] Build curriculum knowledge graph
-- [ ] Build diagnostic engine
-- [ ] Implement adaptive learning paths
-- [ ] Integrate local AI inference
-- [ ] Implement mastery verification
-- [ ] Implement SQLite persistence
-- [ ] Write backend tests
+- [ ] Apply and validate documentation/CI upgrade; review generated OpenAPI against source.
+- [ ] Run the quality workflow locally and on GitHub after deliberate commit/push.
+- [ ] Complete uninstall/reinstall and confirm learner data preservation; back up first.
+- [ ] Test fresh install on an independent supported Windows environment, including without Ollama and with unavailable inference.
+- [ ] Re-run full regression on the actual final artifacts after any rebuild.
+- [ ] Review remaining packaging advisory, included modules, third-party notices and model licenses.
+- [ ] Decide code signing and release trust strategy; unsigned status must be disclosed.
 
-## Ruveeha - Frontend
+## Publication
 
-- [ ] Initialize React and TypeScript
-- [ ] Establish design system
-- [ ] Build learning workspace
-- [ ] Build diagnostic interface
-- [ ] Build knowledge graph visualization
-- [ ] Build personalized learning path interface
-- [ ] Build mastery assessment interface
-- [ ] Integrate backend API
-- [ ] Write frontend tests
+- [ ] Review staged, unstaged and untracked changes; remove unintended files.
+- [ ] Confirm contributor attribution and release scope with both team members.
+- [ ] Build from reviewed source and record commit, clean-tree status and artifact hashes.
+- [ ] Publish versioned artifacts and checksums only after sign-off.
+- [ ] Verify public tag, release, assets and download hashes.
 
-## Shared
+## Longer-term
 
-- [ ] Finalize API schemas
-- [ ] End-to-end integration
-- [ ] Accessibility and performance validation
-- [ ] Demo preparation
-- [ ] Hackathon submission
+- [ ] Independent content quality review across all subjects.
+- [ ] Consent-based learning pilot and study of actual learning outcomes.
+- [ ] Broader accessibility, compatibility and performance testing.
+- [ ] Consider data export/deletion UX, automated backup and recovery; assess multi-user architecture separately.
